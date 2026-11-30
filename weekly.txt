@@ -907,7 +907,7 @@ K/D/A
 2
 HS %
 50.0%
-6d agoConsulate
+5d agoConsulate
 Ranked
 Score
 3
@@ -1162,3 +1162,133 @@ K/D/A
 1
 HS %
 50.0%
+Nov 21
+6
+3
+W
+Streak
+RPΔ
++79
+4 W
+2 L
+K/D
+0.31
+K
+10
+D
+32
+HS%
+10.0%
+1w agoOutback
+Ranked
+Score
+5
+:
+4
+2K
+RP
+RP
+2,760
++35
+K/D
+0.43
+K/D/A
+3
+7
+4
+HS %
+33.3%
+1w agoOregon
+Ranked
+Score
+4
+:
+1
+RP
+RP
+2,725
++35
+K/D
+0.00
+K/D/A
+0
+4
+1
+HS %
+0.0%
+1w agoNighthaven Labs
+Ranked
+Score
+5
+:
+4
+1v1 Clutch
+1v1 Lost
+RP
+RP
+2,690
++33
+K/D
+0.83
+K/D/A
+5
+6
+3
+HS %
+0.0%
+1w agoChalet
+Ranked
+Score
+1
+:
+4
+Victim
+RP
+RP
+2,657
+-30
+K/D
+0.00
+K/D/A
+0
+5
+0
+HS %
+0.0%
+1w agoVilla
+Ranked
+Score
+4
+:
+1
+RP
+RP
+2,687
++37
+K/D
+0.00
+K/D/A
+0
+4
+2
+HS %
+0.0%
+1w agoCoastline
+Ranked
+Score
+4
+:
+5
+1v1 Clutch
+RP
+RP
+2,650
+-31
+K/D
+0.33
+K/D/A
+2
+6
+6
+HS %
+0.0%
