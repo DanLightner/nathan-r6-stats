@@ -1,0 +1,620 @@
+{
+  "_note": "Tracker and Frozen values. Every section carries an as-of date; update the value and the date together. Auto-computed values live in build output, never here.",
+  "asOf": "2026-11-28",
+  "tiles": {
+    "asOf": "2026-11-28",
+    "percentiles": {
+      "kd": "Tracker: bottom 11%",
+      "winRate": "Tracker: bottom 38%",
+      "killsPerMatch": "Tracker: bottom 11%"
+    }
+  },
+  "roast": {
+    "hours": {
+      "value": 541,
+      "asOf": "2026-11-28"
+    },
+    "firstDeaths": {
+      "value": 144,
+      "asOf": "2026-11-28"
+    },
+    "montagne": {
+      "rounds": 393,
+      "kills": 120,
+      "deaths": 294,
+      "asOf": "2026-11-29",
+      "source": "tracker/operators-lifetime.txt"
+    },
+    "clutches": {
+      "1v1": {
+        "won": null,
+        "lost": null
+      },
+      "1v2": {
+        "won": 5,
+        "lost": 41
+      },
+      "1v3": {
+        "won": 0,
+        "lost": 62
+      },
+      "1v4": {
+        "won": 1,
+        "lost": 44
+      },
+      "1v5": {
+        "won": 0,
+        "lost": 26
+      }
+    },
+    "aces": 0,
+    "acesAsOf": "2026-11-28",
+    "goyo": {
+      "kd": 0.12,
+      "kills": 1,
+      "deaths": 8,
+      "asOf": "2026-11-29",
+      "source": "tracker/operators-lifetime.txt"
+    }
+  },
+  "clutches": {
+    "asOf": "2026-11-28",
+    "totalLost": 188,
+    "note": "Tracker total includes lost 1v1s not itemized above; verify whether the 15-match gap is 1v1 losses.",
+    "rows": [
+      {
+        "type": "1v2",
+        "lost": 41,
+        "lossRate": 0.891
+      },
+      {
+        "type": "1v3",
+        "lost": 62,
+        "lossRate": 1
+      },
+      {
+        "type": "1v4",
+        "lost": 44,
+        "lossRate": 0.978
+      },
+      {
+        "type": "1v5",
+        "lost": 26,
+        "lossRate": 1
+      }
+    ]
+  },
+  "matchHistory": {
+    "roughMatches": [
+      {
+        "map": "Coastline",
+        "kd": "0 / 8",
+        "score": "4–5"
+      },
+      {
+        "map": "Border",
+        "kd": "1 / 9",
+        "score": "5–4"
+      },
+      {
+        "map": "Oregon",
+        "kd": "0 / 7",
+        "score": "5–4"
+      },
+      {
+        "map": "Oregon",
+        "kd": "1 / 7",
+        "score": "4–5"
+      }
+    ],
+    "highlights": [
+      {
+        "date": "Nov 26",
+        "text": "5 losses, 17 kills, 49 deaths, 0.35 K/D, -94 RP"
+      },
+      {
+        "date": "Nov 27",
+        "text": "2 losses, 5 kills, 17 deaths, 0.29 K/D, -31 RP"
+      },
+      {
+        "date": "Nov 16",
+        "text": "0 wins, 4 losses, -100 RP"
+      }
+    ]
+  },
+  "attackDefense": {
+    "asOf": "2026-11-29",
+    "rows": [
+      {
+        "map": "Oregon",
+        "attack": "49.5%",
+        "defense": "51%"
+      },
+      {
+        "map": "Border",
+        "attack": "49.4%",
+        "defense": "57.3%"
+      },
+      {
+        "map": "Clubhouse",
+        "attack": "44.6%",
+        "defense": "48.3%"
+      },
+      {
+        "map": "Villa",
+        "attack": "42.9%",
+        "defense": "59.7%"
+      },
+      {
+        "map": "Consulate",
+        "attack": "45.9%",
+        "defense": "58%"
+      },
+      {
+        "map": "Chalet",
+        "attack": "47.5%",
+        "defense": "51.8%"
+      },
+      {
+        "map": "Coastline",
+        "attack": "64.9%",
+        "defense": "50%"
+      },
+      {
+        "map": "Nighthaven Labs",
+        "attack": "44.4%",
+        "defense": "52.4%"
+      },
+      {
+        "map": "Kafe Dostoyevsky",
+        "attack": "31.6%",
+        "defense": "48%"
+      },
+      {
+        "map": "Kanal",
+        "attack": "50%",
+        "defense": "54.9%"
+      },
+      {
+        "map": "Bank",
+        "attack": "58.3%",
+        "defense": "60%"
+      },
+      {
+        "map": "Lair",
+        "attack": "33.3%",
+        "defense": "57.1%"
+      },
+      {
+        "map": "Outback",
+        "attack": "48.1%",
+        "defense": "44.4%"
+      },
+      {
+        "map": "Fortress",
+        "attack": "50%",
+        "defense": "55.6%"
+      },
+      {
+        "map": "Calypso Casino",
+        "attack": "40%",
+        "defense": "44.4%"
+      }
+    ],
+    "source": "tracker/maps-lifetime.txt"
+  },
+  "operators": {
+    "asOf": "2026-11-29",
+    "minRounds": 5,
+    "footnotes": [
+      "Fuze: 129 losses in 227 rounds.",
+      "Brava: 51 losses in 83 rounds.",
+      "Goyo: 6 losses in 8 rounds."
+    ],
+    "rows": [
+      {
+        "operator": "Montagne",
+        "rounds": 393,
+        "roundWinRate": "49.1%",
+        "kd": 0.41,
+        "hs": "39.2%",
+        "wins": 193,
+        "losses": 200,
+        "kills": 120,
+        "deaths": 294,
+        "assists": 18,
+        "aces": 0,
+        "teamKills": 1
+      },
+      {
+        "operator": "Thorn",
+        "rounds": 346,
+        "roundWinRate": "53.8%",
+        "kd": 0.73,
+        "hs": "27.7%",
+        "wins": 186,
+        "losses": 160,
+        "kills": 188,
+        "deaths": 257,
+        "assists": 150,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Fuze",
+        "rounds": 227,
+        "roundWinRate": "43.2%",
+        "kd": 0.56,
+        "hs": "38.4%",
+        "wins": 98,
+        "losses": 129,
+        "kills": 99,
+        "deaths": 176,
+        "assists": 44,
+        "aces": 0,
+        "teamKills": 3
+      },
+      {
+        "operator": "Rook",
+        "rounds": 209,
+        "roundWinRate": "56.9%",
+        "kd": 0.6,
+        "hs": "30.6%",
+        "wins": 119,
+        "losses": 90,
+        "kills": 98,
+        "deaths": 164,
+        "assists": 45,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Maestro",
+        "rounds": 101,
+        "roundWinRate": "49.5%",
+        "kd": 0.76,
+        "hs": "17.6%",
+        "wins": 50,
+        "losses": 51,
+        "kills": 51,
+        "deaths": 67,
+        "assists": 27,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Finka",
+        "rounds": 92,
+        "roundWinRate": "47.8%",
+        "kd": 0.65,
+        "hs": "35.9%",
+        "wins": 44,
+        "losses": 48,
+        "kills": 39,
+        "deaths": 60,
+        "assists": 20,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Brava",
+        "rounds": 83,
+        "roundWinRate": "38.6%",
+        "kd": 0.51,
+        "hs": "22.6%",
+        "wins": 32,
+        "losses": 51,
+        "kills": 31,
+        "deaths": 61,
+        "assists": 11,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Kapkan",
+        "rounds": 79,
+        "roundWinRate": "46.8%",
+        "kd": 0.73,
+        "hs": "23.4%",
+        "wins": 37,
+        "losses": 42,
+        "kills": 47,
+        "deaths": 64,
+        "assists": 28,
+        "aces": 0,
+        "teamKills": 2
+      },
+      {
+        "operator": "Frost",
+        "rounds": 46,
+        "roundWinRate": "52.2%",
+        "kd": 0.69,
+        "hs": "20.8%",
+        "wins": 24,
+        "losses": 22,
+        "kills": 24,
+        "deaths": 35,
+        "assists": 13,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Flores",
+        "rounds": 24,
+        "roundWinRate": "54.2%",
+        "kd": 0.71,
+        "hs": "25%",
+        "wins": 13,
+        "losses": 11,
+        "kills": 12,
+        "deaths": 17,
+        "assists": 2,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Thunderbird",
+        "rounds": 16,
+        "roundWinRate": "56.2%",
+        "kd": 0.92,
+        "hs": "63.6%",
+        "wins": 9,
+        "losses": 7,
+        "kills": 11,
+        "deaths": 12,
+        "assists": 3,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Kaid",
+        "rounds": 14,
+        "roundWinRate": "57.1%",
+        "kd": 0.5,
+        "hs": "20%",
+        "wins": 8,
+        "losses": 6,
+        "kills": 5,
+        "deaths": 10,
+        "assists": 1,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Nomad",
+        "rounds": 12,
+        "roundWinRate": "50%",
+        "kd": 1.2,
+        "hs": "0%",
+        "wins": 6,
+        "losses": 6,
+        "kills": 6,
+        "deaths": 5,
+        "assists": 1,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Goyo",
+        "rounds": 8,
+        "roundWinRate": "25%",
+        "kd": 0.12,
+        "hs": "100%",
+        "wins": 2,
+        "losses": 6,
+        "kills": 1,
+        "deaths": 8,
+        "assists": 3,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Solis",
+        "rounds": 7,
+        "roundWinRate": "71.4%",
+        "kd": 0.43,
+        "hs": "66.7%",
+        "wins": 5,
+        "losses": 2,
+        "kills": 3,
+        "deaths": 7,
+        "assists": 0,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Amaru",
+        "rounds": 5,
+        "roundWinRate": "100%",
+        "kd": 0,
+        "hs": "0%",
+        "wins": 5,
+        "losses": 0,
+        "kills": 0,
+        "deaths": 5,
+        "assists": 2,
+        "aces": 0,
+        "teamKills": 0
+      },
+      {
+        "operator": "Noor",
+        "rounds": 5,
+        "roundWinRate": "60%",
+        "kd": 0.2,
+        "hs": "100%",
+        "wins": 3,
+        "losses": 2,
+        "kills": 1,
+        "deaths": 5,
+        "assists": 3,
+        "aces": 0,
+        "teamKills": 0
+      }
+    ],
+    "source": "tracker/operators-lifetime.txt"
+  },
+  "friendlyFire": {
+    "asOf": "2026-11-29",
+    "byOperator": "Fuze 3, Kapkan 2, Montagne 1, Zero 1, Kali 1",
+    "source": "tracker/operators-lifetime.txt (sums to 8; match-export TK tags total 7 — one TK may cover several)"
+  },
+  "longerRecord": {
+    "asOf": "2026-11-28",
+    "totals": {
+      "roundLosses": 932,
+      "rounds": 1855,
+      "kills": 824,
+      "deaths": 1392,
+      "kd": 0.59,
+      "teamKills": 10
+    },
+    "rows": [
+      {
+        "operator": "Montagne",
+        "rounds": 416,
+        "roundWinRate": "49.0%",
+        "kd": 0.41
+      },
+      {
+        "operator": "Thorn",
+        "rounds": 365,
+        "roundWinRate": null,
+        "kd": 0.75
+      },
+      {
+        "operator": "Fuze",
+        "rounds": 258,
+        "roundWinRate": "43.0%",
+        "kd": 0.63
+      },
+      {
+        "operator": "Rook",
+        "rounds": 214,
+        "roundWinRate": null,
+        "kd": 0.6
+      },
+      {
+        "operator": "Maestro",
+        "rounds": 117,
+        "roundWinRate": null,
+        "kd": 0.79
+      },
+      {
+        "operator": "Brava",
+        "rounds": 90,
+        "roundWinRate": "42.2%",
+        "kd": 0.62
+      },
+      {
+        "operator": "Finka",
+        "rounds": 84,
+        "roundWinRate": "48.8%",
+        "kd": 0.64
+      },
+      {
+        "operator": "Kapkan",
+        "rounds": 69,
+        "roundWinRate": null,
+        "kd": 0.82
+      },
+      {
+        "operator": "Frost",
+        "rounds": 53,
+        "roundWinRate": "47.2%",
+        "kd": 0.76
+      },
+      {
+        "operator": "Flores",
+        "rounds": 23,
+        "roundWinRate": null,
+        "kd": 0.81
+      },
+      {
+        "operator": "Kaid",
+        "rounds": 19,
+        "roundWinRate": "47.4%",
+        "kd": 0.25
+      },
+      {
+        "operator": "Thunderbird",
+        "rounds": 19,
+        "roundWinRate": "47.4%",
+        "kd": 0.73
+      },
+      {
+        "operator": "Clash",
+        "rounds": 17,
+        "roundWinRate": "41.2%",
+        "kd": 0.08
+      },
+      {
+        "operator": "Solis",
+        "rounds": 16,
+        "roundWinRate": null,
+        "kd": 0.36
+      },
+      {
+        "operator": "Nomad",
+        "rounds": 13,
+        "roundWinRate": "46.2%",
+        "kd": null
+      },
+      {
+        "operator": "Goyo",
+        "rounds": 12,
+        "roundWinRate": "41.7%",
+        "kd": 0.27
+      },
+      {
+        "operator": "Noor",
+        "rounds": 5,
+        "roundWinRate": null,
+        "kd": 0.2
+      },
+      {
+        "operator": "Kali",
+        "rounds": 5,
+        "roundWinRate": "20.0%",
+        "kd": 0.6
+      }
+    ]
+  },
+  "moreMaps": {
+    "asOf": "2026-11-28",
+    "claim": "below 1.00 on 16 of 18 maps",
+    "rows": [
+      {
+        "map": "Calypso Casino",
+        "matches": 4,
+        "result": "0.33 K/D"
+      },
+      {
+        "map": "Chalet",
+        "matches": 20,
+        "result": "0.51 K/D"
+      },
+      {
+        "map": "Villa",
+        "matches": 26,
+        "result": "0.49 K/D"
+      },
+      {
+        "map": "Presidential Plane",
+        "matches": 1,
+        "result": "0.0% win rate"
+      }
+    ]
+  },
+  "priorSeason": {
+    "asOf": "2026-11-28",
+    "rows": [
+      {
+        "kd": 0.13,
+        "winRate": "14.3%",
+        "avgKills": "0.71",
+        "latestRp": "1,106 (bottom 15%)",
+        "maxRp": "1,205 (bottom 23%)"
+      }
+    ]
+  }
+}

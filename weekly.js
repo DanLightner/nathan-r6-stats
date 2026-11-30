@@ -1,260 +1,62 @@
-/* Parses a Rainbow Six tracker export (one label per line) into a weekly review. */
+/* Weekly review: parses a tracker export via the shared parser (parser.js)
+   and renders the weekly stat review, day-by-day table and match list. */
 (function () {
-  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var P = (typeof window !== "undefined" && window.TrackerParser) ||
+    (typeof module !== "undefined" && module.exports ? require("./parser.js") : null);
+  var MONTHS = P.MONTHS;
+  var num = P.num;
+  var exportedAt = P.exportedAt;
+  var formatDate = P.formatDate;
+  var formatRange = P.formatRange;
+  var parseExport = P.parseExport;
+  var expandTags = P.expandTags;
+  var tkCount = P.tkCount;
+  var tkAmbiguous = P.tkAmbiguous;
+  var clutchCounts = P.clutchCounts;
+  var collapseRollbackPairs = P.collapseRollbackPairs;
 
-  function num(value) {
-    if (value == null) return null;
-    var n = parseFloat(String(value).replace(/,/g, "").replace(/[^\d.+-]/g, ""));
-    return Number.isFinite(n) ? n : null;
-  }
-
-  function isDateLine(line) {
-    return /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}$/.test(line);
-  }
-
-  function matchStart(line) {
-    return /^(\d+)([hdw]) ago(.*)$/i.exec(line);
-  }
-
-  function splitRecords(text) {
-    var lines = String(text).replace(/^\uFEFF/, "").split(/\r?\n/).map(function (line) {
-      return line.trim();
-    }).filter(Boolean);
-    var records = [];
-    var current = null;
-    lines.forEach(function (line) {
-      if (isDateLine(line) || matchStart(line)) {
-        if (current) records.push(current);
-        current = [line];
-      } else if (current) {
-        current.push(line);
-      }
-    });
-    if (current) records.push(current);
-    return records;
-  }
-
-  function parseMatch(lines) {
-    var head = matchStart(lines[0]);
-    var amount = +head[1];
-    var unit = head[2].toLowerCase();
-    var hours = unit === "h" ? amount : unit === "d" ? amount * 24 : amount * 24 * 7;
-    var match = {
-      type: "match",
-      when: amount + unit + " ago",
-      hoursAgo: hours,
-      map: head[3].trim(),
-      mode: lines[1] || "",
-      tags: [],
-      score: null,
-      rollback: false,
-      rp: null,
-      rpDelta: null,
-      kd: null,
-      kills: null,
-      deaths: null,
-      assists: null,
-      hs: null
-    };
-    var i = 2;
-    if (lines[i] === "Score") {
-      i += 1;
-      var left = num(lines[i]);
-      i += 1;
-      if (lines[i] === ":") i += 1;
-      var right = num(lines[i]);
-      i += 1;
-      match.score = [left, right];
-    }
-    while (i < lines.length) {
-      if (lines[i] === "RP" && lines[i + 1] === "Rollback") {
-        match.rollback = true;
-        i += 2;
-      } else if (lines[i] === "RP") {
-        i += 1;
-        if (lines[i] === "RP") i += 1;
-        match.rp = num(lines[i]);
-        i += 1;
-        match.rpDelta = num(lines[i]);
-        i += 1;
-      } else if (lines[i] === "K/D") {
-        i += 1;
-        match.kd = num(lines[i]);
-        i += 1;
-      } else if (lines[i] === "K/D/A") {
-        i += 1;
-        match.kills = num(lines[i]);
-        i += 1;
-        match.deaths = num(lines[i]);
-        i += 1;
-        match.assists = num(lines[i]);
-        i += 1;
-      } else if (lines[i] === "HS %" || lines[i] === "HS%") {
-        i += 1;
-        match.hs = lines[i] || null;
-        i += 1;
-      } else {
-        match.tags.push(lines[i]);
-        i += 1;
-      }
-    }
-    return match;
-  }
-
-  function parseDay(lines) {
-    var i = 1;
-    var matchCount = num(lines[i]);
-    i += 1;
-    var streak = null;
-    if (lines[i] !== "RPΔ") {
-      streak = num(lines[i]);
-      while (i < lines.length && lines[i] !== "RPΔ") i += 1;
-    }
-    i += 1;
-    var rpDelta = num(lines[i]);
-    i += 1;
-    var wins = parseInt(lines[i], 10);
-    i += 1;
-    var losses = parseInt(lines[i], 10);
-    i += 1;
-    i += 1;
-    var kd = num(lines[i]);
-    i += 1;
-    i += 1;
-    var kills = num(lines[i]);
-    i += 1;
-    i += 1;
-    var deaths = num(lines[i]);
-    i += 1;
-    i += 1;
-    return {
-      type: "day",
-      dateLabel: lines[0],
-      matchCount: matchCount,
-      streak: streak,
-      rpDelta: rpDelta,
-      wins: wins,
-      losses: losses,
-      kd: kd,
-      kills: kills,
-      deaths: deaths,
-      hs: lines[i] || null
-    };
-  }
-
-  /* Optional line at the top of weekly.txt, e.g. "Exported: 2026-11-29 20:00" */
-  function exportedAt(text) {
-    var found = /^\uFEFF?\s*Exported:\s*(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})[ \t]*(\r?\n|$)/i.exec(String(text));
-    return found ? new Date(+found[1], found[2] - 1, +found[3], +found[4], +found[5]) : null;
-  }
-
-  function dated(label, year) {
-    var parts = label.split(" ");
-    return new Date(year, MONTHS.indexOf(parts[0]), +parts[1]);
-  }
-
-  function formatDate(date, withYear) {
-    var text = MONTHS[date.getMonth()] + " " + date.getDate();
-    return withYear ? text + ", " + date.getFullYear() : text;
-  }
-
-  function formatRange(start, end) {
-    var sameDay = start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth() && start.getDate() === end.getDate();
-    if (sameDay) return "Updated as of " + formatDate(start, true);
-    if (start.getFullYear() === end.getFullYear()) {
-      return "Updated as of " + formatDate(start, false) + " – " + formatDate(end, true);
-    }
-    return "Updated as of " + formatDate(start, true) + " – " + formatDate(end, true);
-  }
-
-  function addDays(date, days) {
-    var next = new Date(date.getTime());
-    next.setDate(next.getDate() + days);
-    return next;
-  }
-
-  function clutchCounts(matches) {
-    var won = 0;
-    var lost = 0;
-    matches.forEach(function (match) {
-      var expanded = [];
-      match.tags.forEach(function (tag) {
-        if (tag === "x2" && expanded.length) expanded.push(expanded[expanded.length - 1]);
-        else expanded.push(tag);
-      });
-      expanded.forEach(function (tag) {
-        if (!/^1v\d/.test(tag)) return;
-        if (/clutch/i.test(tag)) won += 1;
-        else if (/lost/i.test(tag)) lost += 1;
-      });
-    });
-    return { won: won, lost: lost };
-  }
+  var WEEK_MS = 7 * 24 * 3600 * 1000;
 
   function parseWeekly(text, now) {
-    var exported = exportedAt(text);
-    now = exported || now || new Date();
-    var leading = [];
-    var blocks = [];
-    var seenDay = false;
-    var current = null;
-    splitRecords(text).forEach(function (lines) {
-      if (matchStart(lines[0])) {
-        var match = parseMatch(lines);
-        if (!seenDay) leading.push(match);
-        else current.matches.push(match);
-        return;
-      }
-      if (!isDateLine(lines[0])) return;
-      seenDay = true;
-      current = { day: parseDay(lines), matches: [] };
-      blocks.push(current);
-    });
-
-    var matches = leading.slice();
-    blocks.forEach(function (block) {
-      matches = matches.concat(block.matches);
-    });
-
-    var end = null;
-    var start = null;
-    if (blocks.length) {
-      var year = now.getFullYear();
-      var firstMonth = MONTHS.indexOf(blocks[0].day.dateLabel.split(" ")[0]);
-      if (firstMonth > now.getMonth()) year -= 1;
-      var cursor = year;
-      var previousMonth = null;
-      var newest = null;
-      var oldest = null;
-      blocks.forEach(function (block) {
-        var month = MONTHS.indexOf(block.day.dateLabel.split(" ")[0]);
-        if (previousMonth !== null && month > previousMonth) cursor -= 1;
-        previousMonth = month;
-        var date = dated(block.day.dateLabel, cursor);
-        block.date = date;
-        if (!newest) newest = date;
-        oldest = date;
-      });
-      end = newest;
-      start = oldest;
-    }
+    var model = parseExport(text, now || new Date());
+    var exported = model.exportedAt;
+    var effectiveNow = exported || now || new Date();
+    var cutoff = new Date(effectiveNow.getTime() - WEEK_MS);
 
     /* Matches under a day header take that date. Newer ones need the export time. */
-    blocks.forEach(function (block) {
+    model.blocks.forEach(function (block) {
       block.matches.forEach(function (match) {
-        match.date = formatDate(block.date, false);
+        match.dateLabel = formatDate(block.date, false);
       });
     });
-    leading.forEach(function (match) {
+    model.leading.forEach(function (match) {
       if (exported) {
         var played = new Date(exported.getTime() - match.hoursAgo * 3600000);
-        match.date = formatDate(played, false);
-        if (!end || played > end) end = played;
-        if (!start || played < start) start = played;
+        match.date = played;
+        match.dateLabel = formatDate(played, false);
       } else {
-        match.date = blocks.length ? "After " + blocks[0].day.dateLabel : "Latest";
+        match.dateLabel = model.blocks.length ? "After " + model.blocks[0].day.dateLabel : "Latest";
       }
     });
+
+    /* Only the last 7 days are shown; older history lives in the season sections. */
+    function inWeek(match) { return !match.date || match.date >= cutoff; }
+    var leading = model.leading.filter(inWeek);
+    var blocks = model.blocks.filter(function (block) { return !block.date || block.date >= cutoff; });
+    var matches = model.matches.filter(inWeek);
+
+    var weekStart = null;
+    var weekEnd = null;
+    matches.forEach(function (match) {
+      if (match.date) {
+        if (!weekStart || match.date < weekStart) weekStart = match.date;
+        if (!weekEnd || match.date > weekEnd) weekEnd = match.date;
+      }
+    });
+
+    var collapsed = collapseRollbackPairs(matches);
+    matches = collapsed.list;
+    var rollbackPairs = collapsed.pairs.length;
 
     var ranked = matches.filter(function (match) {
       return match.mode === "Ranked" && !match.rollback && match.score;
@@ -270,6 +72,7 @@
       var hs = num(match.hs);
       if (hs != null && match.kills) hsWeight += hs * match.kills;
     });
+    /* Rollback pairs are counted once: the sequence proves RP dropped a single time. */
     var rpDelta = 0;
     var latestRp = null;
     matches.forEach(function (match) {
@@ -279,21 +82,30 @@
     });
     var clutches = clutchCounts(ranked);
     var rollbacks = matches.filter(function (match) { return match.rollback; });
+    var rollbackRp = rollbacks.reduce(function (sum, match) { return sum + (match.rpDelta || 0); }, 0);
+    var tkTotal = 0;
+    var tkMaybe = false;
+    matches.forEach(function (match) {
+      tkTotal += tkCount(match);
+      if (tkAmbiguous(match)) tkMaybe = true;
+    });
     var others = {};
     matches.forEach(function (match) {
       if (match.mode && match.mode !== "Ranked") others[match.mode] = (others[match.mode] || 0) + 1;
     });
 
-    var rangeLabel = "Latest matches";
-    if (start && end) rangeLabel = formatRange(start, end);
-    if (!exported && leading.length && blocks.length) rangeLabel += ", plus newer matches";
+    var rangeLabel = "Last 7 days";
+    if (weekStart && weekEnd) rangeLabel += " · " + formatRange(weekStart, weekEnd);
+    if (exported) rangeLabel += " · exported " + formatDate(exported, true);
+    else if (model.leading.length && blocks.length) rangeLabel += ", plus newer matches";
 
     return {
       rangeLabel: rangeLabel,
-      end: end,
+      end: weekEnd,
       leading: leading,
       blocks: blocks,
       matches: matches,
+      rollbackPairs: rollbackPairs,
       ranked: {
         played: ranked.length,
         wins: wins,
@@ -308,8 +120,10 @@
         clutchesWon: clutches.won,
         clutchesLost: clutches.lost,
         rollbacks: rollbacks.length,
-        rollbackRp: rollbacks.reduce(function (sum, match) { return sum + (match.rpDelta || 0); }, 0)
+        rollbackRp: rollbackRp
       },
+      teamKills: tkTotal,
+      teamKillsMaybe: tkMaybe,
       others: others
     };
   }
@@ -365,14 +179,15 @@
       tile("Ranked record", badNum(ranked.wins + "–" + ranked.losses, recordBad), ranked.played + " ranked " + (ranked.played === 1 ? "match" : "matches")),
       tile("Ranked K/D", badNum(kdText(ranked.kd), kdBad), ranked.kills.toLocaleString("en-US") + " kills, " + ranked.deaths.toLocaleString("en-US") + " deaths"),
       tile("RP change", badNum(signed(ranked.rpDelta), rpBad), ranked.latestRp == null ? "Ranked RP in this export" : "Now " + ranked.latestRp.toLocaleString("en-US") + " RP"),
-      tile("Headshots", ranked.hs == null ? "—" : ranked.hs.toFixed(1) + "%", "Weighted by kills")
+      tile("Headshots", ranked.hs == null ? "—" : ranked.hs.toFixed(1) + "%", "Weighted by kills"),
+      tile("Team kills", badNum(String(model.teamKills) + (model.teamKillsMaybe ? "+" : ""), model.teamKills > 0 ? true : null), model.teamKillsMaybe ? "At least — a TK may cover several" : "Friendly fire in this export")
     ].join("");
     tiles.hidden = false;
 
     var extra = [];
     if (ranked.zeroKills) extra.push(ranked.zeroKills + " ranked " + (ranked.zeroKills === 1 ? "match" : "matches") + " with zero kills");
-    if (ranked.clutchesWon || ranked.clutchesLost) extra.push(ranked.clutchesWon + " clutches won, " + ranked.clutchesLost + " clutches lost");
-    if (ranked.rollbacks) extra.push(ranked.rollbacks + " RP " + (ranked.rollbacks === 1 ? "rollback" : "rollbacks") + " (" + signed(ranked.rollbackRp) + ")");
+    if (ranked.clutchesWon || ranked.clutchesLost) extra.push(ranked.clutchesWon + " tagged clutches won, " + ranked.clutchesLost + " tagged clutches lost (clutch tags may be incomplete)");
+    if (ranked.rollbacks) extra.push(ranked.rollbacks + " RP " + (ranked.rollbacks === 1 ? "rollback" : "rollbacks") + " (" + signed(ranked.rollbackRp) + ")" + (model.rollbackPairs ? "; identical pair counted once" : ""));
     Object.keys(model.others).forEach(function (mode) {
       extra.push(model.others[mode] + " " + mode);
     });
@@ -386,9 +201,11 @@
       var liveRp = 0;
       var liveWins = 0;
       var liveLosses = 0;
+      var liveTk = 0;
       model.leading.forEach(function (match) {
         liveKills += match.kills || 0;
         liveDeaths += match.deaths || 0;
+        liveTk += tkCount(match);
         if (match.rpDelta != null) liveRp += match.rpDelta;
         if (match.mode === "Ranked" && match.score) {
           if (match.score[0] > match.score[1]) liveWins += 1;
@@ -396,23 +213,25 @@
         }
       });
       var liveKd = liveDeaths ? liveKills / liveDeaths : 0;
-      var leadingDates = model.leading.map(function (match) { return match.date; }).filter(function (date, index, all) {
+      var leadingDates = model.leading.map(function (match) { return match.dateLabel; }).filter(function (date, index, all) {
         return all.indexOf(date) === index;
       });
       var liveLabel = leadingDates.length > 1 ? leadingDates[leadingDates.length - 1] + " – " + leadingDates[0] : leadingDates[0];
       dayRows += "<tr><td>" + esc(liveLabel) + "</td><td>" + model.leading.length + "</td><td>" +
         badNum(liveWins + "–" + liveLosses, liveWins < liveLosses) + "</td><td>" +
         badNum(kdText(liveKd), liveKd < 1) + "</td><td>" + liveKills + "</td><td>" + liveDeaths + "</td><td>—</td><td>" +
-        badNum(signed(liveRp), liveRp < 0 ? true : liveRp > 0 ? false : null) + "</td><td>—</td></tr>";
+        badNum(signed(liveRp), liveRp < 0 ? true : liveRp > 0 ? false : null) + "</td><td>" +
+        (liveTk ? '<span class="bad">▼ ' + liveTk + "</span>" : "—") + "</td><td>—</td></tr>";
     }
     model.blocks.forEach(function (block) {
       var day = block.day;
+      var dayTk = block.matches.reduce(function (sum, match) { return sum + tkCount(match); }, 0);
       dayRows += "<tr><td>" + esc(day.dateLabel) + "</td><td>" + (day.matchCount == null ? "—" : day.matchCount) + "</td><td>" +
         badNum(day.wins + "–" + day.losses, day.wins < day.losses) + "</td><td>" +
         badNum(day.kd == null ? "—" : day.kd.toFixed(2), day.kd != null && day.kd < 1) + "</td><td>" +
         (day.kills == null ? "—" : day.kills) + "</td><td>" + (day.deaths == null ? "—" : day.deaths) + "</td><td>" +
         esc(day.hs || "—") + "</td><td>" + badNum(signed(day.rpDelta || 0), day.rpDelta < 0 ? true : day.rpDelta > 0 ? false : null) +
-        "</td><td>" + (day.streak ? day.streak + "W" : "—") + "</td></tr>";
+        "</td><td>" + (dayTk ? '<span class="bad">▼ ' + dayTk + "</span>" : "—") + "</td><td>" + (day.streak ? day.streak + "W" : "—") + "</td></tr>";
     });
     days.querySelector("tbody").innerHTML = dayRows;
     days.hidden = !dayRows;
@@ -423,35 +242,41 @@
       var rp = match.rpDelta == null ? "—" : badNum(signed(match.rpDelta), match.rpDelta < 0 ? true : match.rpDelta > 0 ? false : null);
       var kd = match.kd == null ? "—" : badNum(match.kd.toFixed(2), match.kd < 1);
       var notes = match.tags.join(", ");
-      return "<tr><td>" + esc(match.date) + "</td><td>" + esc(match.map || "—") + "</td><td>" + esc(match.mode || "—") +
+      if (tkCount(match)) notes = "TK" + (notes ? ", " + notes : "");
+      var notesHtml = tkCount(match) ? '<span class="bad">' + esc(notes) + "</span>" : esc(notes || "—");
+      return "<tr><td>" + esc(match.dateLabel || match.dayLabel || "—") + "</td><td>" + esc(match.map || "—") + "</td><td>" + esc(match.mode || "—") +
         "</td><td>" + esc(score) + "</td><td>" + esc(kda) + "</td><td>" + kd + "</td><td>" + esc(match.hs || "—") +
-        "</td><td>" + rp + "</td><td>" + esc(notes || "—") + "</td></tr>";
+        "</td><td>" + rp + "</td><td>" + notesHtml + "</td></tr>";
     }).join("");
     matches.hidden = model.matches.length === 0;
-    setupToggle(matches);
+    setupPager(matches);
   }
 
-  /* Shows the newest matches first, with a button to expand and collapse the rest. */
-  var PREVIEW_COUNT = 5;
+  /* Paginates the match list, newest first. */
+  var PAGE_SIZE = 10;
 
-  function setupToggle(section) {
-    var button = document.getElementById("matches-toggle");
-    if (!button) return;
+  function setupPager(section) {
+    var prev = document.getElementById("matches-prev");
+    var next = document.getElementById("matches-next");
+    var label = document.getElementById("matches-page");
+    var pager = document.getElementById("matches-pager");
+    if (!pager || !prev || !next || !label) return;
     var rows = section.querySelectorAll("tbody tr");
-    function show(all) {
+    var page = 0;
+    var pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    function show(p) {
+      page = Math.max(0, Math.min(p, pages - 1));
       Array.prototype.forEach.call(rows, function (row, index) {
-        row.hidden = !all && index >= PREVIEW_COUNT;
+        row.hidden = index < page * PAGE_SIZE || index >= (page + 1) * PAGE_SIZE;
       });
-      button.textContent = all ? "Show less ▲" : "Show all " + rows.length + " matches ▼";
-      button.setAttribute("aria-expanded", String(all));
+      label.textContent = "Page " + (page + 1) + " of " + pages;
+      prev.disabled = page === 0;
+      next.disabled = page === pages - 1;
+      pager.hidden = rows.length <= PAGE_SIZE;
     }
-    button.hidden = rows.length <= PREVIEW_COUNT;
-    button.onclick = function () {
-      var expand = button.getAttribute("aria-expanded") !== "true";
-      show(expand);
-      if (!expand) button.scrollIntoView({ block: "nearest" });
-    };
-    show(false);
+    prev.onclick = function () { show(page - 1); };
+    next.onclick = function () { show(page + 1); };
+    show(0);
   }
 
   function loadText(text) {

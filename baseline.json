@@ -1,0 +1,24 @@
+{
+  "_note": "Verified starting point. The starting export is the anchor: every match in it is already counted. Later files in exports/ are merged on top by sequence alignment. Replace counts.currentLossStreak with the verified value at the starting point.",
+  "season": {
+    "name": "Lifetime",
+    "start": null,
+    "end": null
+  },
+  "startingExport": "exports/2026-11-29.txt",
+  "counts": {
+    "currentLossStreak": 0
+  },
+  "knownModes": ["Ranked", "Unranked", "Quick Match"],
+  "knownMaps": [
+    "Oregon", "Clubhouse", "Border", "Villa", "Consulate", "Coastline", "Chalet",
+    "Nighthaven Labs", "Kafe Dostoyevsky", "Kanal", "Bank", "Lair", "Outback",
+    "Fortress", "Calypso Casino", "Stadium Alpha", "Presidential Plane"
+  ],
+  "knownTags": [
+    "TK", "Victim",
+    "1v1 Clutch", "1v1 Lost", "1v2 Clutch", "1v2 Lost", "1v3 Clutch", "1v3 Lost",
+    "1v4 Clutch", "1v4 Lost", "1v5 Clutch", "1v5 Lost",
+    "2K", "3K", "4K", "5K", "6K", "x2", "x3", "x4", "x5"
+  ]
+}
