@@ -65,10 +65,12 @@
     var losses = ranked.filter(function (match) { return match.score[0] < match.score[1]; }).length;
     var kills = 0;
     var deaths = 0;
+    var roundsLost = 0;
     var hsWeight = 0;
     ranked.forEach(function (match) {
       kills += match.kills || 0;
       deaths += match.deaths || 0;
+      roundsLost += match.score[1] || 0;
       var hs = num(match.hs);
       if (hs != null && match.kills) hsWeight += hs * match.kills;
     });
@@ -113,6 +115,9 @@
         kills: kills,
         deaths: deaths,
         kd: deaths ? kills / deaths : kills ? Infinity : 0,
+        roundsLost: roundsLost,
+        winRate: ranked.length ? wins / ranked.length : 0,
+        killsPerMatch: ranked.length ? kills / ranked.length : 0,
         rpDelta: rpDelta,
         latestRp: latestRp,
         hs: kills ? hsWeight / kills : null,
@@ -147,8 +152,8 @@
 
   function badNum(text, bad) {
     if (bad === true) return '<span class="bad">▼ ' + text + "</span>";
-    if (bad === false) return '<span class="good">' + text + "</span>";
-    return text;
+    if (bad === false) return '<span class="good">▲ ' + text + "</span>";
+    return '<span class="m">' + text + "</span>";
   }
 
   function tile(label, valueHtml, note) {
@@ -172,15 +177,22 @@
 
     asof.textContent = model.rangeLabel;
     var ranked = model.ranked;
-    var recordBad = ranked.wins < ranked.losses;
-    var kdBad = ranked.kd < 1;
+    var kdBad = ranked.kd < 1 ? true : ranked.kd > 1 ? false : null;
     var rpBad = ranked.rpDelta < 0 ? true : ranked.rpDelta > 0 ? false : null;
+    var pct = function (ratio) {
+      var text = (ratio * 100).toFixed(1);
+      if (text.slice(-2) === ".0") text = text.slice(0, -2);
+      return text + "%";
+    };
     tiles.innerHTML = [
-      tile("Ranked record", badNum(ranked.wins + "–" + ranked.losses, recordBad), ranked.played + " ranked " + (ranked.played === 1 ? "match" : "matches")),
-      tile("Ranked K/D", badNum(kdText(ranked.kd), kdBad), ranked.kills.toLocaleString("en-US") + " kills, " + ranked.deaths.toLocaleString("en-US") + " deaths"),
+      tile("K/D", badNum(kdText(ranked.kd), kdBad), ranked.kills.toLocaleString("en-US") + " kills, " + ranked.deaths.toLocaleString("en-US") + " deaths"),
+      tile("Match win rate", badNum(pct(ranked.winRate), ranked.winRate < 0.5), ranked.wins + "–" + ranked.losses + " in " + ranked.played + " ranked " + (ranked.played === 1 ? "match" : "matches")),
+      tile("Kills per match", badNum(ranked.killsPerMatch.toFixed(2), ranked.killsPerMatch < (ranked.played ? ranked.deaths / ranked.played : 0)), "Across " + ranked.played + " ranked matches"),
+      tile("Deaths", badNum(ranked.deaths.toLocaleString("en-US"), ranked.deaths > ranked.kills), ranked.kills.toLocaleString("en-US") + " kills"),
+      tile("Rounds lost", badNum(String(ranked.roundsLost.toLocaleString("en-US")), true), "Round after round"),
       tile("RP change", badNum(signed(ranked.rpDelta), rpBad), ranked.latestRp == null ? "Ranked RP in this export" : "Now " + ranked.latestRp.toLocaleString("en-US") + " RP"),
-      tile("Headshots", ranked.hs == null ? "—" : ranked.hs.toFixed(1) + "%", "Weighted by kills"),
-      tile("Team kills", badNum(String(model.teamKills) + (model.teamKillsMaybe ? "+" : ""), model.teamKills > 0 ? true : null), model.teamKillsMaybe ? "At least — a TK may cover several" : "Friendly fire in this export")
+      tile("Headshots", ranked.hs == null ? "—" : badNum(ranked.hs.toFixed(1) + "%", ranked.hs < 66), "Weighted by kills"),
+      tile("Team kills", badNum(String(model.teamKills) + (model.teamKillsMaybe ? "+" : ""), model.teamKills > 0 ? true : null), model.teamKillsMaybe ? "At least — a TK may cover several" : "Friendly fire")
     ].join("");
     tiles.hidden = false;
 
@@ -240,7 +252,7 @@
       var score = match.rollback ? "Rollback" : match.score ? match.score[0] + "–" + match.score[1] : "—";
       var kda = match.kills == null ? "—" : match.kills + " / " + match.deaths + " / " + match.assists;
       var rp = match.rpDelta == null ? "—" : badNum(signed(match.rpDelta), match.rpDelta < 0 ? true : match.rpDelta > 0 ? false : null);
-      var kd = match.kd == null ? "—" : badNum(match.kd.toFixed(2), match.kd < 1);
+      var kd = match.kd == null ? "—" : badNum(match.kd.toFixed(2), match.kd < 1 ? true : match.kd > 1 ? false : null);
       var notes = match.tags.join(", ");
       if (tkCount(match)) notes = "TK" + (notes ? ", " + notes : "");
       var notesHtml = tkCount(match) ? '<span class="bad">' + esc(notes) + "</span>" : esc(notes || "—");

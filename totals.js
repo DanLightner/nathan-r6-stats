@@ -210,7 +210,7 @@ function render(model, manual) {
     return (tp[key] || "Season") + suffix;
   };
   html.tiles = [
-    tile("K/D", badVal(fmtKd(agg.kd), agg.kd < 1), tileNote("kd")),
+    tile("K/D", badVal(fmtKd(agg.kd), agg.kd < 1 ? true : agg.kd > 1 ? false : null), tileNote("kd")),
     tile("Match win rate", badVal(fmtPct(agg.winRate), agg.winRate < 0.5), tileNote("winRate")),
     tile("Kills per match", badVal(fmtKd(agg.killsPerMatch), agg.killsPerMatch < agg.deaths / Math.max(agg.matches, 1)), tileNote("killsPerMatch")),
     tile("Deaths", badVal(fmtInt(agg.deaths), agg.deaths > agg.kills), fmtInt(agg.kills) + " kills"),
@@ -271,7 +271,9 @@ function render(model, manual) {
 }
 
 function badVal(text, isBad) {
-  return isBad ? '<span class="bad">▼ ' + text + "</span>" : '<span class="good">' + text + "</span>";
+  if (isBad === true) return '<span class="bad">▼ ' + text + "</span>";
+  if (isBad === false) return '<span class="good">▲ ' + text + "</span>";
+  return '<span class="m">' + text + "</span>";
 }
 
 function roughTable(rows) {
