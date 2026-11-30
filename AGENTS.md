@@ -5,15 +5,17 @@ Static stats page for BeastGaming2002, built by `build.js` into `dist/` (publish
 ## Commands
 
 - `node build.js` — parse `exports/*.txt`, merge into history, run blocking checks, render `dist/index.html`. Exits 1 on any failed check (bad deploy never publishes).
-- `node -e "require('./weekly.js').parseWeekly(require('fs').readFileSync('weekly.txt','utf8'))"` — smoke-test the weekly parser.
+- `node -e "const W=require('./weekly.js'),fs=require('fs');W.parseWeekly(fs.readFileSync('exports/2026-11-29.txt','utf8'))"` — smoke-test the weekly parser.
 
 ## Data files
 
 - `exports/YYYY-MM-DD.txt` — tracker exports, never overwritten; suffix for a second same-day upload. `baseline.json.startingExport` names the anchor export (all its matches are already counted).
+- `tracker/operators-lifetime.txt` — Operators tab export; parsed at build time into the operators table, footnotes, friendly-fire line, Montagne/Goyo roast stats, and ace total.
+- `tracker/maps-lifetime.txt` — Maps tab export; provides attack/defense win % per map.
 - `baseline.json` — season window, known modes/maps/tags, starting loss streak.
-- `manual.json` — Tracker/Frozen values, each with an as-of date.
+- `manual.json` — Tracker/Frozen values the exports can't compute (hours, first deaths, clutch records), each with an as-of date; also fallback when a tracker file is absent.
 - `overrides.json` — reviewed decisions for flagged entries (rp-break, approve-unknown, day-mismatch).
-- `weekly.txt` — live weekly export for the browser-rendered weekly section; `build.js` copies the newest `exports/` file over `dist/weekly.txt`.
+- `dist/weekly.txt` — generated copy of the newest `exports/` file; powers the browser-rendered weekly section.
 
 ## Conventions
 

@@ -345,7 +345,7 @@ fs.writeFileSync(path.join(DIST_DIR, "index.html"), out);
 });
 /* weekly view shows the newest export */
 var newest = exportsParsed[exportsParsed.length - 1];
-fs.writeFileSync(path.join(DIST_DIR, "weekly.txt"), newest ? newest.text : (fs.existsSync(path.join(ROOT, "weekly.txt")) ? fs.readFileSync(path.join(ROOT, "weekly.txt"), "utf8") : ""));
+fs.writeFileSync(path.join(DIST_DIR, "weekly.txt"), newest ? newest.text : "");
 
 var agg = model.agg;
 note("season " + (season.name || "?") + ": " + agg.matches + " matches, " + agg.wins + "–" + agg.losses + (agg.draws ? "–" + agg.draws : "") +
