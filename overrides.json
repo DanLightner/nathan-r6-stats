@@ -1,0 +1,4 @@
+{
+  "_note": "Reviewed decisions on flagged entries. A decision applies only to the entries it names, then the build is re-run. Types: rp-break (newer/older match fields), approve-unknown (value or values), day-mismatch (dateLabel).",
+  "decisions": []
+}
