@@ -249,15 +249,21 @@ function render(model, manual) {
   tokens["mapsSafe.sentence"] = belowOne === allMaps.length && allMaps.length
     ? "K/D is below 1.00 on all " + allMaps.length + " maps."
     : "K/D is below 1.00 on " + belowOne + " of " + allMaps.length + " maps.";
+  var ad = manual.attackDefense || {};
+  var adByMap = {};
+  (ad.rows || []).forEach(function (r) { adByMap[r.map] = r; });
   html.mapsCombined = allMaps.length
     ? "<p>No map is safe. " + esc(tokens["mapsSafe.sentence"]) + "</p>" +
-      "<div class=\"w\"><table><tr><th>Map</th><th>Matches</th><th>Losses</th><th>Match win %</th><th>K/D</th></tr>" + allMaps.map(function (m) {
-        return "<tr><td>" + esc(m.name) + "</td><td>" + m.matches + "</td><td class=\"bad\">▼ " + m.losses + "</td><td class=\"bad\">▼ " + fmtPct(m.winRate) + "</td><td" + (m.kd < 1 ? " class=\"bad\">▼ " : ">") + fmtKd(m.kd) + "</td></tr>";
-      }).join("") + "</table></div>"
+      "<div class=\"w\"><table><tr><th>Map</th><th>Matches</th><th>Losses</th><th>Match win %</th><th>K/D</th><th>Atk win %</th><th>Def win %</th></tr>" + allMaps.map(function (m) {
+        var side = adByMap[m.name] || {};
+        return "<tr><td>" + esc(m.name) + "</td><td>" + m.matches + "</td><td class=\"bad\">▼ " + m.losses + "</td><td class=\"bad\">▼ " + fmtPct(m.winRate) + "</td><td" + (m.kd < 1 ? " class=\"bad\">▼ " : ">") + fmtKd(m.kd) + "</td>" + sideCell(side.attack) + sideCell(side.defense) + "</tr>";
+      }).join("") + "</table></div>" +
+      (ad.overall
+        ? "<p>Attack overall: <span class=\"bad\">▼ " + esc(ad.overall.attackWinRate) + " round win rate, " + esc(ad.overall.attackKd) + " K/D</span>. Defense K/D: <span class=\"bad\">▼ " + esc(ad.overall.defenseKd) + "</span>.</p>"
+        : "") + asOf(ad)
     : "<p>No season map data yet.</p>";
 
   /* --- manual sections --- */
-  html.sides = sidesTable(manual.attackDefense);
   html.operators = operatorsTable(manual.operators) + friendlyFire(manual.friendlyFire, agg);
   html.priorSeason = priorSeason(manual.priorSeason);
 
@@ -281,17 +287,6 @@ function highlightText(highlights) {
   return "<p>" + highlights.map(function (h) {
     return "<b>" + esc(h.date) + ":</b> <span class=\"bad\">▼ " + esc(h.text) + "</span>";
   }).join("<br>") + "</p>";
-}
-
-function sidesTable(ad) {
-  if (!ad || !ad.rows) return "";
-  var body = ad.rows.map(function (r) {
-    return "<tr><td>" + esc(r.map) + "</td>" + sideCell(r.attack) + sideCell(r.defense) + "</tr>";
-  }).join("");
-  var overall = ad.overall
-    ? "<p>Attack overall: <span class=\"bad\">▼ " + esc(ad.overall.attackWinRate) + " round win rate, " + esc(ad.overall.attackKd) + " K/D</span>. Defense K/D: <span class=\"bad\">▼ " + esc(ad.overall.defenseKd) + "</span>.</p>"
-    : "";
-  return "<div class=\"w\"><table><tr><th>Map</th><th>Attack win %</th><th>Defense win %</th></tr>" + body + "</table></div>" + overall + asOf(ad);
 }
 
 function sideCell(pct) {
