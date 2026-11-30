@@ -8,6 +8,7 @@ var path = require("path");
 var crypto = require("crypto");
 var P = require("./parser.js");
 var T = require("./totals.js");
+var TT = require("./tracker-tabs.js");
 
 var ROOT = __dirname;
 var EXPORTS_DIR = path.join(ROOT, "exports");
@@ -250,6 +251,68 @@ var season = baseline.season || {};
 if (season.start) {
   var undated = history.filter(function (m) { return m.score && !m.date; });
   if (undated.length) fail(undated.length + " counted match(es) have no date — cannot verify season bounds");
+}
+
+/* ---------- tracker tab exports (operators / maps) ----------
+   tracker/operators-lifetime.txt and tracker/maps-lifetime.txt refresh the
+   manual.json sections below. asOf comes from the newest exports/ filename. */
+var TRACKER_DIR = path.join(ROOT, "tracker");
+function trackerFile(name) {
+  var f = path.join(TRACKER_DIR, name);
+  return fs.existsSync(f) ? fs.readFileSync(f, "utf8") : null;
+}
+var tabDates = files.map(function (f) { var m = /^(\d{4}-\d{2}-\d{2})/.exec(f); return m ? m[1] : null; }).filter(Boolean).sort();
+var tabAsOf = tabDates.length ? tabDates[tabDates.length - 1] : (manual.asOf || null);
+
+var opsText = trackerFile("operators-lifetime.txt");
+if (opsText) {
+  var ops = TT.parseOperatorsTab(opsText);
+  if (!ops.length) fail("tracker/operators-lifetime.txt: no operators parsed — file may be damaged");
+  var shown = ops.filter(function (o) { return o.rounds >= 5; });
+  /* footnotes: three biggest loss totals among displayed operators */
+  var footnotes = shown.slice().sort(function (a, b) { return b.losses - a.losses; }).slice(0, 3)
+    .map(function (o) { return o.operator + ": " + Math.round(o.losses) + " losses in " + Math.round(o.rounds) + " rounds"; });
+  manual.operators = {
+    asOf: tabAsOf,
+    minRounds: 5,
+    footnotes: footnotes,
+    rows: shown.map(function (o) {
+      return { operator: o.operator, rounds: o.rounds, roundWinRate: o.roundWinRate, kd: o.kd, deaths: o.deaths };
+    }),
+    source: "tracker/operators-lifetime.txt"
+  };
+  /* friendly-fire by-operator line from the tab's TK column */
+  var tkOps = ops.filter(function (o) { return o.teamKills > 0; })
+    .sort(function (a, b) { return b.teamKills - a.teamKills || a.operator.localeCompare(b.operator); })
+    .map(function (o) { return o.operator + " " + o.teamKills; }).join(", ");
+  if (tkOps) manual.friendlyFire = { asOf: tabAsOf, byOperator: tkOps, source: "tracker/operators-lifetime.txt" };
+  /* roast figures sourced from the same tab */
+  manual.roast = manual.roast || {};
+  var mont = ops.filter(function (o) { return o.operator === "Montagne"; })[0];
+  var goyo = ops.filter(function (o) { return o.operator === "Goyo"; })[0];
+  if (mont) manual.roast.montagne = { rounds: mont.rounds, kills: mont.kills, deaths: mont.deaths, asOf: tabAsOf, source: "tracker/operators-lifetime.txt" };
+  if (goyo) manual.roast.goyo = { kd: goyo.kd, kills: goyo.kills, deaths: goyo.deaths, asOf: tabAsOf, source: "tracker/operators-lifetime.txt" };
+  manual.roast.aces = ops.reduce(function (s, o) { return s + (o.aces || 0); }, 0);
+  manual.roast.acesAsOf = tabAsOf;
+  note("tracker/operators-lifetime.txt: " + ops.length + " operators (" + shown.length + " at ≥5 rounds)");
+} else {
+  note("tracker/operators-lifetime.txt: not found — using manual.json operators");
+}
+
+var mapsText = trackerFile("maps-lifetime.txt");
+if (mapsText) {
+  var tabMaps = TT.parseMapsTab(mapsText);
+  if (!tabMaps.length) fail("tracker/maps-lifetime.txt: no maps parsed — file may be damaged");
+  manual.attackDefense = {
+    asOf: tabAsOf,
+    rows: tabMaps.map(function (m) {
+      return { map: m.map, attack: m.attackWinRate, defense: m.defenseWinRate };
+    }),
+    source: "tracker/maps-lifetime.txt"
+  };
+  note("tracker/maps-lifetime.txt: " + tabMaps.length + " maps (attack/defense win rates)");
+} else {
+  note("tracker/maps-lifetime.txt: not found — using manual.json attackDefense");
 }
 
 /* ---------- totals ---------- */
