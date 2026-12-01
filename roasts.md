@@ -1139,6 +1139,31 @@ Add an optional month-and-day field, such as `"date": "12-25"`, checked before `
   - <b>Silent night:</b> first deaths, {{roast.firstDeaths}}.
   - <b>Chestnuts roasting:</b> team kill count, {{roast.tk}}.
   - <b>Reopening January 1:</b> pending a miracle.
+- **12-01, First Day of Suffering:** "New month, same K/D. The holidays started early for his teammates."
+  **List title:** December damage report
+  - <b>First deaths:</b> {{roast.firstDeaths}} and climbing under the mistletoe.
+  - <b>Team kills:</b> {{roast.tk}} gifts nobody asked for.
+  - <b>Hours logged:</b> {{roast.hours}} — HR has been notified.
+- **12-05, Advent Calendar:** "He opened today's door. Behind it: another loss."
+  **List title:** December progress
+  - <b>Day 5 K/D:</b> still {{roast.kd}}.
+  - <b>Doors remaining:</b> all of them, unfortunately.
+- **12-10, Office Party:** "The only true love is queueing with BeastGaming2002."
+  **List title:** Party report
+  - <b>White elephant gift:</b> a loss, wrapped in humiliation.
+  - <b>Caroling:</b> teammates singing him off voice chat.
+- **12-15, Mid-December Meltdown:** "Somewhere, a therapist is charging extra for December."
+  **List title:** Stocking status
+  - <b>Losses this month:</b> enough coal to fill a stocking.
+  - <b>Clutch attempts:</b> see you after the 0-4.
+- **12-20, Holiday Countdown:** "Six days until Christmas. Five until his next 0-4."
+  **List title:** Naughty list status
+  - <b>Naughty list:</b> checked twice. Still there.
+  - <b>Sugar plums:</b> he dreams of kills. He gets deaths.
+- **12-24, Christmas Eve:** "The only thing naughty this Christmas is his aim."
+  **List title:** Stocking stuffers
+  - <b>Stocking stuffers:</b> {{roast.firstDeaths}} first deaths, all coal.
+  - <b>Nice list:</b> Santa's route was missed entirely.
 - **12-31, New Year, Same K/D:** "His resolution is to survive longer. The bar is on the floor, where he can easily reach it."
   **List title:** New Year's resolutions
   - <b>"Live longer":</b> first deaths, {{roast.firstDeaths}}.
