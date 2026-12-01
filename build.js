@@ -355,7 +355,7 @@ try {
 }
 fs.mkdirSync(DIST_DIR, { recursive: true });
 fs.writeFileSync(path.join(DIST_DIR, "index.html"), out);
-["parser.js", "weekly.js", "roast.js", "nathan_epic.mp4"].forEach(function (f) {
+["parser.js", "weekly.js", "roast.js", "nathan_epic.mp4", "preview.png", "nathan_scavoni_ins.jpg"].forEach(function (f) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(DIST_DIR, f));
 });
 /* weekly view shows the newest export */
