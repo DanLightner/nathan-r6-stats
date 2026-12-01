@@ -256,7 +256,9 @@ function render(model, manual) {
     ? "<p>No map is safe. " + esc(tokens["mapsSafe.sentence"]) + "</p>" +
       "<div class=\"w\"><table><tr><th>Map</th><th>Matches</th><th>Losses</th><th>Match win %</th><th>K/D</th><th>Atk win %</th><th>Def win %</th></tr>" + allMaps.map(function (m) {
         var side = adByMap[m.name] || {};
-        return "<tr><td>" + esc(m.name) + "</td><td>" + m.matches + "</td><td class=\"bad\">▼ " + m.losses + "</td><td class=\"bad\">▼ " + fmtPct(m.winRate) + "</td><td" + (m.kd < 1 ? " class=\"bad\">▼ " : ">") + fmtKd(m.kd) + "</td>" + sideCell(side.attack) + sideCell(side.defense) + "</tr>";
+        var wr = m.winRate;
+        var wrCell = wr < 0.5 ? " class=\"bad\">▼ " : wr > 0.5 ? " class=\"good\">▲ " : ">";
+        return "<tr><td>" + esc(m.name) + "</td><td>" + m.matches + "</td><td class=\"bad\">▼ " + m.losses + "</td><td" + wrCell + fmtPct(wr) + "</td><td" + (m.kd < 1 ? " class=\"bad\">▼ " : m.kd > 1 ? " class=\"good\">▲ " : ">") + fmtKd(m.kd) + "</td>" + sideCell(side.attack) + sideCell(side.defense) + "</tr>";
       }).join("") + "</table></div>" +
       (ad.overall
         ? "<p>Attack overall: <span class=\"bad\">▼ " + esc(ad.overall.attackWinRate) + " round win rate, " + esc(ad.overall.attackKd) + " K/D</span>. Defense K/D: <span class=\"bad\">▼ " + esc(ad.overall.defenseKd) + "</span>.</p>"
@@ -294,8 +296,10 @@ function highlightText(highlights) {
 function sideCell(pct) {
   if (pct == null) return "<td>—</td>";
   var n = parseFloat(String(pct).replace("%", ""));
-  var isBad = Number.isFinite(n) && n < 50;
-  return "<td" + (isBad ? " class=\"bad\">▼ " : ">") + esc(pct) + "</td>";
+  if (!Number.isFinite(n)) return "<td>" + esc(pct) + "</td>";
+  if (n < 50) return "<td class=\"bad\">▼ " + esc(pct) + "</td>";
+  if (n > 50) return "<td class=\"good\">▲ " + esc(pct) + "</td>";
+  return "<td>" + esc(pct) + "</td>";
 }
 
 function operatorsTable(ops) {
