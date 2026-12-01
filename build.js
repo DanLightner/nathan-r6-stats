@@ -355,7 +355,15 @@ try {
 }
 fs.mkdirSync(DIST_DIR, { recursive: true });
 fs.writeFileSync(path.join(DIST_DIR, "index.html"), out);
-["parser.js", "weekly.js", "roast.js", "nathan_epic.mp4", "preview.png", "nathan_scavoni_ins.jpg"].forEach(function (f) {
+var SITE_URL = "https://nathan-scavoni-r6-stats.netlify.app";
+fs.writeFileSync(path.join(DIST_DIR, "robots.txt"),
+  "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "/sitemap.xml\n");
+fs.writeFileSync(path.join(DIST_DIR, "sitemap.xml"),
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  '  <url><loc>' + SITE_URL + '/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n' +
+  '</urlset>\n');
+["parser.js", "weekly.js", "roast.js", "nathan_epic.mp4", "preview.png", "nathan_scavoni_ins.jpg", "google3c81a03c51892dc5.html"].forEach(function (f) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(DIST_DIR, f));
 });
 /* weekly view shows the newest export */
