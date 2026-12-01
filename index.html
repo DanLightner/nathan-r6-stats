@@ -102,6 +102,24 @@ html[data-holiday] video{border-radius:10px;border:1px solid #3a5f8a;box-shadow:
 html[data-holiday] thead th,html[data-holiday] table tr:first-child th{position:sticky;top:0;z-index:2;background:#182c46;box-shadow:0 1px 0 #24405f}
 footer{max-width:1000px;margin:8px auto 32px;padding:0 16px;text-align:center;font-size:12px}
 @media (prefers-reduced-motion:reduce){.shooting-star{animation:none;display:none}}
+.xmas-xtra{display:none}
+@media (min-width:2000px){
+.xmas-decor.left{left:auto;right:calc(50vw + 516px)}
+.xmas-decor.right{right:auto;left:calc(50vw + 516px)}
+}
+@media (min-width:3200px){
+:root{--xgap:calc(50vw - 516px)}
+.xmas-decor.left,.xmas-decor.right{width:min(30vw,(100vw - 1040px)/2,540px);max-height:92vh}
+.xmas-xtra{display:block}
+.xl-pine{left:calc((var(--xgap) - 560px)*.15);width:210px;transform:translateX(-50%)}
+.xl-gifts{left:calc((var(--xgap) - 560px)*.38);width:200px;transform:translateX(-50%);bottom:7vh}
+.xl-canes{left:calc((var(--xgap) - 560px)*.62);width:190px;transform:translateX(-50%)}
+.xl-orn{left:calc((var(--xgap) - 560px)*.85);width:110px;transform:translateX(-50%);bottom:24vh}
+.xr-gifts{right:calc((var(--xgap) - 560px)*.15);width:200px;transform:translateX(50%);bottom:9vh}
+.xr-canes{right:calc((var(--xgap) - 560px)*.38);width:190px;transform:translateX(50%)}
+.xr-pine{right:calc((var(--xgap) - 560px)*.62);width:210px;transform:translateX(50%)}
+.xr-orn{right:calc((var(--xgap) - 560px)*.85);width:110px;transform:translateX(50%);bottom:28vh}
+}
 </style>
 </head>
 <body>
@@ -250,6 +268,82 @@ footer{max-width:1000px;margin:8px auto 32px;padding:0 16px;text-align:center;fo
 <rect x="348" y="605" width="48" height="10" rx="4" fill="#d9a83c"/>
 <rect x="366" y="605" width="7" height="37" fill="#c0392b"/>
 </g>
+</svg>
+<svg class="xmas-decor xmas-xtra xl-pine" viewBox="0 0 200 240" aria-hidden="true" focusable="false">
+<path d="M0 224 Q50 202 100 222 T200 216 V240 H0 Z" fill="#e6eefb" opacity=".9"/>
+<g transform="translate(62 212)"><path d="M0 -108 L34 -56 L14 -56 L44 0 L-44 0 L-14 -56 L-34 -56 Z" fill="#0e2f1c"/><rect x="-6" y="0" width="12" height="22" fill="#3a2a1a"/></g>
+<g transform="translate(142 220) scale(.7)"><path d="M0 -108 L34 -56 L14 -56 L44 0 L-44 0 L-14 -56 L-34 -56 Z" fill="#0e2f1c"/><rect x="-6" y="0" width="12" height="22" fill="#3a2a1a"/></g>
+<circle cx="52" cy="150" r="3.5" fill="#ff5a5a"/><circle cx="80" cy="170" r="3.5" fill="#f2c14e"/><circle cx="140" cy="160" r="3.5" fill="#6fd3a0"/><circle cx="165" cy="180" r="3.5" fill="#7db9f0"/>
+</svg>
+<svg class="xmas-decor xmas-xtra xl-gifts" viewBox="0 0 200 190" aria-hidden="true" focusable="false">
+<path d="M0 172 Q50 155 100 172 T200 166 V190 H0Z" fill="#e6eefb" opacity=".9"/>
+<g>
+<rect x="12" y="96" width="62" height="62" rx="6" fill="#b3392f"/>
+<rect x="8" y="86" width="70" height="15" rx="5" fill="#a02c24"/>
+<rect x="38" y="86" width="10" height="72" fill="#f2c14e"/>
+<circle cx="43" cy="79" r="9" fill="#f2c14e"/><circle cx="43" cy="79" r="4" fill="#c0392b"/>
+<rect x="92" y="112" width="56" height="54" rx="6" fill="#2e6fb0" transform="rotate(-5 120 139)"/>
+<rect x="88" y="103" width="64" height="14" rx="5" fill="#275f96" transform="rotate(-5 120 139)"/>
+<rect x="116" y="103" width="9" height="62" fill="#f2c14e" transform="rotate(-5 120 139)"/>
+<rect x="146" y="126" width="44" height="42" rx="5" fill="#3f8f4f"/>
+<rect x="142" y="118" width="52" height="12" rx="4" fill="#357a43"/>
+<rect x="164" y="118" width="8" height="50" fill="#f2c14e"/>
+</g>
+</svg>
+<svg class="xmas-decor xmas-xtra xl-canes" viewBox="0 0 220 200" aria-hidden="true" focusable="false">
+<path d="M0 184 Q60 168 110 184 T220 178 V200 H0Z" fill="#e6eefb" opacity=".9"/>
+<g stroke-linecap="round" fill="none">
+<path d="M64 192 V96 q0 -46 40 -46 q40 0 40 34" stroke="#f5f0e6" stroke-width="15"/>
+<path d="M64 192 V96 q0 -46 40 -46 q40 0 40 34" stroke="#c0392b" stroke-width="15" stroke-dasharray="10 12"/>
+<path d="M150 192 V120 q0 -38 32 -38 q32 0 32 24" stroke="#f5f0e6" stroke-width="13"/>
+<path d="M150 192 V120 q0 -38 32 -38 q32 0 32 24" stroke="#2e6fb0" stroke-width="13" stroke-dasharray="9 11"/>
+</g>
+</svg>
+<svg class="xmas-decor xmas-xtra xl-orn" viewBox="0 0 120 170" aria-hidden="true" focusable="false">
+<line x1="60" y1="0" x2="60" y2="64" stroke="#7d8aa0" stroke-width="3"/>
+<rect x="46" y="58" width="28" height="12" rx="4" fill="#f2c14e"/>
+<circle cx="60" cy="112" r="38" fill="#c0392b"/>
+<circle cx="60" cy="112" r="38" fill="none" stroke="#f2c14e" stroke-width="4" stroke-dasharray="7 7"/>
+<ellipse cx="46" cy="98" rx="10" ry="7" fill="#fff" opacity=".35" transform="rotate(-28 46 98)"/>
+<path d="M60 148 q10 10 0 16 q-10 -6 0 -16" fill="#f2c14e"/>
+</svg>
+<svg class="xmas-decor xmas-xtra xr-gifts" viewBox="0 0 200 190" aria-hidden="true" focusable="false">
+<path d="M0 172 Q50 155 100 172 T200 166 V190 H0Z" fill="#e6eefb" opacity=".9"/>
+<g>
+<rect x="12" y="96" width="62" height="62" rx="6" fill="#b3392f"/>
+<rect x="8" y="86" width="70" height="15" rx="5" fill="#a02c24"/>
+<rect x="38" y="86" width="10" height="72" fill="#f2c14e"/>
+<circle cx="43" cy="79" r="9" fill="#f2c14e"/><circle cx="43" cy="79" r="4" fill="#c0392b"/>
+<rect x="92" y="112" width="56" height="54" rx="6" fill="#2e6fb0" transform="rotate(-5 120 139)"/>
+<rect x="88" y="103" width="64" height="14" rx="5" fill="#275f96" transform="rotate(-5 120 139)"/>
+<rect x="116" y="103" width="9" height="62" fill="#f2c14e" transform="rotate(-5 120 139)"/>
+<rect x="146" y="126" width="44" height="42" rx="5" fill="#3f8f4f"/>
+<rect x="142" y="118" width="52" height="12" rx="4" fill="#357a43"/>
+<rect x="164" y="118" width="8" height="50" fill="#f2c14e"/>
+</g>
+</svg>
+<svg class="xmas-decor xmas-xtra xr-canes" viewBox="0 0 220 200" aria-hidden="true" focusable="false">
+<path d="M0 184 Q60 168 110 184 T220 178 V200 H0Z" fill="#e6eefb" opacity=".9"/>
+<g stroke-linecap="round" fill="none">
+<path d="M64 192 V96 q0 -46 40 -46 q40 0 40 34" stroke="#f5f0e6" stroke-width="15"/>
+<path d="M64 192 V96 q0 -46 40 -46 q40 0 40 34" stroke="#c0392b" stroke-width="15" stroke-dasharray="10 12"/>
+<path d="M150 192 V120 q0 -38 32 -38 q32 0 32 24" stroke="#f5f0e6" stroke-width="13"/>
+<path d="M150 192 V120 q0 -38 32 -38 q32 0 32 24" stroke="#2e6fb0" stroke-width="13" stroke-dasharray="9 11"/>
+</g>
+</svg>
+<svg class="xmas-decor xmas-xtra xr-pine" viewBox="0 0 200 240" aria-hidden="true" focusable="false">
+<path d="M0 224 Q50 202 100 222 T200 216 V240 H0 Z" fill="#e6eefb" opacity=".9"/>
+<g transform="translate(62 212)"><path d="M0 -108 L34 -56 L14 -56 L44 0 L-44 0 L-14 -56 L-34 -56 Z" fill="#0e2f1c"/><rect x="-6" y="0" width="12" height="22" fill="#3a2a1a"/></g>
+<g transform="translate(142 220) scale(.7)"><path d="M0 -108 L34 -56 L14 -56 L44 0 L-44 0 L-14 -56 L-34 -56 Z" fill="#0e2f1c"/><rect x="-6" y="0" width="12" height="22" fill="#3a2a1a"/></g>
+<circle cx="52" cy="150" r="3.5" fill="#ff5a5a"/><circle cx="80" cy="170" r="3.5" fill="#f2c14e"/><circle cx="140" cy="160" r="3.5" fill="#6fd3a0"/><circle cx="165" cy="180" r="3.5" fill="#7db9f0"/>
+</svg>
+<svg class="xmas-decor xmas-xtra xr-orn" viewBox="0 0 120 170" aria-hidden="true" focusable="false">
+<line x1="60" y1="0" x2="60" y2="64" stroke="#7d8aa0" stroke-width="3"/>
+<rect x="46" y="58" width="28" height="12" rx="4" fill="#f2c14e"/>
+<circle cx="60" cy="112" r="38" fill="#c0392b"/>
+<circle cx="60" cy="112" r="38" fill="none" stroke="#f2c14e" stroke-width="4" stroke-dasharray="7 7"/>
+<ellipse cx="46" cy="98" rx="10" ry="7" fill="#fff" opacity=".35" transform="rotate(-28 46 98)"/>
+<path d="M60 148 q10 10 0 16 q-10 -6 0 -16" fill="#f2c14e"/>
 </svg>
 <div class="shooting-star" aria-hidden="true"></div>
 <main>
