@@ -38,7 +38,8 @@ th button,select{font:inherit;color:inherit;background:none;border:0;cursor:poin
 <body>
 <main>
 <header><h1>BeastGaming2002</h1><div class="m">The worst player in existence, as argued by a hand-picked pile of his Rainbow Six Siege ranked lowlights.</div></header>
-<section><h2>BeastGaming2002: A Global Concern</h2>
+<section id="roast-main"><h2 id="roast-heading">BeastGaming2002: A Global Concern</h2>
+<div id="roast-body">
 <p>Scientists have studied famine, drought and plague. None of them prepared us for a <b>{{roast.kd}} K/D</b> — a number so low it qualifies as a public health statistic.</p>
 <p><b>{{roast.kills}} kills. {{roast.deaths}} deaths.</b> This isn't a player. It's a charity that donates kills to strangers, and everywhere he queues, the matchmaking suffers for it.</p>
 <p><b>{{roast.hours}} hours</b> on the tracker. That's not experience. That's a hostage situation. {{season.name}} ranked shows <b>{{roast.seasonWins}} wins and {{roast.seasonLosses}} losses</b> — he is reliably, statistically, bad.</p>
@@ -49,8 +50,9 @@ th button,select{font:inherit;color:inherit;background:none;border:0;cursor:poin
 <p>And <b>Goyo</b>: a <b>{{roast.goyoKd}} K/D</b>. {{roast.goyoKills}} {{roast.goyoKillsPlural}}, {{roast.goyoDeaths}} deaths. Goyo has asked not to be contacted. At this point, neither has anyone else.</p>
 <p>The teammates have suffered enough. The enemies have it easy. Everyone loses except the scoreboard, which finally found someone to root for.</p>
 <p><b>Beast:</b> the name. <b>Gaming:</b> technically. <b>2002:</b> possibly the last year anyone felt safe.</p>
+</div>
 <small class="m">{{roast.asOf}}</small></section>
-<section><h2>What it's like playing with BeastGaming2002</h2><ul>
+<section id="roast-list"><h2 id="roast-list-title">What it's like playing with BeastGaming2002</h2><ul id="roast-items">
 <li><b>You will play a man down.</b> {{roast.firstDeaths}} first deaths and counting — help arrives around the time the round does.</li>
 <li><b>Clutches are a group project.</b> He tags "1v3 Lost" on the way out, usually twice.</li>
 <li><b>Team kills happen.</b> {{roast.tk}} so far — he doesn't just lose, he takes teammates with him.</li>
@@ -79,6 +81,8 @@ th button,select{font:inherit;color:inherit;background:none;border:0;cursor:poin
 </main>
 <script src="parser.js?v=2"></script>
 <script src="weekly.js?v=8"></script>
+<script src="roast-data.js?v=1"></script>
+<script src="roast.js?v=1"></script>
 <script>document.querySelectorAll("main").forEach(function(m){m.innerHTML=m.innerHTML.replace(/\{\{[^}]*\}\}/g,"—")});</script>
 </body>
 </html>

@@ -9,6 +9,7 @@ var crypto = require("crypto");
 var P = require("./parser.js");
 var T = require("./totals.js");
 var TT = require("./tracker-tabs.js");
+var RMD = require("./roast-md.js");
 
 var ROOT = __dirname;
 var EXPORTS_DIR = path.join(ROOT, "exports");
@@ -17,6 +18,7 @@ var MIN_OVERLAP = 5;
 /* Only Ranked matches are counted; other modes stay in the raw export for
    day-header verification but never enter history, totals, or the weekly view. */
 var COUNTED_MODES = ["Ranked"];
+var WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 var log = [];
 var warnings = [];
@@ -353,12 +355,43 @@ try {
 }
 fs.mkdirSync(DIST_DIR, { recursive: true });
 fs.writeFileSync(path.join(DIST_DIR, "index.html"), out);
-["parser.js", "weekly.js", "nathan_epic.mp4"].forEach(function (f) {
+["parser.js", "weekly.js", "roast.js", "nathan_epic.mp4"].forEach(function (f) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(DIST_DIR, f));
 });
 /* weekly view shows the newest export */
 var newest = exportsParsed[exportsParsed.length - 1];
 fs.writeFileSync(path.join(DIST_DIR, "weekly.txt"), newest ? newest.text : "");
+
+/* ---------- daily roast bank ----------
+   roasts.json feeds dist/roast-data.js: the token map (same values build.js
+   substitutes into index.html, minus html.* fragments) plus the roast entries.
+   roast.js picks today's entry client-side in America/New_York. */
+var roastsMdFile = path.join(ROOT, "roasts.md");
+var roastsJsonFile = path.join(ROOT, "roasts.json");
+var roasts = null;
+var roastsSource = null;
+if (fs.existsSync(roastsMdFile)) {
+  try {
+    roasts = RMD.parseRoastsMd(fs.readFileSync(roastsMdFile, "utf8"));
+  } catch (e) {
+    fail("roasts.md: parse error — " + e.message);
+  }
+  roastsSource = "roasts.md";
+} else if (fs.existsSync(roastsJsonFile)) {
+  var bank = readJson(roastsJsonFile);
+  roasts = (bank && bank.roasts) || [];
+  roastsSource = "roasts.json";
+}
+if (roasts) {
+  validateRoasts(roasts, roastsSource);
+  var clientTokens = {};
+  Object.keys(tokens).forEach(function (k) { if (k.slice(0, 5) !== "html.") clientTokens[k] = tokens[k]; });
+  fs.writeFileSync(path.join(DIST_DIR, "roast-data.js"),
+    "window.ROAST_DATA = " + JSON.stringify({ tokens: clientTokens, roasts: roasts }).replace(/</g, "\\u003c") + ";\n");
+  note(roastsSource + ": " + roasts.length + " roasts → dist/roast-data.js");
+} else {
+  note("roasts.md/roasts.json: not found — static roast sections only");
+}
 
 var agg = model.agg;
 note("season " + (season.name || "?") + ": " + agg.matches + " matches, " + agg.wins + "–" + agg.losses + (agg.draws ? "–" + agg.draws : "") +
@@ -366,5 +399,49 @@ note("season " + (season.name || "?") + ": " + agg.matches + " matches, " + agg.
 note("history: " + history.length + " counted matches from " + exportsParsed.length + " export file(s)");
 log.concat(warnings).forEach(function (l) { console.log(l); });
 console.log("BUILD OK → dist/");
+
+function validateRoasts(roasts, source) {
+  source = source || "roasts.json";
+  var bad = function (msg) { fail(source + ": " + msg); };
+  if (!Array.isArray(roasts) || !roasts.length) bad("'roasts' must be a non-empty array");
+  var seenDate = {};
+  var seenDay = {};
+  var seenWeekday = {};
+  roasts.forEach(function (r, i) {
+    var label = "entry " + i + (r && r.heading ? " (" + r.heading + ")" : "");
+    if (!r || typeof r !== "object") bad(label + " is not an object");
+    if (typeof r.heading !== "string" || !r.heading) bad(label + " missing heading");
+    if (!Array.isArray(r.paragraphs) || !r.paragraphs.length ||
+        r.paragraphs.some(function (p) { return typeof p !== "string"; })) {
+      bad(label + " paragraphs must be a non-empty string array");
+    }
+    if (r.items != null && (!Array.isArray(r.items) || r.items.some(function (it) { return typeof it !== "string"; }))) {
+      bad(label + " items must be a string array");
+    }
+    if (r.items && r.items.length && (typeof r.listTitle !== "string" || !r.listTitle)) {
+      bad(label + " has items but no listTitle");
+    }
+    if (r.date != null) {
+      if (typeof r.date !== "string" || !/^\d{2}-\d{2}$/.test(r.date)) {
+        bad(label + " bad date '" + r.date + "' (want MM-DD)");
+      }
+      var mm = +r.date.slice(0, 2);
+      var dd = +r.date.slice(3);
+      if (mm < 1 || mm > 12 || dd < 1 || dd > 31) bad(label + " impossible date '" + r.date + "'");
+      if (seenDate[r.date]) bad("duplicate date " + r.date);
+      seenDate[r.date] = true;
+    }
+    if (r.day != null) {
+      if (!Number.isInteger(r.day) || r.day < 1 || r.day > 31) bad(label + " day must be an integer 1-31");
+      if (seenDay[r.day]) bad("duplicate day " + r.day);
+      seenDay[r.day] = true;
+    }
+    if (r.weekday != null) {
+      if (WEEKDAY_NAMES.indexOf(r.weekday) === -1) bad(label + " bad weekday '" + r.weekday + "'");
+      if (seenWeekday[r.weekday]) bad("duplicate weekday " + r.weekday);
+      seenWeekday[r.weekday] = true;
+    }
+  });
+}
 
 function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
