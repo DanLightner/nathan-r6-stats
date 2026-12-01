@@ -1,0 +1,460 @@
+Dec 1
+3
+RPΔ
+-6
+1 W
+2 L
+K/D
+0.30
+K
+3
+D
+10
+HS%
+33.3%
+7h agoClubhouse
+Ranked
+Score
+0
+:
+4
+Victim
+RP
+RP
+3,000
+-6
+K/D
+0.25
+K/D/A
+1
+4
+0
+HS %
+100.0%
+7h agoOutback
+Ranked
+Score
+3
+:
+5
+1v1 Lost
+TK
+RP
+RP
+3,006
+-30
+K/D
+0.33
+K/D/A
+2
+6
+1
+HS %
+0.0%
+8h agoOutback
+Ranked
+Score
+2
+:
+0
+RP
+RP
+3,036
++30
+K/D
+0.00
+K/D/A
+0
+0
+0
+HS %
+0.0%
+Nov 30
+1
+RPΔ
+-31
+0 W
+1 L
+K/D
+0.25
+K
+1
+D
+4
+HS%
+0.0%
+17h agoOutback
+Ranked
+Score
+0
+:
+4
+1v1 Lost
+Victim
+RP
+RP
+3,006
+-31
+K/D
+0.25
+K/D/A
+1
+4
+0
+HS %
+0.0%
+Nov 29
+3
+RPΔ
+-30
+1 W
+2 L
+K/D
+0.85
+K
+11
+D
+13
+HS%
+18.2%
+1d agoKafe Dostoyevsky
+Ranked
+Score
+1
+:
+4
+1v1 Lost
+Victim
+RP
+RP
+3,037
+-29
+K/D
+0.40
+K/D/A
+2
+5
+2
+HS %
+0.0%
+2d agoVilla
+Ranked
+Score
+2
+:
+4
+2K
+RP
+RP
+3,066
+-34
+K/D
+1.00
+K/D/A
+4
+4
+1
+HS %
+0.0%
+2d agoConsulate
+Ranked
+Score
+4
+:
+2
+1v1 Clutch
+3K
+RP
+RP
+3,100
++33
+K/D
+1.25
+K/D/A
+5
+4
+0
+HS %
+40.0%
+Nov 28
+9
+RPΔ
++28
+4 W
+4 L
+K/D
+0.56
+K
+20
+D
+36
+HS%
+25.0%
+2d agoClubhouse
+Ranked
+Score
+3
+:
+0
+RP
+RP
+3,067
++33
+K/D
+2.00
+K/D/A
+2
+1
+0
+HS %
+0.0%
+2d agoBorder
+Ranked
+Score
+1
+:
+4
+RP
+RP
+3,034
+-32
+K/D
+0.25
+K/D/A
+1
+4
+2
+HS %
+100.0%
+2d agoOutback
+Ranked
+Score
+4
+:
+2
+3K
+RP
+RP
+3,066
++35
+K/D
+1.00
+K/D/A
+5
+5
+2
+HS %
+40.0%
+2d agoNighthaven Labs
+Ranked
+Score
+5
+:
+4
+RP
+RP
+3,031
++29
+K/D
+0.00
+K/D/A
+0
+6
+2
+HS %
+0.0%
+3d agoBank
+Unranked
+Score
+4
+:
+2
+K/D
+0.75
+K/D/A
+3
+4
+0
+HS %
+0.0%
+3d agoBorder
+Ranked
+Score
+0
+:
+4
+1v1 Lost
+Victim
+RP
+RP
+3,002
+-30
+K/D
+0.50
+K/D/A
+2
+4
+0
+HS %
+50.0%
+3d agoOregon
+Ranked
+Score
+4
+:
+1
+RP
+RP
+3,032
++32
+K/D
+0.67
+K/D/A
+2
+3
+1
+HS %
+0.0%
+3d agoChalet
+Ranked
+Score
+2
+:
+4
+1v3 Lost
+x2
+RP
+RP
+3,000
+-9
+K/D
+0.25
+K/D/A
+1
+4
+1
+HS %
+0.0%
+3d agoClubhouse
+Ranked
+Score
+2
+:
+4
+3K
+RP
+RP
+3,009
+-30
+K/D
+0.80
+K/D/A
+4
+5
+2
+HS %
+25.0%
+Nov 27
+3
+RPΔ
+-31
+1 W
+2 L
+K/D
+0.29
+K
+5
+D
+17
+HS%
+20.0%
+3d agoClubhouse
+Ranked
+Score
+1
+:
+4
+RP
+RP
+3,039
+-29
+K/D
+0.25
+K/D/A
+1
+4
+0
+HS %
+100.0%
+3d agoConsulate
+Ranked
+Score
+3
+:
+5
+RP
+RP
+3,068
+-32
+K/D
+0.43
+K/D/A
+3
+7
+2
+HS %
+0.0%
+3d agoClubhouse
+Ranked
+Score
+5
+:
+3
+1v3 Lost
+RP
+RP
+3,100
++30
+K/D
+0.17
+K/D/A
+1
+6
+3
+HS %
+0.0%
+Nov 26
+1
+RPΔ
+-30
+0 W
+1 L
+K/D
+0.25
+K
+1
+D
+4
+HS%
+100.0%
+4d agoLair
+Ranked
+Score
+0
+:
+4
+Victim
+1v3 Lost
+x2
+RP
+RP
+3,070
+-30
+K/D
+0.25
+K/D/A
+1
+4
+0
+HS %
+100.0%
