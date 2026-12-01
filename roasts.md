@@ -1123,6 +1123,626 @@ Sorted by feasibility:
 - <b>The audience:</b> for watching what his team couldn't stop.
 - <b>Blooper reel:</b> mistaken for the original cut because the footage is identical.
 
+## 62. The Fruitcake
+
+**Heading:** Regifted Once Again
+
+**Date:** 12-01
+
+**Paragraphs**
+- December 1st. The fruitcake has been regifted for the ninth consecutive year, and it is still in better shape than BeastGaming2002's ranked record.
+- <b>{{roast.seasonLosses}} losses</b> across {{roast.matches}} matches. Nobody has regifted a loss this efficiently since the fruitcake established the benchmark.
+- His K/D sits at <b>{{roast.kd}}</b>. For reference, the fruitcake's K/D against the trash can is also below 1.00, but at least it stays frozen.
+- <b>{{roast.firstDeaths}} first deaths</b>. Every December, teammates unwrapping their queue find the same gift: him, dead, before the round starts.
+- The tracker shows <b>{{roast.hours}} hours</b> of gameplay. That is roughly the shelf life of the fruitcake he keeps avoiding.
+- This year he tried a new strategy: queue less. It lasted until {{roast.hours}} hours proved otherwise.
+
+**List title:** Holiday return policy
+- <b>Regifted:</b> {{roast.seasonLosses}} losses, no refunds.
+- <b>Ingredients:</b> {{roast.kills}} kills, {{roast.deaths}} deaths, zero remorse.
+- <b>Shelf life:</b> expired in {{roast.worstMap}}, where his win rate is {{roast.worstMapRate}}.
+- <b>Warning label:</b> may cause {{roast.zeroKills}} zero-kill performances.
+
+## 63. Two Fronts
+
+**Heading:** Attack and Defense, Both Bad
+
+**Date:** 12-02
+
+**Paragraphs**
+- Christmas comes in two flavors: attack and defense. BeastGaming2002 brings a third: <b>both, simultaneously.</b>
+- On attack he wins <b>{{roast.attackWinRate}}</b> of rounds. On defense he wins <b>{{roast.defenseWinRate}}</b>. Neither side of the map has ever forgiven him.
+- <b>{{roast.roundsLost}} rounds lost</b> out of {{roast.roundsPlayed}} played. The scoreboard keeps two columns of evidence, and both are damning.
+- His <b>{{roast.worstOperator}}</b> at <b>{{roast.worstOperatorKd}} K/D</b> suggests even his comfort picks file complaints.
+- With <b>{{roast.ohFour}} scoreless 0-4 defeats</b>, he has achieved the rare feat of losing on both sides of the scoreboard at once.
+- {{season.name}} ranked has <b>{{roast.seasonRpDelta}} RP</b> to show for it. The rank system has stopped asking questions.
+
+**List title:** Two-front casualty report
+- <b>Attack front:</b> {{roast.attackWinRate}} round win rate.
+- <b>Defense front:</b> {{roast.defenseWinRate}} round win rate, consistently available for questioning.
+- <b>Casualties:</b> {{roast.roundsLost}} rounds, all of them his fault.
+- <b>Morale:</b> prior season was {{roast.priorWinRate}} win rate; this season is a sequel.
+
+## 64. The Regift
+
+**Heading:** Passed Around Like a Fruitcake
+
+**Date:** 12-03
+
+**Paragraphs**
+- Every December, someone gives BeastGaming2002 a chance. Every January, someone asks for it back.
+- <b>{{roast.moreDeaths}} matches</b> this season ended with more deaths than kills. That is not a stat line; it is a pattern of behavior.
+- His <b>{{roast.avgDeaths}} deaths per match</b> versus <b>{{roast.avgKills}} kills</b> means he contributes to the death count like a public service.
+- The longest loss streak on record is <b>{{roast.longestLossStreak}}</b>. Current streak: <b>{{roast.currentLossStreak}}</b>. The streaks have begun exchanging holiday cards.
+- Even his best operator, <b>{{roast.bestOperator}}</b> at <b>{{roast.bestOperatorKd}} K/D</b>, is fighting a losing war with a traitorous roster.
+- {{roast.hs}} headshot rate suggests his aim is less "off" and more "conceptually elsewhere."
+
+**List title:** Re-gifting history
+- <b>Year 1:</b> "he'll improve."
+- <b>Year 2:</b> "he's due."
+- <b>Year {{roast.matches}}:</b> "the evidence has been regifted {{roast.seasonLosses}} times."
+- <b>Final notice:</b> {{roast.zeroKills}} zero-kill matches and counting.
+
+## 65. Stocking Coal
+
+**Heading:** First Deaths, All Coal
+
+**Date:** 12-04
+
+**Paragraphs**
+- The Naughty List does not need a spreadsheet. It needs a stocking, and BeastGaming2002's stocking is <b>{{roast.firstDeaths}} lumps of coal</b> deep.
+- Every first death is a round where the enemy team opened a present: a free kill, unwrapped, no effort required.
+- His <b>{{roast.kda}}</b> K/D/A tells the story: {{roast.assists}} assists spread across {{roast.matches}} matches is generosity to a fault — the wrong kind.
+- <b>{{roast.roundsLost}} rounds lost</b> is the real measure of his contribution: mostly spectator.
+- The friendly fire record — <b>{{roast.friendlyFire}}</b> — means even his stocking is dangerous to approach.
+- Prior season he managed {{roast.priorWinRate}} wins. This season the coal has settled permanently at the bottom.
+
+**List title:** Stocking inventory
+- <b>Coal lumps:</b> {{roast.firstDeaths}} first deaths.
+- <b>Regifted mittens:</b> {{roast.tkSentence}}
+- <b>Scarf:</b> lost with the {{roast.worstMap}} rounds, {{roast.worstMapRate}} win rate.
+- <b>Sugar plum:</b> one clutch, still pending since {{roast.hours}} hours ago.
+
+## 66. Advent Calendar
+
+**Heading:** A Loss Behind Every Door
+
+**Date:** 12-05
+
+**Paragraphs**
+- An advent calendar has twenty-four doors. BeastGaming2002's December has <b>{{roast.seasonLosses}} losses</b>, which is to say: the calendar is load-bearing.
+- Each door opens to the same thing — a scoreboard where he is <b>{{roast.kd}} K/D</b> and the day ends in a loss.
+- <b>{{roast.draws}} draws</b> are the only mercy December has shown him, and even those feel negotiated.
+- His <b>{{roast.mostPlayedMap}}</b> has claimed {{roast.mostPlayedMapCount}} of his matches — the map has become his true December home.
+- <b>{{roast.latestRp}} RP</b> is where the countdown currently stands. Each loss is a door closing.
+- By New Year's the calendar will be empty, and so will his confidence, which was already running on fumes.
+
+**List title:** Door-by-door damage
+- <b>Doors opened:</b> {{roast.matches}} matches.
+- <b>Doors slammed:</b> {{roast.seasonLosses}} losses.
+- <b>Prize behind door {{roast.ohFour}}:</b> a 0-4, the calendar's cruelest gift.
+- <b>Final door:</b> opens January 1st to the same K/D.
+
+## 67. Elf on the Shelf
+
+**Heading:** The Elf Files a Report
+
+**Date:** 12-06
+
+**Paragraphs**
+- Somewhere on the shelf of every ranked lobby sits an elf: small, watchful, taking notes. His name is BeastGaming2002, and his report is a crime scene.
+- <b>{{roast.clutchesLost}} clutch losses</b> on file. The elf has stopped counting and started photographing.
+- The elf's official report reads: "Subject displayed {{roast.kd}} K/D over {{roast.matches}} observed matches. Recommend immediate shelf removal."
+- <b>{{roast.operatorsPlayed}} operators</b> were catalogued. The elf notes the subject rotated through them like a child raiding a toy box and losing every piece.
+- <b>{{roast.worstOperator}} at {{roast.worstOperatorKd}} K/D</b> earned the elf's special commendation for consistent underperformance.
+- The shelf's only rule — "don't touch anything" — was broken {{roast.zeroKills}} times, resulting in zero kills.
+
+**List title:** Elf's incident log
+- <b>Incident {{roast.ohFour}}:</b> 0-4 defeat, filed under "acts of quiet violence."
+- <b>Incident streak:</b> {{roast.currentLossStreak}} consecutive losses and counting.
+- <b>Evidence:</b> {{roast.deaths}} deaths, all photographed.
+- <b>Recommendation:</b> shelf stays. Subject does not.
+
+## 68. Letters to Santa
+
+**Heading:** Returned, Marked "No"
+
+**Date:** 12-07
+
+**Paragraphs**
+- Every year BeastGaming2002 writes to Santa. Every year the letter comes back stamped <b>NO</b>, because the post office has seen the tracker.
+- His requested gift is always the same: <b>one (1) win.</b> The return address is always the same: <b>loss.</b>
+- <b>{{roast.seasonRpDelta}} RP</b> this season is the postal service's way of saying the wish was denied.
+- His <b>{{roast.kda}}</b> K/D/A is the handwriting analysis: enthusiastic, illegible, and legally actionable.
+- The North Pole's workshop has {{roast.operatorsPlayed}} stations. He visited all of them and broke every toy.
+- Santa's response this year was a single word, delivered in elf: <b>"No."</b>
+
+**List title:** Correspondence log
+- <b>Letters sent:</b> {{roast.matches}} wishes.
+- <b>Letters returned:</b> {{roast.seasonLosses}} stamped NO.
+- <b>Special delivery:</b> {{roast.ohFour}} copies of "you lost 0-4."
+- <b>Next year's request:</b> already denied, preemptively.
+
+## 69. Mistletoe
+
+**Heading:** Do Not Stand Under This
+
+**Date:** 12-08
+
+**Paragraphs**
+- Mistletoe is supposed to be romantic. Under BeastGaming2002, it is a <b>kill zone</b> — enemies learn to aim for the berries.
+- <b>{{roast.firstDeaths}} first deaths</b> means he is functionally standing under mistletoe every round, waiting for the inevitable.
+- His <b>{{roast.hs}} headshot rate</b> suggests even his own aim treats him like holiday decor.
+- The <b>{{roast.friendlyFire}}</b> friendly fire record means the mistletoe isn't the only thing under which people die.
+- <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b> is the forest where this particular species of mistletoe grows.
+- Extermination is recommended. The <b>{{roast.bestMap}}</b> at <b>{{roast.bestMapRate}}</b> proves a survivable habitat exists — for literally anyone else.
+
+**List title:** Mistletoe hazard report
+- <b>Hazard level:</b> lethal, festive, recurring.
+- <b>Fatality count:</b> {{roast.deaths}} deaths, all avoidable.
+- <b>Safe distance:</b> {{roast.roundsLost}} rounds of evidence suggests infinite.
+- <b>Removal cost:</b> one decent player, still uncut.
+
+## 70. Figgy Pudding
+
+**Heading:** Nobody Asked for Seconds
+
+**Date:** 12-09
+
+**Paragraphs**
+- Figgy pudding is dense, heavy, and nobody finishes it. BeastGaming2002's ranked career is the same: dense, heavy, and <b>{{roast.seasonLosses}} portions too many.</b>
+- <b>{{roast.roundsLost}} rounds lost</b> is the pudding's crumb trail — evidence of a meal nobody enjoyed.
+- His <b>{{roast.avgKills}} kills per match</b> is the fig content: present in theory, absent in practice.
+- The <b>{{roast.ohFour}} 0-4 defeats</b> are the times the pudding was served and immediately sent back.
+- <b>{{roast.hours}} hours</b> of gameplay means he has eaten this pudding so many times it has achieved sentience and filed a complaint.
+- This year he tried a low-sugar diet: fewer rounds. The pudding simply got denser.
+
+**List title:** Pudding review
+- <b>Texture:</b> {{roast.kd}} K/D, dense and joyless.
+- <b>Flavor:</b> {{roast.zeroKills}} zero-kill matches, no fig detected.
+- <b>Serving suggestion:</b> none. Dispose of properly.
+- <b>Seconds:</b> declined {{roast.seasonLosses}} times.
+
+## 71. Office Party
+
+**Heading:** The White Elephant Gift
+
+**Date:** 12-10
+
+**Paragraphs**
+- The office party's white elephant exchange has one rule: you can re-gift anything. BeastGaming2002 has been re-gifted <b>{{roast.seasonLosses}} times</b> and the wrapping paper is wearing thin.
+- His K/D of <b>{{roast.kd}}</b> is the gift tag that says "regift immediately, do not open."
+- <b>{{roast.moreDeaths}}</b> matches with more deaths than kills — the white elephant has learned to fight back.
+- The <b>{{roast.friendlyFire}}</b> TK record means the gift is also mildly explosive.
+- He is both the gift and the person who doesn't want it.
+- By the time the party ends, every desk has him, nobody's happy, and the loss count hits <b>{{roast.draws}} draws</b> of mercy.
+
+**List title:** White elephant ledger
+- <b>Gift received:</b> BeastGaming2002, condition: used, {{roast.kd}} K/D.
+- <b>Times re-gifted:</b> {{roast.seasonLosses}}.
+- <b>Return policy:</b> none. It's already home.
+- <b>Party favor:</b> {{roast.zeroKills}} zero-kill performances as party trick.
+
+## 72. Carol Service
+
+**Heading:** Death Metal Arrangements
+
+**Date:** 12-11
+
+**Paragraphs**
+- The choir practiced "Silent Night" for weeks. BeastGaming2002 contributed the bridge: <b>{{roast.firstDeaths}} first deaths</b> of dramatic silence.
+- His <b>{{roast.deaths}} deaths</b> have been set to music by someone with too much time and too little mercy.
+- The <b>{{roast.ohFour}} 0-4 defeats</b> are the carol's key change — technically impressive, emotionally devastating.
+- <b>{{roast.worstOperator}} at {{roast.worstOperatorKd}} K/D</b> sang the bassline. Nobody heard it coming.
+- <b>{{roast.latestRp}} RP</b> is the choir's current standing: flat, off-key, and dropping.
+- The congregation's response was unanimous: <b>{{roast.zeroKills}}.</b> Not a sound.
+
+**List title:** Carol service program
+- <b>Opening hymn:</b> {{roast.kd}} K/D, performed with feeling.
+- <b>Solo:</b> {{roast.firstDeaths}} first deaths, mic'd for maximum impact.
+- <b>Refrain:</b> "another loss" × {{roast.seasonLosses}}.
+- <b>Finale:</b> {{roast.ohFour}} 0-4, the loudest silence of the night.
+
+## 73. Secret Santa
+
+**Heading:** Everyone Draws Him, Nobody Keeps Him
+
+**Date:** 12-12
+
+**Paragraphs**
+- In the ranked lobby's Secret Santa, BeastGaming2002 is the gift everyone draws and nobody keeps.
+- <b>{{roast.seasonLosses}} losses</b> is the number of times he's been unwrapped, examined, and quietly re-gifted down the line.
+- His <b>{{roast.kda}}</b> K/D/A is the gift receipt: technically there are assists, spiritually there is nothing.
+- <b>{{roast.roundsLost}} rounds lost</b> — every Secret Santa exchange ends with someone else's name on the loss column.
+- The <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b> is the exchange table where he always ends up.
+- This year's theme was "something everyone will use." He was used exactly <b>{{roast.matches}}</b> times and enjoyed none of them.
+
+**List title:** Gift exchange results
+- <b>Gift drawn:</b> BeastGaming2002, {{roast.kd}} K/D.
+- <b>Times kept:</b> {{roast.draws}} draws, statistically.
+- <b>Re-gifted to:</b> {{roast.mostPlayedMap}}, {{roast.mostPlayedMapCount}} times.
+- <b>Wish list:</b> one win, denied.
+
+## 74. Midnight Mass
+
+**Heading:** The Respawn Cam Attendance
+
+**Date:** 12-13
+
+**Paragraphs**
+- Midnight Mass is the holiest night of the year. BeastGaming2002 attends in spirit: spectating from the respawn cam, <b>{{roast.firstDeaths}} times</b>.
+- His <b>{{roast.deaths}} deaths</b> are the candles lit for the fallen — except he's the one falling.
+- The <b>{{roast.clutchesLost}} clutch losses</b> are prayers answered with silence, then a loss screen.
+- <b>{{roast.kills}} kills</b> is the offering. It is small, it is late, and it is insufficient.
+- <b>{{roast.currentLossStreak}} current loss streak</b> is the longest-running vigil in the church's history.
+- The congregation leaves early. They have seen this before, and it always ends at <b>{{roast.seasonLosses}} losses.</b>
+
+**List title:** Midnight mass bulletin
+- <b>Attendance:</b> {{roast.matches}} masses, {{roast.seasonLosses}} departures.
+- <b>Offering:</b> {{roast.kills}} kills, insufficient.
+- <b>Candles lit:</b> {{roast.deaths}} for the fallen.
+- <b>Homily:</b> "another loss is coming." It came.
+
+## 75. Kris Kringle
+
+**Heading:** He Delivers Presents Too
+
+**Date:** 12-14
+
+**Paragraphs**
+- Kris Kringle delivers presents down chimneys. BeastGaming2002 delivers <b>{{roast.deaths}} deaths</b> down spawn points.
+- His <b>{{roast.kd}} K/D</b> is the Naughty List's official verdict: coal, everywhere, all year.
+- <b>{{roast.ohFour}} 0-4 defeats</b> is Christmas morning arriving early — the worst gift under the tree.
+- <b>{{roast.assists}} assists</b> is the plate of cookies left out: technically present, functionally useless.
+- The <b>{{roast.worstOperator}} at {{roast.worstOperatorKd}} K/D</b> is the elf that couldn't be bothered.
+- This year Santa checked the list twice, sighed, and added a footnote: <b>{{roast.firstDeaths}} first deaths.</b>
+
+**List title:** Santa's delivery manifest
+- <b>Presents delivered:</b> {{roast.seasonLosses}} lumps of coal.
+- <b>Nice list candidates:</b> zero.
+- <b>Chimney status:</b> {{roast.zeroKills}} clean sweeps, no presents found.
+- <b>Next year's forecast:</b> more coal.
+
+## 76. The Meltdown
+
+**Heading:** Therapist Surcharge Applied
+
+**Date:** 12-15
+
+**Paragraphs**
+- Mid-December is when the holiday cheer curdles. For BeastGaming2002, it curdled around <b>{{roast.seasonLosses}} losses</b> ago.
+- His <b>{{roast.longestLossStreak}} longest loss streak</b> is the moment the kettle boiled over — and nobody turned it off.
+- <b>{{roast.moreDeaths}} matches</b> with more deaths than kills is the sound of the meltdown: continuous, low, and unavoidable.
+- <b>{{roast.hs}} headshot rate</b> during the meltdown suggests his aim filed for emotional damages.
+- The <b>{{roast.friendlyFire}}</b> friendly fire means the meltdown is also radioactive.
+- His therapist has begun billing in <b>{{roast.ohFour}} 0-4 increments</b>, which is the only metric he responds to.
+
+**List title:** Meltdown incident report
+- <b>Trigger:</b> {{roast.seasonLosses}} losses.
+- <b>Duration:</b> {{roast.hours}} hours and counting.
+- <b>Casualties:</b> {{roast.deaths}} deaths, {{roast.moreDeaths}} matches' worth preventable.
+- <b>Recovery plan:</b> none. It's December.
+
+## 77. The Yule Log
+
+**Heading:** It Burns Slow and Fizzes Out
+
+**Date:** 12-16
+
+**Paragraphs**
+- The Yule Log is a tradition: burn it slowly, let it warm the room. BeastGaming2002's ranked career is the same — <b>{{roast.hours}} hours</b> of slow, smoky futility.
+- <b>{{roast.roundsPlayed}} rounds played</b>, <b>{{roast.roundsLost}} lost</b>. The log crackles, the fire dies, the loss remains.
+- His <b>{{roast.winRate}} win rate</b> is the log's temperature: technically warm, practically useless.
+- <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b> is the coldest corner of the fireplace.
+- The <b>{{roast.clutchesLost}} clutch losses</b> are the sparks that never caught.
+- By New Year's the log will be ash, and the only thing still burning is <b>{{roast.firstDeaths}} first deaths</b> of evidence.
+
+**List title:** Yule log reading
+- <b>Burn time:</b> {{roast.hours}} hours.
+- <b>Heat output:</b> {{roast.kills}} kills, barely warm.
+- <b>Embers:</b> {{roast.draws}} draws, the only warmth all year.
+- <b>Ash produced:</b> {{roast.deaths}} deaths.
+
+## 78. Peppermint
+
+**Heading:** The Mint That Ruins It
+
+**Date:** 12-17
+
+**Paragraphs**
+- Peppermint is refreshing until it's the only thing in the house. BeastGaming2002 is the only thing in the lobby: <b>{{roast.kd}} K/D</b> and counting.
+- His <b>{{roast.avgDeaths}} deaths per match</b> is the peppermint's aftertaste — sharp, regrettable, and hard to shake.
+- <b>{{roast.worstOperator}} at {{roast.worstOperatorKd}} K/D</b> is the candy cane that snapped.
+- <b>{{roast.seasonRpDelta}} RP</b> is the mint's cooling effect: it lowers the temperature of everything it touches.
+- The <b>{{roast.friendlyFire}}</b> friendly fire is the pepper in the peppermint — unexpected, painful, and entirely avoidable.
+- <b>{{roast.ohFour}} 0-4 defeats</b> is the moment the mint becomes a weapon.
+
+**List title:** Peppermint warnings
+- <b>May cause:</b> {{roast.zeroKills}} zero-kill performances.
+- <b>Side effects:</b> {{roast.roundsLost}} rounds lost.
+- <b>Antidote:</b> literally anyone else.
+- <b>Shelf life:</b> until the {{roast.worstMap}} rounds run out.
+
+## 79. Reindeer Games
+
+**Heading:** Even the Reindeer Outrank Him
+
+**Date:** 12-18
+
+**Paragraphs**
+- The reindeer games have a podium. BeastGaming2002 is not on it — he's the <b>{{roast.seasonLosses}}-place finisher</b> of every race.
+- Dasher, Dancer, Prancer, Vixen — each has a job. BeastGaming2002's job is <b>{{roast.firstDeaths}} first deaths</b>.
+- His <b>{{roast.operatorsPlayed}} operators</b> is the stable he rotates through, hoping one will pull the sled.
+- <b>{{roast.worstOperator}} at {{roast.worstOperatorKd}} K/D</b> is Donner — the one with the red nose and the terrible aim.
+- <b>{{roast.bestOperator}} at {{roast.bestOperatorKd}} K/D</b> is the only reindeer who showed up sober.
+- Santa checked the results: <b>{{roast.latestRp}} RP</b>. The sleigh is grounded until further notice.
+
+**List title:** Reindeer standings
+- <b>1st:</b> literally anyone else.
+- <b>2nd:</b> the enemy team, also literally anyone else.
+- <b>Last:</b> BeastGaming2002, {{roast.kd}} K/D, disqualified for excessive deaths.
+- <b>Prize:</b> {{roast.zeroKills}} participation trophies.
+
+## 80. Festival of Lights
+
+**Heading:** The Darkness He Brings
+
+**Date:** 12-19
+
+**Paragraphs**
+- The Festival of Lights celebrates illumination. BeastGaming2002 is the reason the lights were invented — to see him die.
+- <b>{{roast.deaths}} deaths</b> is the darkness he carries, measured in respawn timers.
+- His <b>{{roast.kd}} K/D</b> is the shadow ratio: for every kill, {{roast.deaths}} deaths of pure, uncut darkness.
+- <b>{{roast.firstDeaths}} first deaths</b> means he is darkness before the fight even starts.
+- The <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b> is the darkest map in the festival — and he lives there.
+- <b>{{roast.ohFour}} 0-4 defeats</b> is the lights going out entirely.
+
+**List title:** Festival of Lights report
+- <b>Lights lit:</b> {{roast.matches}} attempts.
+- <b>Darkness spread:</b> {{roast.seasonLosses}} losses.
+- <b>Longest night:</b> {{roast.currentLossStreak}} losses running.
+- <b>Dawn:</b> pending, since {{roast.hours}} hours ago.
+
+## 81. Holiday Countdown
+
+**Heading:** Six Days, Five 0-4s
+
+**Date:** 12-20
+
+**Paragraphs**
+- Six days until Christmas. Five until his next <b>0-4</b>. The countdown is the only thing he's good at.
+- <b>{{roast.seasonLosses}} losses</b> this season is the countdown's final score — every day a little closer to the same result.
+- His <b>{{roast.longestLossStreak}} longest streak</b> started before Thanksgiving and shows no signs of stopping for the holidays.
+- <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b> is where the countdown hits zero.
+- <b>{{roast.latestRp}} RP</b> is the ball drop: it drops every time, and it always lands the same way.
+- The naughty list has been updated: <b>{{roast.firstDeaths}} first deaths</b>, coal allocation increased.
+
+**List title:** Countdown to coal
+- <b>Days until Christmas:</b> 6.
+- <b>Predicted 0-4s:</b> 5.
+- <b>Naughty list position:</b> permanent residency.
+- <b>Nice list odds:</b> {{roast.draws}} draws, statistically zero.
+
+## 82. Winter Solstice
+
+**Heading:** The Shortest Day, the Longest Streak
+
+**Date:** 12-21
+
+**Paragraphs**
+- The winter solstice is the shortest day of the year. BeastGaming2002's loss streak is the longest — <b>{{roast.longestLossStreak}}</b> and counting.
+- <b>{{roast.roundsLost}} rounds lost</b> on the darkest day is the solstice's true meaning: the light dies, the losses continue.
+- His <b>{{roast.kd}} K/D</b> is the solstice ratio — brief, cold, and over before you know it.
+- <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b> is the polar night of the map pool.
+- <b>{{roast.firstDeaths}} first deaths</b> means he experiences the solstice personally: the longest night, the earliest death.
+- Tomorrow the days get longer. His streak does not.
+
+**List title:** Solstice observations
+- <b>Daylight:</b> minimal.
+- <b>Loss streak:</b> {{roast.longestLossStreak}}, maximal.
+- <b>Temperatures:</b> {{roast.deaths}} deaths, below freezing.
+- <b>Forecast:</b> more of the same, indefinitely.
+
+## 83. Prancer
+
+**Heading:** He Wanted to Be Dasher
+
+**Date:** 12-22
+
+**Paragraphs**
+- Of the reindeer, BeastGaming2002 wanted to be Dasher — the leader, the fastest, the one who goes first. He settled for <b>Prancer: last place, {{roast.seasonLosses}} losses</b>.
+- <b>{{roast.worstOperator}} at {{roast.worstOperatorKd}} K/D</b> is his antler placement: technically there, functionally useless.
+- <b>{{roast.operatorsPlayed}} operators</b> is the stable he rotated through, hoping one would make him fly.
+- <b>{{roast.kda}}</b> K/D/A is the flight log: plenty of airtime, no landings.
+- <b>{{roast.latestRp}} RP</b> is the altitude reading: grounded, permanently.
+- The other reindeer have unionized. He is not invited.
+
+**List title:** Prancer's flight log
+- <b>Requested position:</b> Dasher.
+- <b>Assigned position:</b> last place, {{roast.kd}} K/D.
+- <b>Flight hours:</b> {{roast.hours}}.
+- <b>Crash landings:</b> {{roast.ohFour}} 0-4s.
+
+## 84. Twas the Night
+
+**Heading:** A Parody in One Act
+
+**Date:** 12-23
+
+**Paragraphs**
+- Twas the night before Christmas, when all through the lobby, not a player was winning — not even a hobby.
+- BeastGaming2002 was queued with his <b>{{roast.kd}} K/D</b>, while visions of losses danced in their heads.
+- The match history showed <b>{{roast.seasonLosses}} losses</b> on the wall, each one a small defeat, each one a call.
+- Now {{roast.firstDeaths}} first deaths, now {{roast.zeroKills}} zero-kills, now {{roast.ohFour}} 0-4s —
+- The scoreboard had <b>{{roast.latestRp}} RP</b> and was dropping fast, when what to his wondering eyes should appear
+- But a <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b>, and a loss so deep — BeastGaming2002, the worst player to ever queue.
+
+**List title:** Twas the night checklist
+- <b>Stockings hung:</b> by the loss column, with care.
+- <b>Milk and cookies:</b> for the teammates who survived.
+- <b>BeastGaming2002:</b> already dead, {{roast.firstDeaths}} times.
+- <b>Morning after:</b> {{roast.seasonLosses}} losses, and coal for all.
+
+## 85. Christmas Eve
+
+**Heading:** The Only Naughty Thing Is the Aim
+
+**Date:** 12-24
+
+**Paragraphs**
+- Christmas Eve is for magic. BeastGaming2002's magic is <b>{{roast.firstDeaths}} first deaths</b> and a <b>{{roast.kd}} K/D</b> that defies the nativity.
+- <b>{{roast.deaths}} deaths</b> on Christmas Eve — the shepherds saw less action than his teammates.
+- His <b>{{roast.hs}} headshot rate</b> is the star of Bethlehem: visible, celebrated, and completely irrelevant.
+- <b>{{roast.assists}} assists</b> is the frankincense: present, expensive, and doing nothing.
+- <b>{{roast.ohFour}} 0-4 defeats</b> is the census: everyone counted, nobody won.
+- The three wise men brought gifts. He brought <b>{{roast.seasonLosses}} losses</b> and asked to leave.
+
+**List title:** Christmas Eve ledger
+- <b>Gifts received:</b> {{roast.zeroKills}} useful ones.
+- <b>Gifts given:</b> {{roast.deaths}} deaths to the enemy team.
+- <b>Stocking contents:</b> {{roast.firstDeaths}} first deaths, all coal.
+- <b>Midnight service:</b> {{roast.currentLossStreak}} losses, ongoing.
+
+## 86. Season's Beatings
+
+**Heading:** The Enemy Asked for Easy Kills
+
+**Date:** 12-25
+
+**Paragraphs**
+- Christmas Day. The enemy team asked for easy kills, and BeastGaming2002 — <b>{{roast.kd}} K/D</b> — was more than happy to provide them.
+- <b>{{roast.seasonLosses}} losses</b> is the true meaning of Christmas: peace on earth, good will toward men, and a free kill for the other team.
+- His <b>{{roast.firstDeaths}} first deaths</b> are the twelve days of Christmas, each one a round where he was already dead.
+- His <b>{{roast.kd}} K/D</b> applies: he is the true meaning of the season, which is to say, useless.
+- <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b> is the stable where the nativity actually happened — quietly, without witnesses.
+- The wise men followed a star. His teammates follow a <b>{{roast.moreDeaths}}-match</b> pattern of more deaths than kills.
+
+**List title:** Christmas operating hours
+- <b>Silent night:</b> {{roast.firstDeaths}} first deaths.
+- <b>Chestnuts roasting:</b> {{roast.deaths}} deaths, evenly distributed.
+- <b>Reopening January 1:</b> pending a miracle.
+- <b>Boxing Day forecast:</b> more of the same.
+
+## 87. Boxing Day
+
+**Heading:** Getting Boxed Out
+
+**Date:** 12-26
+
+**Paragraphs**
+- Boxing Day is for returns and leftovers. BeastGaming2002's returns are <b>{{roast.seasonLosses}} losses</b>, and the leftovers are <b>{{roast.zeroKills}} zero-kill matches</b>.
+- <b>{{roast.roundsLost}} rounds lost</b> is the boxing ring where he gets hit from every angle.
+- His <b>{{roast.kda}}</b> K/D/A is the judges' scorecard: technically complete, spiritually empty.
+- <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b> is the corner of the ring he can't escape.
+- <b>{{roast.friendlyFire}}</b> friendly fire means even his own corner man is a liability.
+- The bout is scheduled for {{roast.hours}} more hours. The outcome is not in doubt.
+
+**List title:** Boxing Day scorecard
+- <b>Round 1:</b> {{roast.firstDeaths}} first deaths.
+- <b>Round 12:</b> {{roast.ohFour}} 0-4, technical knockout.
+- <b>Judge's decision:</b> loss, unanimously.
+- <b>Rematch:</b> scheduled for January, same result expected.
+
+## 88. Return Policy
+
+**Heading:** No Refunds on Losses
+
+**Date:** 12-27
+
+**Paragraphs**
+- December 27th is return day. BeastGaming2002 attempts to return <b>{{roast.seasonLosses}} losses</b> with a receipt: <b>{{roast.matches}}</b> matches of evidence.
+- The store's response: <b>"All sales final, especially yours."</b>
+- His <b>{{roast.kd}} K/D</b> is the warranty that expired before he opened it.
+- <b>{{roast.assists}} assists</b> is the extended warranty — technically there, practically useless.
+- <b>{{roast.latestRp}} RP</b> is the refund amount: negative, non-negotiable.
+- The only thing he can return is his queue spot, and even that has a <b>{{roast.currentLossStreak}}-loss</b> waiting period.
+
+**List title:** Return policy terms
+- <b>Receipt required:</b> {{roast.matches}} matches.
+- <b>Refund window:</b> closed since {{roast.hours}} hours ago.
+- <b>Exchange option:</b> for a win, unavailable.
+- <b>Store credit:</b> {{roast.seasonRpDelta}} RP, already spent.
+
+## 89. The Dead Week
+
+**Heading:** Nobody Plays, He Still Loses
+
+**Date:** 12-28
+
+**Paragraphs**
+- The week between Christmas and New Year's is the dead week — nobody plays ranked, the lobbies are empty, the grief is mutual.
+- BeastGaming2002 found a lobby anyway. <b>{{roast.seasonLosses}} losses</b> later, the dead week is deader.
+- <b>{{roast.roundsLost}} rounds lost</b> in the silence is the sound of a player who never learned to sit still.
+- His <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b> is the empty map he keeps returning to, like a shoplifter to a closed store.
+- <b>{{roast.firstDeaths}} first deaths</b> means even the dead week can't kill him — he's already dead.
+- The only thing alive in the lobby is <b>{{roast.currentLossStreak}} current loss streak</b>, and it is winning.
+
+**List title:** Dead week activity
+- <b>Players online:</b> few.
+- <b>BeastGaming2002 losses:</b> {{roast.seasonLosses}}.
+- <b>Excuses made:</b> "it's the dead week" × {{roast.matches}}.
+- <b>Actual reason:</b> {{roast.kd}} K/D.
+
+## 90. Almost New Year
+
+**Heading:** The Countdown to the Same
+
+**Date:** 12-29
+
+**Paragraphs**
+- December 29th. Two days until New Year's, and BeastGaming2002 is already drafting his resolution: <b>"lose slower."</b>
+- <b>{{roast.seasonLosses}} losses</b> is the draft's first page — it goes on for {{roast.matches}} matches.
+- His <b>{{roast.longestLossStreak}} longest streak</b> is the resolution he actually keeps: never win, never stop.
+- <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b> is where the countdown will hit zero.
+- <b>{{roast.latestRp}} RP</b> is the ball drop: it drops, it lands, it is the same every year.
+- The champagne is chilled. His K/D is not.
+
+**List title:** New Year's resolution draft
+- <b>"I'll win more":</b> denied.
+- <b>"I'll die less":</b> {{roast.firstDeaths}} first deaths, ongoing.
+- <b>"I'll queue less":</b> {{roast.hours}} hours and counting.
+- <b>"I'll be different":</b> see you in February.
+
+## 91. Ball Drop
+
+**Heading:** The Ball That Drops at Midnight
+
+**Date:** 12-30
+
+**Paragraphs**
+- New Year's Eve countdown ends with the ball drop. BeastGaming2002's countdown ends with <b>{{roast.ohFour}} 0-4 defeats</b> — the ball drops, the losses land.
+- <b>{{roast.seasonLosses}} losses</b> is the final count before the year turns: every one a small ball drop of its own.
+- His <b>{{roast.kd}} K/D</b> is the midnight moment: brief, cold, and over before the confetti settles.
+- <b>{{roast.roundsLost}} rounds lost</b> is the sound of the ball hitting the ground — once, twice, {{roast.ohFour}} times.
+- <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b> is Times Square on his watch: crowded, chaotic, and he's the one falling.
+- The year ends. The streak does not. <b>{{roast.currentLossStreak}} losses</b> will greet January.
+
+**List title:** Ball drop results
+- <b>Ball dropped:</</b> {{roast.ohFour}} times.
+- <b>Losses recorded:</b> {{roast.seasonLosses}}.
+- <b>Confetti:</b> {{roast.zeroKills}} useful pieces.
+- <b>New Year resolution:</b> pending, like everything else.
+
+## 92. New Year, Same K/D
+
+**Heading:** The Resolution Is to Lose Slower
+
+**Date:** 12-31
+
+**Paragraphs**
+- New Year's Day. The resolutions are written, the gyms are packed, and BeastGaming2002's resolution is <b>"survive longer"</b> — a bar set at <b>{{roast.firstDeaths}} first deaths</b> underground.
+- <b>{{roast.seasonLosses}} losses</b> last year. This year promises <b>{{roast.currentLossStreak}} more</b>, minimum.
+- His <b>{{roast.kd}} K/D</b> is the New Year's constant: the one thing that never changes, never improves, never ends.
+- <b>{{roast.worstMap}}</b> at <b>{{roast.worstMapRate}}</b> is the gym he avoids — the map he can't survive.
+- <b>{{roast.latestRp}} RP</b> is the midnight toast: raised, drunk, and spilled.
+- January 1st, 2027. Same player, same K/D, same losses. The only thing that resets is the date.
+
+**List title:** New Year's resolutions
+- <b>"Live longer":</b> {{roast.firstDeaths}} first deaths, ongoing.
+- <b>"Queue less":</b> {{roast.hours}} hours and counting.
+- <b>"Team kill count stays at {{roast.tk}}":</b> this one we believe.
+- <b>"Win a game":</b> see you in February.
+
 ---
 
 # Tier 2: Small change
@@ -1134,41 +1754,6 @@ Sorted by feasibility:
 
 ### Calendar holidays
 Add an optional month-and-day field, such as `"date": "12-25"`, checked before `day` and rotation. Indented lines under a pin become its list items.
-- **12-25, Season's Beatings:** "The enemy team asked for easy kills. Some wishes really do come true."
-  **List title:** Holiday operating hours
-  - <b>Silent night:</b> first deaths, {{roast.firstDeaths}}.
-  - <b>Chestnuts roasting:</b> team kill count, {{roast.tk}}.
-  - <b>Reopening January 1:</b> pending a miracle.
-- **12-01, First Day of Suffering:** "New month, same K/D. The holidays started early for his teammates."
-  **List title:** December damage report
-  - <b>First deaths:</b> {{roast.firstDeaths}} and climbing under the mistletoe.
-  - <b>Team kills:</b> {{roast.tk}} gifts nobody asked for.
-  - <b>Hours logged:</b> {{roast.hours}} — HR has been notified.
-- **12-05, Advent Calendar:** "He opened today's door. Behind it: another loss."
-  **List title:** December progress
-  - <b>Day 5 K/D:</b> still {{roast.kd}}.
-  - <b>Doors remaining:</b> all of them, unfortunately.
-- **12-10, Office Party:** "The only true love is queueing with BeastGaming2002."
-  **List title:** Party report
-  - <b>White elephant gift:</b> a loss, wrapped in humiliation.
-  - <b>Caroling:</b> teammates singing him off voice chat.
-- **12-15, Mid-December Meltdown:** "Somewhere, a therapist is charging extra for December."
-  **List title:** Stocking status
-  - <b>Losses this month:</b> enough coal to fill a stocking.
-  - <b>Clutch attempts:</b> see you after the 0-4.
-- **12-20, Holiday Countdown:** "Six days until Christmas. Five until his next 0-4."
-  **List title:** Naughty list status
-  - <b>Naughty list:</b> checked twice. Still there.
-  - <b>Sugar plums:</b> he dreams of kills. He gets deaths.
-- **12-24, Christmas Eve:** "The only thing naughty this Christmas is his aim."
-  **List title:** Stocking stuffers
-  - <b>Stocking stuffers:</b> {{roast.firstDeaths}} first deaths, all coal.
-  - <b>Nice list:</b> Santa's route was missed entirely.
-- **12-31, New Year, Same K/D:** "His resolution is to survive longer. The bar is on the floor, where he can easily reach it."
-  **List title:** New Year's resolutions
-  - <b>"Live longer":</b> first deaths, {{roast.firstDeaths}}.
-  - <b>"Queue less":</b> still {{roast.hours}} hours and counting.
-  - <b>"Team kill count stays at {{roast.tk}}":</b> this one we believe.
 - **01-01, Fresh Start:** "New year, new him. The K/D would like a word: {{roast.kd}}."
   **List title:** January promises
   - <b>"This year I'll clutch":</b> see you in February.

@@ -63,7 +63,7 @@ function compute(matches, baseline) {
 
   var agg = {
     matches: 0, wins: 0, losses: 0, draws: 0,
-    kills: 0, deaths: 0, roundsLost: 0,
+    kills: 0, deaths: 0, assists: 0, roundsLost: 0, roundsPlayed: 0,
     moreDeaths: 0, zeroKills: 0, ohFour: 0,
     teamKills: 0, teamKillsAmbiguous: false
   };
@@ -83,6 +83,8 @@ function compute(matches, baseline) {
     if (won) agg.wins += 1; else if (lost) agg.losses += 1; else agg.draws += 1;
     agg.kills += m.kills || 0;
     agg.deaths += m.deaths || 0;
+    agg.assists += m.assists || 0;
+    agg.roundsPlayed += m.score[0] + m.score[1];
     agg.roundsLost += m.score[1] || 0;
     if (m.deaths > m.kills) agg.moreDeaths += 1;
     if (m.kills === 0) agg.zeroKills += 1;
@@ -201,6 +203,67 @@ function render(model, manual) {
     "<b>" + numberWord(agg.teamKills) + " team kill" + (agg.teamKills === 1 ? "" : "s") + "</b>" +
     " show that the damage wasn't always limited to morale." +
     (agg.teamKillsAmbiguous ? " <small>(at least — a TK tag may cover several)</small>" : "");
+
+  /* --- extended roast tokens --- */
+  tokens["roast.matches"] = fmtInt(agg.matches);
+  tokens["roast.winRate"] = fmtPct(agg.winRate);
+  tokens["roast.draws"] = fmtInt(agg.draws);
+  tokens["roast.moreDeaths"] = fmtInt(agg.moreDeaths);
+  tokens["roast.zeroKills"] = fmtInt(agg.zeroKills);
+  tokens["roast.ohFour"] = fmtInt(agg.ohFour);
+  tokens["roast.roundsLost"] = fmtInt(agg.roundsLost);
+  tokens["roast.roundsPlayed"] = fmtInt(agg.roundsPlayed);
+  tokens["roast.avgKills"] = fmtKd(agg.killsPerMatch);
+  tokens["roast.avgDeaths"] = fmtKd(agg.matches ? agg.deaths / agg.matches : 0);
+  tokens["roast.assists"] = fmtInt(agg.assists || 0);
+  tokens["roast.kda"] = fmtKd(agg.deaths ? (agg.kills + agg.assists) / agg.deaths : null);
+  tokens["roast.hs"] = agg.hs != null ? Math.round(agg.hs) + "%" : "—";
+  tokens["roast.longestLossStreak"] = fmtInt(model.longestLossStreak);
+  tokens["roast.currentLossStreak"] = fmtInt(model.currentLossStreak);
+  var mapPool = model.maps.filter(function (m) { return m.matches >= 3; });
+  var worstMap = mapPool.slice().sort(function (a, b) { return a.winRate - b.winRate || b.losses - a.losses; })[0];
+  var bestMap = mapPool.slice().sort(function (a, b) { return b.winRate - a.winRate || b.matches - a.matches; })[0];
+  var mostMap = model.maps.slice().sort(function (a, b) { return b.matches - a.matches; })[0];
+  tokens["roast.worstMap"] = worstMap ? esc(worstMap.name) : "—";
+  tokens["roast.worstMapRate"] = worstMap ? fmtPct(worstMap.winRate) : "—";
+  tokens["roast.bestMap"] = bestMap ? esc(bestMap.name) : "—";
+  tokens["roast.bestMapRate"] = bestMap ? fmtPct(bestMap.winRate) : "—";
+  tokens["roast.mostPlayedMap"] = mostMap ? esc(mostMap.name) : "—";
+  tokens["roast.mostPlayedMapCount"] = mostMap ? fmtInt(mostMap.matches) : "—";
+  var rpMatch = model.matches.filter(function (m) { return m.rp != null; })[0];
+  tokens["roast.latestRp"] = rpMatch ? fmtInt(rpMatch.rp) : "—";
+  var rpDelta = model.matches.reduce(function (s, m) { return s + (m.rpDelta || 0); }, 0);
+  tokens["roast.seasonRpDelta"] = (rpDelta > 0 ? "+" : "") + fmtInt(rpDelta);
+  var opRows = (manual.operators && manual.operators.rows) || [];
+  tokens["roast.operatorsPlayed"] = fmtInt(opRows.length);
+  var opPool = opRows.filter(function (o) { return o.rounds >= 10 && o.kd != null && isFinite(o.kd); });
+  var worstOp = opPool.slice().sort(function (a, b) { return a.kd - b.kd || b.rounds - a.rounds; })[0];
+  var bestOp = opPool.slice().sort(function (a, b) { return b.kd - a.kd || b.rounds - a.rounds; })[0];
+  tokens["roast.worstOperator"] = worstOp ? esc(worstOp.operator) : "—";
+  tokens["roast.worstOperatorKd"] = worstOp ? fmtKd(worstOp.kd) : "—";
+  tokens["roast.bestOperator"] = bestOp ? esc(bestOp.operator) : "—";
+  tokens["roast.bestOperatorKd"] = bestOp ? fmtKd(bestOp.kd) : "—";
+  tokens["roast.montKd"] = mont.kills != null && mont.deaths ? fmtKd(mont.kills / mont.deaths) : "—";
+  var clTotal = manual.clutches && manual.clutches.totalLost;
+  tokens["roast.clutchesLost"] = clTotal != null ? fmtInt(clTotal) : "—";
+  var ffBy = manual.friendlyFire && manual.friendlyFire.byOperator;
+  tokens["roast.friendlyFire"] = ffBy ? esc(ffBy) : "—";
+  var adRows = (manual.attackDefense && manual.attackDefense.rows) || [];
+  var matchByName = {};
+  model.maps.forEach(function (m) { matchByName[m.name] = m.matches; });
+  var adW = 0, adAtk = 0, adDef = 0;
+  adRows.forEach(function (r) {
+    var w = matchByName[r.map] || 0;
+    var a = parseFloat(String(r.attack).replace("%", ""));
+    var d = parseFloat(String(r.defense).replace("%", ""));
+    if (w && isFinite(a)) { adW += w; adAtk += a * w; }
+    if (w && isFinite(d)) { adDef += d * w; }
+  });
+  tokens["roast.attackWinRate"] = adW ? (adAtk / adW).toFixed(1) + "%" : "—";
+  tokens["roast.defenseWinRate"] = adW ? (adDef / adW).toFixed(1) + "%" : "—";
+  var priorRow = manual.priorSeason && manual.priorSeason.rows && manual.priorSeason.rows[0];
+  tokens["roast.priorKd"] = priorRow ? esc(priorRow.kd) : "—";
+  tokens["roast.priorWinRate"] = priorRow ? esc(priorRow.winRate) : "—";
 
   /* --- eight tiles --- */
   var tp = (manual.tiles && manual.tiles.percentiles) || {};
