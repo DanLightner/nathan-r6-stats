@@ -18,7 +18,7 @@
   var WEEK_MS = 7 * 24 * 3600 * 1000;
 
   function parseWeekly(text, now) {
-    var model = parseExport(text, now || new Date());
+    var model = parseExport(text, now || new Date(), { countedModes: ["Ranked"] });
     var exported = model.exportedAt;
     var effectiveNow = exported || now || new Date();
     var cutoff = new Date(effectiveNow.getTime() - WEEK_MS);

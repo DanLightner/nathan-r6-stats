@@ -224,10 +224,14 @@
     return { won: won, lost: lost };
   }
 
-  /* Parse a whole export file. Matches come back newest-first, each with a Date. */
-  function parseExport(text, now) {
+  /* Parse a whole export file. Matches come back newest-first, each with a Date.
+     opts.countedModes limits the top-level matches/leading lists to those modes;
+     block.matches always keeps every parsed match so day-header counts still verify. */
+  function parseExport(text, now, opts) {
     var exported = exportedAt(text);
     now = exported || now || new Date();
+    var countedModes = opts && opts.countedModes;
+    function counted(match) { return !countedModes || countedModes.indexOf(match.mode) !== -1; }
     var leading = [];
     var blocks = [];
     var seenDay = false;
@@ -311,9 +315,9 @@
       rangeLabel: rangeLabel,
       start: start,
       end: end,
-      leading: leading,
+      leading: leading.filter(counted),
       blocks: blocks,
-      matches: matches
+      matches: matches.filter(counted)
     };
   }
 

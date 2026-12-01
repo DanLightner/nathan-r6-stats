@@ -14,6 +14,9 @@ var ROOT = __dirname;
 var EXPORTS_DIR = path.join(ROOT, "exports");
 var DIST_DIR = path.join(ROOT, "dist");
 var MIN_OVERLAP = 5;
+/* Only Ranked matches are counted; other modes stay in the raw export for
+   day-header verification but never enter history, totals, or the weekly view. */
+var COUNTED_MODES = ["Ranked"];
 
 var log = [];
 var warnings = [];
@@ -86,7 +89,7 @@ files.forEach(function (file) {
   var fileDate = /^(\d{4}-\d{2}-\d{2})/.exec(file);
   var now = exported || (fileDate ? new Date(fileDate[1] + "T12:00:00") : new Date());
   var parsed;
-  try { parsed = P.parseExport(text, now); }
+  try { parsed = P.parseExport(text, now, { countedModes: COUNTED_MODES }); }
   catch (e) { fail(file + ": parse error — " + e.message); }
   if (!parsed.matches.length) fail(file + ": no matches found — file may be damaged");
   exportsParsed.push({ file: file, text: text, hash: hash, parsed: parsed });
@@ -118,30 +121,37 @@ if (unknownList.length) {
 }
 
 /* ---------- merge exports into history ---------- */
-/* Index where the whole new export appears as one contiguous block inside
-   history (an older export uploaded late), or -1. Keys only — tag diffs are
-   reported by the caller. */
-function containedAnywhere(newMs, histMs) {
-  if (!newMs.length || newMs.length > histMs.length) return -1;
-  outer: for (var start = 0; start + newMs.length <= histMs.length; start++) {
-    for (var i = 0; i < newMs.length; i++) {
-      if (P.matchKey(newMs[i]) !== P.matchKey(histMs[start + i])) continue outer;
+/* Align a new export against saved history via LCS on matchKey. Returns the
+   matched [newIdx, histIdx] pairs in order. Unlike a strict prefix overlap,
+   this tolerates the tracker adding or removing matches inside the overlap
+   window; unmatched new matches are treated as additions. */
+function alignMatches(newMs, histMs) {
+  var n = newMs.length;
+  var m = histMs.length;
+  var nKeys = newMs.map(P.matchKey);
+  var hKeys = histMs.map(P.matchKey);
+  var dp = new Array(n + 1);
+  for (var i = 0; i <= n; i++) dp[i] = new Uint32Array(m + 1);
+  for (i = n - 1; i >= 0; i--) {
+    for (var j = m - 1; j >= 0; j--) {
+      dp[i][j] = nKeys[i] === hKeys[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
     }
-    return start;
   }
-  return -1;
-}
-
-function overlapLength(newMs, histMs) {
-  var max = Math.min(newMs.length, histMs.length);
-  for (var k = max; k > 0; k--) {
-    var ok = true;
-    for (var i = 0; i < k; i++) {
-      if (P.matchKey(newMs[newMs.length - k + i]) !== P.matchKey(histMs[i])) { ok = false; break; }
+  var pairs = [];
+  i = 0;
+  var j = 0;
+  while (i < n && j < m) {
+    if (nKeys[i] === hKeys[j] && dp[i][j] === dp[i + 1][j + 1] + 1) {
+      pairs.push([i, j]);
+      i++;
+      j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      i++;
+    } else {
+      j++;
     }
-    if (ok) return k;
   }
-  return 0;
+  return { pairs: pairs, len: pairs.length };
 }
 
 var anchorName = baseline.startingExport ? path.basename(baseline.startingExport) : (exportsParsed.length ? exportsParsed[0].file : null);
@@ -166,39 +176,42 @@ exportsParsed.forEach(function (ex) {
     note(ex.file + ": starting point — all " + history.length + " matches counted");
     return;
   }
-  var k = overlapLength(newMs, history);
+  var al = alignMatches(newMs, history);
+  var k = al.len;
   if (k === 0) {
-    var at = containedAnywhere(newMs, history);
-    if (at !== -1) {
-      for (var ci = 0; ci < newMs.length; ci++) {
-        if (!P.sameTags(newMs[ci], history[at + ci])) {
-          warn(ex.file + ": tags changed on an already-counted match (" + (newMs[ci].dateLabel || "?") + " " + (newMs[ci].map || "") + "): was [" + history[at + ci].tags.join(", ") + "], now [" + newMs[ci].tags.join(", ") + "]");
-        }
-      }
-      note(ex.file + ": already fully contained in saved history — nothing added");
-      return;
-    }
     fail(ex.file + ": no overlap with saved history — possible missed matches. Add the missing export(s) or record a decision.");
   }
   var contained = k === newMs.length;
   if (!contained && k < MIN_OVERLAP) {
     fail(ex.file + ": only " + k + " overlapping match(es) (minimum " + MIN_OVERLAP + ") — ambiguous alignment, needs a decision");
   }
-  /* tag comparison inside the overlap: flag, never silently recount */
-  for (var i = 0; i < k; i++) {
-    var nm = newMs[newMs.length - k + i];
-    var hm = history[i];
+  /* tag comparison on aligned matches: flag, never silently recount */
+  al.pairs.forEach(function (p) {
+    var nm = newMs[p[0]];
+    var hm = history[p[1]];
     if (!P.sameTags(nm, hm)) {
       warn(ex.file + ": tags changed on an already-counted match (" + (nm.dateLabel || "?") + " " + (nm.map || "") + "): was [" + hm.tags.join(", ") + "], now [" + nm.tags.join(", ") + "]");
     }
-  }
+  });
   if (contained) {
     note(ex.file + ": fully contained in saved history — nothing added");
     return;
   }
-  var added = newMs.slice(0, newMs.length - k);
-  history = added.concat(history);
-  note(ex.file + ": +" + added.length + " new matches (overlap " + k + ")");
+  /* Splice the export into history: counted matches keep their saved version;
+     unmatched new matches are inserted at their aligned position. */
+  var merged = [];
+  var hi = 0;
+  var ni = 0;
+  al.pairs.forEach(function (p) {
+    while (hi < p[1]) merged.push(history[hi++]);
+    while (ni < p[0]) merged.push(newMs[ni++]);
+    merged.push(history[hi++]);
+    ni = p[0] + 1;
+  });
+  while (hi < history.length) merged.push(history[hi++]);
+  while (ni < newMs.length) merged.push(newMs[ni++]);
+  history = merged;
+  note(ex.file + ": +" + (newMs.length - k) + " new matches (overlap " + k + ")");
 });
 if (!anchorSeen) fail("starting export " + anchorName + " was not found in exports/");
 

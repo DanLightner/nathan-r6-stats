@@ -20,5 +20,6 @@ Static stats page for BeastGaming2002, built by `build.js` into `dist/` (publish
 ## Conventions
 
 - Matches are newest-first; `matchKey` ignores "7h ago" wording; tags are compared separately and flagged, never silently merged.
+- Only `Ranked` matches are counted (`COUNTED_MODES` in build.js, `countedModes` in parser.js/weekly.js); other modes remain in `blocks` for day-header checks but never enter history.
 - Identical consecutive rollback entries are one RP drop listed twice — collapsed and warned.
 - RP chain rule: for consecutive ranked matches (newest→oldest), `newer.rp - newer.rpDelta === older.rp`.
