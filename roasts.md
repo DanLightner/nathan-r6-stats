@@ -16,21 +16,21 @@ The niche: Yeah Yeah is not a comeback story — he's a warning label. The stats
 
 ## 1. Nature Documentary
 
-**Heading:** The Specimen That Never Improved
+**Heading:** The Specimen That Loses on Purpose
 
 **Paragraphs**
-- Deep in the ranked queues, researchers have located a rare specimen: a creature with <b>{{roast.matches}} lifetime matches</b> that plays exactly like all of them — including the losing.
-- The console era ran <b>{{roast.consoleMatches}} matches at {{roast.consoleWinRate}} and {{roast.consoleKd}} K/D</b>. The PC era runs {{roast.winRate}} and {{roast.kd}} K/D. Two platforms, two eras, same losing player. Statistically indistinguishable, and the resemblance is the tragedy.
-- Field observations show a creature that has played for <b>{{roast.hours}} hours</b> and settled into a permanent <b>{{roast.winRate}}</b> win rate — coin-flip supremacy spent almost entirely on the wrong side of the flip.
-- Its preferred habitat is Border and Clubhouse, where it has logged <b>{{roast.mostPlayedMapCount}}</b> matches on the latter alone — migration patterns suggest it goes where the losing is familiar, and stays.
-- Its diet consists almost entirely of Blitz: <b>{{roast.mainOpRounds}} rounds</b> on a single operator — not versatility, a hostage situation with one hostage.
-- The specimen is currently at <b>{{roast.kd}} K/D</b>. Conservationists agree: too consistent to be endangered, too stubborn to ever be fixed.
+- Deep in the ranked queues, researchers have located a rare specimen: a creature with <b>{{roast.matches}} lifetime matches</b> that plays exactly like all of them — including the {{roast.seasonLosses}} it loses.
+- The console era ran <b>{{roast.consoleMatches}} matches at {{roast.consoleWinRate}} and {{roast.consoleKd}} K/D</b>. The PC era runs {{roast.winRate}} and {{roast.kd}} K/D. Two platforms, two careers, one conclusion: {{roast.victims}} times he was the victim, and he keeps coming back for more.
+- Field observations show a creature that has played for <b>{{roast.hours}} hours</b> and settled into a permanent <b>{{roast.winRate}}</b> win rate — coin-flip supremacy, and the coin is rigged against him by his own operator select.
+- Its preferred habitat is Border and Clubhouse, where it has logged <b>{{roast.mostPlayedMapCount}}</b> matches on the latter alone — migration patterns suggest it goes where the losing is familiar, and stays until it loses again.
+- Its diet consists almost entirely of Blitz: <b>{{roast.mainOpRounds}} rounds</b> on a single operator — not a main, a crutch, and the only leg he has left after {{roast.zeroOpRounds}} rounds of {{roast.zeroOp}} experimentation.
+- The specimen is currently at <b>{{roast.kd}} K/D</b> with <b>{{roast.deaths}} deaths</b> to its name. Conservationists agree: too consistent to be endangered, too stubborn to ever be fixed, and too busy dying on {{roast.worstMap}} to notice.
 
 **List title:** Field notes
-- <b>Habitat:</b> Clubhouse and Border, with frequent migrations to Villa out of spite.
-- <b>Migration pattern:</b> console to PC, same habits, same results, new lobby.
-- <b>Conservation status:</b> thriving on {{roast.mainOp}}, endangered everywhere else — and even there, just surviving.
-- <b>Mating call:</b> "I had him," recorded {{roast.clutch14wins}} times against four opponents and {{roast.victims}} times as the one who didn't.
+- <b>Habitat:</b> Clubhouse and Border, with frequent migrations to Villa out of spite — and {{roast.villaRate}} win rate to prove it.
+- <b>Migration pattern:</b> console to PC, same habits, same results, new lobby, same losses.
+- <b>Conservation status:</b> thriving on {{roast.mainOp}}, endangered everywhere else — and even there, {{roast.zeroKills}} zero-kill games prove the apex predator mostly starves.
+- <b>Mating call:</b> "I had him," recorded {{roast.victims}} times as the victim — the call isn't a boast, it's a confession he keeps re-recording.
 
 ## 2. Performance Review
 
@@ -1238,24 +1238,24 @@ The niche: Yeah Yeah is not a comeback story — he's a warning label. The stats
 
 ## 61. The Fruitcake, Still Bad
 
-**Heading:** Regifted and Still a Fruitcake
+**Heading:** Regifted and Still a Fruitcake — He Ate the Whole Thing
 
 **Date:** 12-01
 
 **Paragraphs**
-- December 1st. A year ago Yeah Yeah was still proofing the dough — console retired, PC account barely rising. This year he's the "comeback story" everybody wants a slice of — the story being the only thing that improved.
-- <b>{{roast.seasonRpDelta}} RP</b> climbed since the dark days. The fruitcake has been upgraded to a Yule log, and it actually rises — the rising being the only thing that does.
-- His K/D sits at <b>{{roast.kd}}</b> — respectable enough that the fruitcake comparison "no longer holds." The new comparison is "the one operator he actually plays" — "actually" being the operative word.
-- <b>{{roast.mainOpRounds}} rounds on {{roast.mainOp}}</b>. The holiday miracle isn't the RP climb; it's that he found one operator and stuck with it — the sticking being the only miracle.
-- The remaining {{roast.operatorsPlayed}} operators are still in the box, including {{roast.zeroOpRounds}} rounds of {{roast.zeroOp}} regret — the regret being the contents.
-- This December he tried a new strategy: play Border, play {{roast.mainOp}}, and let the 1v4s do the talking. It's working — {{roast.borderRate}} on Border, {{roast.bestMapRate}} on {{roast.bestMap}} — the "working" being the only thing that does.
+- December 1st. A year ago Yeah Yeah was still proofing the dough — console retired, PC account barely rising. This year he's the "comeback story" everybody wants a slice of — the story being the only thing that improved, because he didn't.
+- <b>{{roast.seasonRpDelta}} RP</b> climbed since the dark days. The fruitcake has been upgraded to a Yule log, and it actually rises — the rising being the only thing about him that does.
+- His K/D sits at <b>{{roast.kd}}</b> — respectable enough that the fruitcake comparison "no longer holds." The new comparison is "the one operator he actually plays" — "actually" being the word that condemns {{roast.zeroOpRounds}} rounds of everything else.
+- <b>{{roast.mainOpRounds}} rounds on {{roast.mainOp}}</b>. The holiday miracle isn't the RP climb; it's that he found one operator and stuck with it — and even that "miracle" comes with {{roast.mainOpDeaths}} deaths on the operator he supposedly mastered.
+- The remaining {{roast.operatorsPlayed}} operators are still in the box, including {{roast.zeroOpRounds}} rounds of {{roast.zeroOp}} regret — the regret being the contents, and he keeps reaching in for more.
+- This December he tried a new strategy: play Border, play {{roast.mainOp}}, and let the 1v4s do the talking. It's "working" — {{roast.borderRate}} on Border, {{roast.bestMapRate}} on {{roast.bestMap}} — which means he wins on the one map he refuses to leave and loses everywhere he actually goes.
 
 **List title:** Holiday return policy
-- <b>Regifted:</b> {{roast.seasonLosses}} losses, no refunds — the losses being the gift that keeps giving.
-- <b>Ingredients:</b> {{roast.kills}} kills, {{roast.deaths}} deaths, one Border addiction — the deaths outpacing the kills.
-- <b>Shelf life:</b> extended by {{roast.seasonRpDelta}} RP — the extension being the only improvement.
-- <b>Warning label:</b> may still pick {{roast.zeroOp}} if unattended — and he is unattended {{roast.matches}} matches.
-- <b>Return window:</b> {{roast.victims}} "I had him" incidents on file — most already returned as losses — the "most" being all of them.
+- <b>Regifted:</b> {{roast.seasonLosses}} losses, no refunds — the losses being the gift that keeps giving, and he keeps unwrapping them.
+- <b>Ingredients:</b> {{roast.kills}} kills, {{roast.deaths}} deaths, one Border addiction — the deaths outpacing the kills like they always do.
+- <b>Shelf life:</b> extended by {{roast.seasonRpDelta}} RP — the extension being the only improvement, and it expires when he picks {{roast.zeroOp}} again.
+- <b>Warning label:</b> may still pick {{roast.zeroOp}} if unattended — and he is unattended {{roast.matches}} matches running.
+- <b>Return window:</b> {{roast.victims}} "I had him" incidents on file — most already returned as losses, and the rest are in transit.
 
 ## 62. Two Fronts, One Winner — He's Not
 
