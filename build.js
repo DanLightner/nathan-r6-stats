@@ -62,6 +62,29 @@ function hasDecision(type, match) {
   });
 }
 
+/* Sum two operators-tab parses (console era + tracker era) into lifetime
+   rows. wins/losses are round-level, so rates recompute exactly. */
+function combineOperatorTabs(a, b) {
+  var byName = {};
+  a.concat(b).forEach(function (o) {
+    var cur = byName[o.operator];
+    if (!cur) {
+      cur = byName[o.operator] = { operator: o.operator, rounds: 0, wins: 0, losses: 0, kills: 0, deaths: 0, assists: 0, aces: 0, teamKills: 0 };
+    }
+    ["rounds", "wins", "losses", "kills", "deaths", "assists", "aces", "teamKills"].forEach(function (k) {
+      cur[k] += o[k] || 0;
+    });
+  });
+  return Object.keys(byName).map(function (name) {
+    var o = byName[name];
+    var played = o.wins + o.losses;
+    o.roundWinRate = played ? (o.wins / played * 100).toFixed(1) + "%" : "—";
+    o.kd = o.deaths ? +(o.kills / o.deaths).toFixed(2) : (o.kills ? Infinity : 0);
+    o.hs = "—";
+    return o;
+  });
+}
+
 /* ---------- load exports ---------- */
 if (!fs.existsSync(EXPORTS_DIR)) fail("exports/ directory is missing");
 var files = fs.readdirSync(EXPORTS_DIR).filter(function (f) { return /\.txt$/i.test(f); }).sort();
@@ -98,20 +121,38 @@ files.forEach(function (file) {
   note(file + ": " + parsed.matches.length + " matches, " + parsed.blocks.length + " day headers" + (exported ? ", exported " + exported.toISOString() : ", no export timestamp (used file date)"));
 });
 
+/* ---------- legacy console import (one-time, never updated) ----------
+   legacy/console-history.txt covers the console era before the PC tracker
+   exports. Same label-per-line format. Console RP belongs to a different
+   rank track, so it is stripped — the RP chain only covers PC-era matches. */
+var LEGACY_DIR = path.join(ROOT, "legacy");
+var consoleParsed = null;
+var consoleHistoryFile = path.join(LEGACY_DIR, "console-history.txt");
+if (fs.existsSync(consoleHistoryFile)) {
+  var consoleText = fs.readFileSync(consoleHistoryFile, "utf8");
+  try {
+    consoleParsed = P.parseExport(consoleText, new Date("2024-11-04T12:00:00"), { countedModes: COUNTED_MODES });
+  } catch (e) { fail("legacy/console-history.txt: parse error — " + e.message); }
+  if (!consoleParsed.matches.length) fail("legacy/console-history.txt: no matches found — file may be damaged");
+  consoleParsed.matches.forEach(function (m) { m.rp = null; m.rpDelta = null; m.legacy = true; });
+  note("legacy/console-history.txt: " + consoleParsed.matches.length + " matches, " + consoleParsed.blocks.length + " day headers (console era)");
+}
+
 /* ---------- vocabulary checks ---------- */
 var knownModes = baseline.knownModes || ["Ranked", "Unranked", "Quick Match"];
 var knownTags = baseline.knownTags || [];
 var knownMaps = baseline.knownMaps || [];
 var unknown = { modes: {}, tags: {}, maps: {} };
-exportsParsed.forEach(function (ex) {
-  ex.parsed.matches.forEach(function (m) {
+var vocabMatches = [];
+exportsParsed.forEach(function (ex) { vocabMatches = vocabMatches.concat(ex.parsed.matches); });
+if (consoleParsed) vocabMatches = vocabMatches.concat(consoleParsed.matches);
+vocabMatches.forEach(function (m) {
     if (m.mode && knownModes.indexOf(m.mode) === -1) unknown.modes[m.mode] = (unknown.modes[m.mode] || 0) + 1;
     if (knownMaps.length && m.map && knownMaps.indexOf(m.map) === -1) unknown.maps[m.map] = (unknown.maps[m.map] || 0) + 1;
     P.expandTags(m.tags).forEach(function (t) {
       if (/^x\d+$/.test(t)) return;
       if (knownTags.length && knownTags.indexOf(t) === -1) unknown.tags[t] = (unknown.tags[t] || 0) + 1;
     });
-  });
 });
 var unknownList = Object.keys(unknown.modes).concat(Object.keys(unknown.tags), Object.keys(unknown.maps));
 if (unknownList.length) {
@@ -217,6 +258,10 @@ exportsParsed.forEach(function (ex) {
 });
 if (!anchorSeen) fail("starting export " + anchorName + " was not found in exports/");
 
+/* Console-era matches are all older than the PC exports, so they append
+   directly onto the newest-first history. */
+if (consoleParsed) history = history.concat(consoleParsed.matches);
+
 /* ---------- rollback pairs ---------- */
 var collapsed = P.collapseRollbackPairs(history);
 history = collapsed.list;
@@ -246,7 +291,9 @@ if (rpBreaks.length) note("RP chain: " + rpBreaks.length + " break(s), all cover
 else note("RP chain: all consecutive ranked RP values reconcile");
 
 /* ---------- day-count check ---------- */
-exportsParsed.forEach(function (ex) {
+var dayCheckSources = exportsParsed.map(function (ex) { return { file: ex.file, parsed: ex.parsed }; });
+if (consoleParsed) dayCheckSources.push({ file: "legacy/console-history.txt", parsed: consoleParsed });
+dayCheckSources.forEach(function (ex) {
   ex.parsed.blocks.forEach(function (block, idx) {
     var day = block.day;
     if (day.matchCount == null) return;
@@ -283,6 +330,14 @@ var opsText = trackerFile("operators-lifetime.txt");
 if (opsText) {
   var ops = TT.parseOperatorsTab(opsText);
   if (!ops.length) fail("tracker/operators-lifetime.txt: no operators parsed — file may be damaged");
+  var consoleOpsFile = path.join(LEGACY_DIR, "console-operators.txt");
+  if (fs.existsSync(consoleOpsFile)) {
+    var consoleOps = TT.parseOperatorsTab(fs.readFileSync(consoleOpsFile, "utf8"));
+    if (consoleOps.length) {
+      ops = combineOperatorTabs(ops, consoleOps);
+      note("legacy/console-operators.txt: combined " + consoleOps.length + " console-era operators into lifetime totals");
+    }
+  }
   var shown = ops.filter(function (o) { return o.rounds >= 5; });
   /* footnotes: three biggest loss totals among displayed operators */
   var footnotes = shown.slice().sort(function (a, b) { return b.losses - a.losses; }).slice(0, 3)
@@ -301,12 +356,22 @@ if (opsText) {
     .sort(function (a, b) { return b.teamKills - a.teamKills || a.operator.localeCompare(b.operator); })
     .map(function (o) { return o.operator + " " + o.teamKills; }).join(", ");
   if (tkOps) manual.friendlyFire = { asOf: tabAsOf, byOperator: tkOps, source: "tracker/operators-lifetime.txt" };
-  /* roast figures sourced from the same tab */
+  /* roast figures sourced from the same tab: main operator = most rounds,
+     zero-win operator = most rounds among operators with no wins */
   manual.roast = manual.roast || {};
-  var mont = ops.filter(function (o) { return o.operator === "Montagne"; })[0];
-  var goyo = ops.filter(function (o) { return o.operator === "Goyo"; })[0];
-  if (mont) manual.roast.montagne = { rounds: mont.rounds, kills: mont.kills, deaths: mont.deaths, asOf: tabAsOf, source: "tracker/operators-lifetime.txt" };
-  if (goyo) manual.roast.goyo = { kd: goyo.kd, kills: goyo.kills, deaths: goyo.deaths, asOf: tabAsOf, source: "tracker/operators-lifetime.txt" };
+  var byRounds = ops.slice().sort(function (a, b) { return b.rounds - a.rounds; });
+  var mainOp = byRounds[0];
+  var zeroOp = ops.filter(function (o) { return o.rounds > 0 && o.wins === 0; })
+    .sort(function (a, b) { return b.rounds - a.rounds; })[0];
+  function opFigure(o) {
+    return o ? {
+      operator: o.operator, rounds: o.rounds, wins: o.wins, losses: o.losses,
+      winRate: o.roundWinRate, kd: o.kd, kills: o.kills, deaths: o.deaths,
+      asOf: tabAsOf, source: "tracker/operators-lifetime.txt"
+    } : null;
+  }
+  manual.roast.mainOp = opFigure(mainOp);
+  manual.roast.zeroOp = opFigure(zeroOp);
   manual.roast.aces = ops.reduce(function (s, o) { return s + (o.aces || 0); }, 0);
   manual.roast.acesAsOf = tabAsOf;
   note("tracker/operators-lifetime.txt: " + ops.length + " operators (" + shown.length + " at ≥5 rounds)");
@@ -332,6 +397,103 @@ if (mapsText) {
 
 /* ---------- totals ---------- */
 var model = T.compute(history, baseline);
+
+/* Clutch records and match-history callouts are derived from the counted
+   matches themselves, so they stay aligned with the exports automatically. */
+var clutchAgg = {};
+model.matches.forEach(function (m) {
+  P.expandTags(m.tags).forEach(function (tag) {
+    var cm = /^(1v\d) (Clutch|Lost)$/i.exec(tag);
+    if (!cm) return;
+    var type = cm[1];
+    clutchAgg[type] = clutchAgg[type] || { won: 0, lost: 0 };
+    if (/clutch/i.test(cm[2])) clutchAgg[type].won += 1; else clutchAgg[type].lost += 1;
+  });
+});
+var clutchTypes = ["1v1", "1v2", "1v3", "1v4", "1v5"].filter(function (t) { return clutchAgg[t]; });
+var clutchTotalLost = clutchTypes.reduce(function (s, t) { return s + clutchAgg[t].lost; }, 0);
+manual.clutches = {
+  asOf: tabAsOf,
+  totalLost: clutchTotalLost,
+  note: "Computed from 1vX Clutch/Lost tags on counted matches.",
+  rows: clutchTypes.slice().sort(function (a, b) {
+    var ca = clutchAgg[a], cb = clutchAgg[b];
+    var ra = ca.lost / Math.max(ca.won + ca.lost, 1), rb = cb.lost / Math.max(cb.won + cb.lost, 1);
+    return rb - ra || a.localeCompare(b);
+  }).map(function (t) {
+    var c = clutchAgg[t];
+    var total = c.won + c.lost;
+    return { type: t, won: c.won, lost: c.lost, lossRate: total ? Math.round(c.lost / total * 1000) / 1000 : null };
+  })
+};
+manual.roast = manual.roast || {};
+manual.roast.clutches = {};
+clutchTypes.forEach(function (t) { manual.roast.clutches[t] = clutchAgg[t]; });
+
+var scored = model.matches.filter(function (m) { return m.score && (m.deaths || 0) >= 4; })
+  .slice()
+  .sort(function (a, b) { return (a.kills || 0) - (b.kills || 0) || (b.deaths || 0) - (a.deaths || 0) || a.dateLabel.localeCompare(b.dateLabel); });
+var enDash = function (a, b) { return a + "–" + b; };
+manual.matchHistory = {
+  roughMatches: scored.slice(0, 4).map(function (m) {
+    return { map: m.map, kd: (m.kills || 0) + " / " + (m.deaths || 0), score: enDash(m.score[0], m.score[1]) };
+  }),
+  highlights: (function () {
+    var days = {};
+    model.matches.forEach(function (m) {
+      var k = m.dateLabel;
+      days[k] = days[k] || { losses: 0, kills: 0, deaths: 0, rp: 0 };
+      if (m.score[0] < m.score[1]) days[k].losses += 1;
+      days[k].kills += m.kills || 0;
+      days[k].deaths += m.deaths || 0;
+      days[k].rp += m.rpDelta || 0;
+    });
+    return Object.keys(days).map(function (k) {
+      return { day: k, d: days[k] };
+    }).sort(function (a, b) {
+      return b.d.losses - a.d.losses || a.d.rp - b.d.rp;
+    }).slice(0, 3).map(function (x) {
+      var rp = x.d.rp ? (x.d.rp > 0 ? "+" : "") + x.d.rp : "—";
+      return { date: x.day, text: x.d.losses + " losses, " + x.d.kills + " kills, " + x.d.deaths + " deaths, " + (x.d.deaths ? (x.d.kills / x.d.deaths).toFixed(2) : "0.00") + " K/D, " + rp + " RP" };
+    });
+  })()
+};
+
+/* Prior-season table = the console era, the only completed era before PC.
+   Console matches carry no RP, so RP columns render as "—". */
+if (consoleParsed) {
+  var cm = consoleParsed.matches;
+  var cWins = cm.filter(function (m) { return m.score[0] > m.score[1]; }).length;
+  var cKills = cm.reduce(function (s, m) { return s + (m.kills || 0); }, 0);
+  var cDeaths = cm.reduce(function (s, m) { return s + (m.deaths || 0); }, 0);
+  var cAssists = cm.reduce(function (s, m) { return s + (m.assists || 0); }, 0);
+  manual.priorSeason = {
+    asOf: "2024-11-04",
+    rows: [{
+      kd: cDeaths ? (cKills / cDeaths).toFixed(2) : "—",
+      winRate: cm.length ? (cWins / cm.length * 100).toFixed(1) + "%" : "—",
+      avgKills: cm.length ? (cKills / cm.length).toFixed(2) : "—",
+      latestRp: "—", maxRp: "—"
+    }],
+    note: "Console era, Sep 2023 – Nov 2024: " + cm.length + " ranked matches."
+  };
+  /* Console-era roast tokens: the same-player-both-eras stats. */
+  manual.roast = manual.roast || {};
+  manual.roast.console = {
+    matches: cm.length,
+    wins: cWins,
+    losses: cm.length - cWins,
+    kd: cDeaths ? +(cKills / cDeaths).toFixed(2) : null,
+    winRate: cm.length ? +(cWins / cm.length * 100).toFixed(1) : null,
+    victims: cm.reduce(function (s, m) {
+      return s + P.expandTags(m.tags).filter(function (t) { return t === "Victim"; }).length;
+    }, 0),
+    aces: cm.reduce(function (s, m) {
+      return s + P.expandTags(m.tags).filter(function (t) { return t === "Ace"; }).length;
+    }, 0)
+  };
+}
+
 var rendered = T.render(model, manual);
 
 var tokens = rendered.tokens;
@@ -355,7 +517,7 @@ try {
 }
 fs.mkdirSync(DIST_DIR, { recursive: true });
 fs.writeFileSync(path.join(DIST_DIR, "index.html"), out);
-var SITE_URL = "https://nathan-scavoni-r6-stats.netlify.app";
+var SITE_URL = "https://yeah-yeah-r6-stats.netlify.app";
 fs.writeFileSync(path.join(DIST_DIR, "robots.txt"),
   "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "/sitemap.xml\n");
 fs.writeFileSync(path.join(DIST_DIR, "sitemap.xml"),
@@ -363,7 +525,7 @@ fs.writeFileSync(path.join(DIST_DIR, "sitemap.xml"),
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   '  <url><loc>' + SITE_URL + '/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n' +
   '</urlset>\n');
-["parser.js", "weekly.js", "roast.js", "nathan_epic.mp4", "preview.png", "nathan_scavoni_ins.jpg", "google3c81a03c51892dc5.html"].forEach(function (f) {
+["parser.js", "weekly.js", "roast.js", "yeahyeah clutch-00.00.52.302-00.01.11.499.mp4", "yeah_yeah_scuffed_ins.jpg"].forEach(function (f) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(DIST_DIR, f));
 });
 /* weekly view shows the newest export */

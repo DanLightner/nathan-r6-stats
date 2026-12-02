@@ -1,4 +1,17 @@
 {
   "_note": "Reviewed decisions on flagged entries. A decision applies only to the entries it names, then the build is re-run. Types: rp-break (newer/older match fields), approve-unknown (value or values), day-mismatch (dateLabel).",
-  "decisions": []
+  "decisions": [
+    {
+      "type": "rp-break",
+      "note": "Verified: the 30 RP gap is the Nov 11 'Ranked Flex / Rollback' entry (RP 2,744, +30) sitting between these matches. Rollback entries are not counted matches, so the counted-Ranked chain skips them.",
+      "newer": { "dateLabel": "Nov 12", "map": "Border", "rp": 2782, "rpDelta": 38 },
+      "older": { "dateLabel": "Nov 10", "map": "Border", "rp": 2714 }
+    },
+    {
+      "type": "rp-break",
+      "note": "Verified: the 55 RP gap is the Nov 8 'Ranked Flex / Rollback' entry (RP 2,555, +55) sitting between these matches.",
+      "newer": { "dateLabel": "Nov 8", "map": "Coastline", "rp": 2594, "rpDelta": 39 },
+      "older": { "dateLabel": "Nov 8", "map": "Villa", "rp": 2500 }
+    }
+  ]
 }

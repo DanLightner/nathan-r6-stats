@@ -5,20 +5,21 @@
     "start": null,
     "end": null
   },
-  "startingExport": "exports/2026-11-29.txt",
+  "startingExport": "exports/2026-12-01.txt",
   "counts": {
     "currentLossStreak": 0
   },
-  "knownModes": ["Ranked", "Unranked", "Quick Match"],
+  "knownModes": ["Ranked", "Ranked Flex"],
   "knownMaps": [
-    "Oregon", "Clubhouse", "Border", "Villa", "Consulate", "Coastline", "Chalet",
-    "Nighthaven Labs", "Kafe Dostoyevsky", "Kanal", "Bank", "Lair", "Outback",
-    "Fortress", "Calypso Casino", "Stadium Alpha", "Presidential Plane"
+    "Border", "Clubhouse", "Villa", "Coastline", "Kafe Dostoyevsky", "Oregon",
+    "Consulate", "Bank", "Chalet", "Fortress", "Kanal", "Nighthaven Labs",
+    "Lair", "Outback", "Calypso Casino", "Skyscraper", "Emerald Plains",
+    "Theme Park"
   ],
   "knownTags": [
-    "TK", "Victim",
+    "TK", "Victim", "Ace",
     "1v1 Clutch", "1v1 Lost", "1v2 Clutch", "1v2 Lost", "1v3 Clutch", "1v3 Lost",
-    "1v4 Clutch", "1v4 Lost", "1v5 Clutch", "1v5 Lost",
+    "1v4 Clutch", "1v4 Lost",
     "2K", "3K", "4K", "5K", "6K", "x2", "x3", "x4", "x5"
   ]
 }

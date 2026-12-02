@@ -1,11 +1,11 @@
-# nathan-r6-stats
+# yeah-yeah-r6-stats
 
-A static stats page for BeastGaming2002's Rainbow Six Siege tracker data. Match exports are parsed, merged into history, validated by blocking checks, and rendered into a fully static site. Built by `build.js` into `dist/`, published by Netlify per `netlify.toml`.
+A static stats page for Yeah Yeah's (R6 username Y34h_Y34h) Rainbow Six Siege tracker data. Match exports are parsed, merged into history, validated by blocking checks, and rendered into a fully static site. Built by `build.js` into `dist/`, published by Netlify per `netlify.toml`.
 
 ## Commands
 
 - `node build.js` — parse `exports/*.txt`, merge into history, run blocking checks, render `dist/index.html`. Exits 1 on any failed check, so a bad build never publishes.
-- `node -e "const W=require('./weekly.js'),fs=require('fs');W.parseWeekly(fs.readFileSync('exports/2026-11-29.txt','utf8'))"` — smoke-test the weekly parser (substitute any export filename).
+- `node -e "const W=require('./weekly.js'),fs=require('fs');W.parseWeekly(fs.readFileSync('exports/2026-12-01.txt','utf8'))"` — smoke-test the weekly parser (substitute any export filename).
 - `node -e "const R=require('./roast.js'),M=require('./roast-md.js'),fs=require('fs');const b=M.parseRoastsMd(fs.readFileSync('roasts.md','utf8'));console.log(R.selectRoast(b,R.etDate()).heading)"` — smoke-test which roast shows today.
 
 ## How the pipeline works
@@ -30,7 +30,7 @@ On push, Netlify clones the repo, runs the build, and — only if it exits 0 —
 6. **Tracker tabs** — `tracker/operators-lifetime.txt` and `tracker/maps-lifetime.txt` refresh the operators table, friendly-fire line, roast stats, ace total, and attack/defense win rates. Missing files fall back to `manual.json`; files that parse to zero rows fail.
 7. **Render** — `totals.js` computes aggregates and produces HTML fragments/tokens; `index.html` is a `{{token}}` template. Unfilled tokens fail the build.
 8. **Daily roasts** — `roast-md.js` parses `roasts.md` into roast entries; `build.js` validates them and emits `dist/roast-data.js` containing the pre-baked token map (all non-`html.*` tokens) plus the roast bank. See "Daily roasts" below.
-9. **Write `dist/`** — wiped and rewritten with `index.html`, `parser.js`, `weekly.js`, `roast.js`, `nathan_epic.mp4`, `weekly.txt` (a copy of the newest export, powering the browser-rendered weekly section), and `roast-data.js`.
+9. **Write `dist/`** — wiped and rewritten with `index.html`, `parser.js`, `weekly.js`, `roast.js`, the media files (`yeahyeah clutch-00.00.52.302-00.01.11.499.mp4`, `yeah_yeah_scuffed_ins.jpg`), `weekly.txt` (a copy of the newest export, powering the browser-rendered weekly section), and `roast-data.js`.
 
 ## Blocking checks
 
@@ -51,7 +51,7 @@ Tag changes on already-counted matches are always warned, never silently merged 
 ## Data files
 
 - `exports/YYYY-MM-DD.txt` — tracker exports, never overwritten; a numeric suffix distinguishes a second same-day upload. `baseline.json.startingExport` names the anchor export (all its matches are already counted).
-- `tracker/operators-lifetime.txt` — Operators tab export; parsed at build time into the operators table, footnotes, friendly-fire line, Montagne/Goyo roast stats, and ace total.
+- `tracker/operators-lifetime.txt` — Operators tab export; parsed at build time into the operators table, footnotes, friendly-fire line, main/zero-operator roast stats, and ace total.
 - `tracker/maps-lifetime.txt` — Maps tab export; provides attack/defense win % per map.
 - `baseline.json` — season window (name, start), known modes/maps/tags, starting export anchor, starting loss streak.
 - `manual.json` — Tracker/Frozen values the exports can't compute (hours played, first deaths, clutch records), each with an as-of date; also the fallback when a tracker file is absent.

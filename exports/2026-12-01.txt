@@ -1,18 +1,18 @@
 Dec 1
 3
 RPΔ
--6
+-28
 1 W
 2 L
 K/D
-0.30
+0.89
 K
-3
+8
 D
-10
+9
 HS%
-33.3%
-7h agoClubhouse
+12.5%
+18h agoClubhouse
 Ranked
 Score
 0
@@ -21,274 +21,101 @@ Score
 Victim
 RP
 RP
-3,000
--6
-K/D
-0.25
-K/D/A
-1
-4
-0
-HS %
-100.0%
-7h agoOutback
-Ranked
-Score
-3
-:
-5
-1v1 Lost
-TK
-RP
-RP
-3,006
--30
-K/D
-0.33
-K/D/A
-2
-6
-1
-HS %
-0.0%
-8h agoOutback
-Ranked
-Score
-2
-:
-0
-RP
-RP
-3,036
-+30
+2,913
+-29
 K/D
 0.00
 K/D/A
 0
-0
-0
+4
+1
 HS %
 0.0%
-Nov 30
-1
-RPΔ
--31
-0 W
-1 L
-K/D
-0.25
-K
-1
-D
-4
-HS%
-0.0%
-17h agoOutback
+19h agoOutback
 Ranked
 Score
-0
-:
-4
-1v1 Lost
-Victim
-RP
-RP
-3,006
--31
-K/D
-0.25
-K/D/A
-1
-4
-0
-HS %
-0.0%
-Nov 29
 3
-RPΔ
--30
-1 W
-2 L
-K/D
-0.85
-K
-11
-D
-13
-HS%
-18.2%
-1d agoKafe Dostoyevsky
-Ranked
-Score
-1
 :
-4
-1v1 Lost
-Victim
-RP
-RP
-3,037
--29
-K/D
-0.40
-K/D/A
-2
 5
-2
-HS %
-0.0%
-2d agoVilla
-Ranked
-Score
-2
-:
-4
-2K
+1v4 Clutch
+4K
 RP
 RP
-3,066
--34
+2,942
+-30
 K/D
 1.00
 K/D/A
-4
-4
-1
-HS %
-0.0%
-2d agoConsulate
-Ranked
-Score
-4
-:
-2
-1v1 Clutch
-3K
-RP
-RP
-3,100
-+33
-K/D
-1.25
-K/D/A
 5
-4
-0
+5
+2
 HS %
-40.0%
-Nov 28
-9
-RPΔ
-+28
-4 W
-4 L
-K/D
-0.56
-K
-20
-D
-36
-HS%
-25.0%
-2d agoClubhouse
+20.0%
+19h agoOutback
 Ranked
 Score
-3
+2
 :
 0
+2K
 RP
 RP
-3,067
-+33
+2,972
++31
 K/D
-2.00
+3.00
 K/D/A
-2
-1
+3
 0
+1
 HS %
 0.0%
+Nov 28
+2
+RPΔ
++5
+1 W
+1 L
+K/D
+0.67
+K
+6
+D
+9
+HS%
+16.7%
 2d agoBorder
 Ranked
 Score
 1
 :
 4
+Victim
+1v3 Lost
 RP
 RP
-3,034
--32
+2,941
+-31
 K/D
-0.25
+0.80
 K/D/A
-1
 4
-2
+5
+0
 HS %
-100.0%
+0.0%
 2d agoOutback
 Ranked
 Score
 4
 :
 2
-3K
-RP
-RP
-3,066
-+35
-K/D
-1.00
-K/D/A
-5
-5
-2
-HS %
-40.0%
-2d agoNighthaven Labs
-Ranked
-Score
-5
-:
-4
-RP
-RP
-3,031
-+29
-K/D
-0.00
-K/D/A
-0
-6
-2
-HS %
-0.0%
-3d agoBank
-Unranked
-Score
-4
-:
-2
-K/D
-0.75
-K/D/A
-3
-4
-0
-HS %
-0.0%
-3d agoBorder
-Ranked
-Score
-0
-:
-4
+1v1 Clutch
 1v1 Lost
-Victim
 RP
 RP
-3,002
--30
+2,972
++36
 K/D
 0.50
 K/D/A
@@ -297,167 +124,20 @@ K/D/A
 0
 HS %
 50.0%
-3d agoOregon
-Ranked
-Score
-4
-:
-1
-RP
-RP
-3,032
-+32
-K/D
-0.67
-K/D/A
-2
-3
-1
-HS %
-0.0%
-3d agoChalet
-Ranked
-Score
-2
-:
-4
-1v3 Lost
-x2
-RP
-RP
-3,000
--9
-K/D
-0.25
-K/D/A
-1
-4
-1
-HS %
-0.0%
-3d agoClubhouse
-Ranked
-Score
-2
-:
-4
-3K
-RP
-RP
-3,009
--30
-K/D
-0.80
-K/D/A
-4
-5
-2
-HS %
-25.0%
-Nov 27
-3
-RPΔ
--31
-1 W
-2 L
-K/D
-0.29
-K
-5
-D
-17
-HS%
-20.0%
-3d agoClubhouse
-Ranked
-Score
-1
-:
-4
-RP
-RP
-3,039
--29
-K/D
-0.25
-K/D/A
-1
-4
-0
-HS %
-100.0%
-3d agoConsulate
-Ranked
-Score
-3
-:
-5
-RP
-RP
-3,068
--32
-K/D
-0.43
-K/D/A
-3
-7
-2
-HS %
-0.0%
-3d agoClubhouse
-Ranked
-Score
-5
-:
-3
-1v3 Lost
-RP
-RP
-3,100
-+30
-K/D
-0.17
-K/D/A
-1
-6
-3
-HS %
-0.0%
 Nov 26
-9
+4
 RPΔ
--94
-4 W
-5 L
++31
+3 W
+1 L
 K/D
-0.35
+1.83
 K
-17
+22
 D
-49
+12
 HS%
-52.9%
-4d agoLair
-Ranked
-Score
-0
-:
-4
-Victim
-1v3 Lost
-x2
-RP
-RP
-3,070
--30
-K/D
-0.25
-K/D/A
-1
-4
-0
-HS %
-100.0%
+59.1%
 4d agoCoastline
 Ranked
 Score
@@ -465,16 +145,34 @@ Score
 :
 5
 2K
-1v3 Lost
 RP
 RP
-3,100
--32
+2,936
+-31
 K/D
-0.86
+0.62
+K/D/A
+5
+8
+2
+HS %
+100.0%
+4d agoBorder
+Ranked
+Score
+4
+:
+0
+4K
+RP
+RP
+2,967
++34
+K/D
+6.00
 K/D/A
 6
-7
+1
 1
 HS %
 50.0%
@@ -483,269 +181,437 @@ Ranked
 Score
 4
 :
-5
-1v3 Lost
-x2
-RP
-RP
-3,132
--30
-K/D
-0.14
-K/D/A
 1
-7
-4
-HS %
-0.0%
-5d agoNighthaven Labs
-Ranked
-Score
-2
-:
-4
-2K
+1v1 Clutch
+TK
 RP
 RP
-3,162
--31
-K/D
-0.60
-K/D/A
-3
-5
-1
-HS %
-33.3%
-5d agoOregon
-Ranked
-Score
-4
-:
-0
-2K
-RP
-RP
-3,193
-+31
-K/D
-0.67
-K/D/A
-2
-3
-0
-HS %
-50.0%
-5d agoBorder
-Ranked
-Score
-3
-:
-5
-Victim
-RP
-RP
-3,162
--34
-K/D
-0.25
-K/D/A
-2
-8
-1
-HS %
-50.0%
-5d agoBorder
-Ranked
-Score
-4
-:
-2
-RP
-RP
-3,196
-+30
-K/D
-0.00
-K/D/A
-0
-5
-3
-HS %
-0.0%
-5d agoOutback
-Ranked
-Score
-4
-:
-2
-Victim
-RP
-RP
-3,166
+2,933
 +34
 K/D
-0.00
+2.00
 K/D/A
-0
-6
-0
+4
+2
+1
 HS %
-0.0%
-5d agoKafe Dostoyevsky
+25.0%
+5d agoBorder
 Ranked
 Score
 4
 :
-2
+1
+1v4 Clutch
+4K
 RP
 RP
-3,132
--32
+2,899
+-6
 K/D
-0.50
+7.00
 K/D/A
-2
-4
+7
+1
 1
 HS %
-100.0%
+57.1%
 Nov 25
-3
+5
 RPΔ
-+33
-2 W
-1 L
++40
+3 W
+2 L
 K/D
-0.47
+1.53
 K
-7
+29
 D
-15
+19
 HS%
-42.9%
+62.1%
 5d agoKafe Dostoyevsky
 Ranked
 Score
 3
 :
 5
-1v2 Lost
+2K
 RP
 RP
-3,164
--30
+2,905
+-29
 K/D
-0.43
+0.40
 K/D/A
-3
-7
-0
+2
+5
+1
 HS %
-100.0%
+50.0%
 5d agoKanal
 Ranked
 Score
 4
 :
 2
-1v2 Lost
+2K
+x3
 RP
 RP
-3,194
-+30
+2,934
++31
 K/D
-0.50
+2.00
 K/D/A
-2
-4
+6
 3
+1
 HS %
-0.0%
+66.7%
 5d agoBorder
 Ranked
 Score
 4
 :
 0
-Victim
+2K
+x2
+RP
+RP
+2,903
++34
+K/D
+2.50
+K/D/A
+5
+2
+3
+HS %
+100.0%
+6d agoBorder
+Ranked
+Score
+3
+:
+5
+3K
+2K
+x2
+RP
+RP
+2,869
+-30
+K/D
+1.33
+K/D/A
+8
+6
+2
+HS %
+50.0%
+6d agoConsulate
+Ranked
+Score
+4
+:
+2
+4K
+1v1 Clutch
+x2
+RP
+RP
+2,899
++34
+K/D
+2.67
+K/D/A
+8
+3
+1
+HS %
+50.0%
+Nov 20
+6
+RPΔ
++112
+4 W
+2 L
+K/D
+1.28
+K
+32
+D
+25
+HS%
+46.9%
+1w agoClubhouse
+Ranked
+Score
+3
+:
+5
+1v2 Clutch
+3K
+RP
+RP
+2,865
+-31
+K/D
+1.14
+K/D/A
+8
+7
+1
+HS %
+37.5%
+1w agoVilla
+Ranked
+Score
+4
+:
+1
 2K
 RP
 RP
-3,164
-+33
+2,896
++36
 K/D
-0.50
+1.33
 K/D/A
-2
 4
-1
+3
+3
 HS %
 0.0%
-Nov 24
-9
-2
-W
-Streak
-RPΔ
-+31
-5 W
-4 L
-K/D
-0.75
-K
-24
-D
-32
-HS%
-33.3%
-6d agoClubhouse
+1w agoFortress
 Ranked
 Score
 4
 :
-2
-RP
-RP
-3,131
-+31
-K/D
-0.20
-K/D/A
 1
-5
-0
-HS %
-100.0%
-6d agoLair
-Ranked
-Score
-4
-:
-2
 RP
 RP
-3,100
-+31
+2,860
++38
 K/D
 0.33
 K/D/A
 1
 3
+1
+HS %
+100.0%
+1w agoClubhouse
+Ranked
+Score
+4
+:
+5
+1v4 Clutch
+3K
+RP
+RP
+2,822
+-32
+K/D
+0.86
+K/D/A
+6
+7
+3
+HS %
+33.3%
+1w agoClubhouse
+Ranked
+Score
+4
+:
+2
+RP
+RP
+2,854
++37
+K/D
+1.00
+K/D/A
+3
+3
+1
+HS %
+33.3%
+1w agoClubhouse
+Ranked
+Score
+4
+:
+1
+2K
+x5
+RP
+RP
+2,817
++64
+K/D
+5.00
+K/D/A
+10
+2
+0
+HS %
+80.0%
+Nov 17
+3
+RPΔ
++39
+2 W
+1 L
+K/D
+1.00
+K
+11
+D
+11
+HS%
+54.5%
+2w agoLair
+Ranked
+Score
+2
+:
+4
+2K
+x2
+RP
+RP
+2,753
+-32
+K/D
+1.40
+K/D/A
+7
+5
 2
 HS %
-0.0%
-6d agoFortress
+57.1%
+2w agoOutback
+Ranked
+Score
+4
+:
+1
+RP
+RP
+2,785
++36
+K/D
+0.75
+K/D/A
+3
+4
+0
+HS %
+33.3%
+2w agoBorder
+Ranked
+Score
+4
+:
+0
+RP
+RP
+2,749
++35
+K/D
+0.50
+K/D/A
+1
+2
+2
+HS %
+100.0%
+Nov 15
+4
+RPΔ
++14
+2 W
+2 L
+K/D
+0.58
+K
+7
+D
+12
+HS%
+42.9%
+2w agoClubhouse
 Ranked
 Score
 1
 :
 4
-3K
+1v1 Lost
 RP
 RP
-3,069
--31
+2,714
+-29
+K/D
+0.00
+K/D/A
+0
+4
+1
+HS %
+0.0%
+2w agoConsulate
+Ranked
+Score
+4
+:
+0
+RP
+RP
+2,743
++35
+K/D
+0.67
+K/D/A
+2
+3
+2
+HS %
+100.0%
+2w agoConsulate
+Ranked
+Score
+4
+:
+0
+RP
+RP
+2,708
++38
+K/D
+1.00
+K/D/A
+1
+1
+0
+HS %
+0.0%
+2w agoChalet
+Ranked
+Score
+2
+:
+4
+1v2 Clutch
+2K
+x2
+RP
+RP
+2,670
+-30
 K/D
 1.00
 K/D/A
@@ -753,26 +619,687 @@ K/D/A
 4
 0
 HS %
-50.0%
-6d agoBorder
+25.0%
+Nov 14
+5
+RPΔ
+-103
+0 W
+5 L
+K/D
+1.00
+K
+19
+D
+19
+HS%
+52.6%
+2w agoOregon
+Ranked
+Score
+2
+:
+4
+2K
+RP
+RP
+2,700
+-13
+K/D
+1.67
+K/D/A
+5
+3
+1
+HS %
+40.0%
+2w agoCoastline
 Ranked
 Score
 1
 :
 4
+4K
 RP
 RP
-3,100
--30
+2,713
+-27
 K/D
-0.25
+1.25
 K/D/A
+5
+4
+0
+HS %
+60.0%
+2w agoKafe Dostoyevsky
+Ranked
+Score
+0
+:
+4
+Victim
+1v3 Lost
+RP
+RP
+2,740
+-29
+K/D
+0.50
+K/D/A
+2
+4
+0
+HS %
+100.0%
+2w agoClubhouse
+Ranked
+Score
+0
+:
+4
+Victim
+1v3 Lost
+RP
+RP
+2,769
+-31
+K/D
+0.00
+K/D/A
+0
+4
+0
+HS %
+0.0%
+2w agoBorder
+Ranked
+Score
 1
+:
+4
+3K
+2K
+RP
+RP
+2,800
+-3
+K/D
+1.75
+K/D/A
+7
 4
 1
 HS %
+42.9%
+Nov 13
+6
+RPΔ
++21
+3 W
+3 L
+K/D
+0.96
+K
+25
+D
+26
+HS%
+64.0%
+2w agoFortress
+Ranked
+Score
+3
+:
+5
+2K
+1v3 Lost
+RP
+RP
+2,803
+-31
+K/D
+0.57
+K/D/A
+4
+7
+6
+HS %
+50.0%
+2w agoKafe Dostoyevsky
+Ranked
+Score
+4
+:
+1
+1v2 Lost
+2K
+x2
+RP
+RP
+2,834
++37
+K/D
+2.50
+K/D/A
+5
+2
+1
+HS %
+60.0%
+2w agoVilla
+Ranked
+Score
+4
+:
+2
+RP
+RP
+2,797
++40
+K/D
+1.50
+K/D/A
+3
+2
+2
+HS %
+33.3%
+2w agoConsulate
+Ranked
+Score
+4
+:
+1
+RP
+RP
+2,757
++40
+K/D
+1.00
+K/D/A
+4
+4
+3
+HS %
+100.0%
+2w agoKafe Dostoyevsky
+Ranked
+Score
+2
+:
+4
+Victim
+RP
+RP
+2,717
+-33
+K/D
+0.67
+K/D/A
+4
+6
+1
+HS %
+75.0%
+2w agoVilla
+Ranked
+Score
+2
+:
+4
+1v2 Clutch
+3K
+RP
+RP
+2,750
+-32
+K/D
+1.00
+K/D/A
+5
+5
+1
+HS %
+60.0%
+Nov 12
+1
+RPΔ
++38
+1 W
+0 L
+K/D
+0.67
+K
+2
+D
+3
+HS%
+50.0%
+2w agoBorder
+Ranked
+Score
+4
+:
+1
+2K
+RP
+RP
+2,782
++38
+K/D
+0.67
+K/D/A
+2
+3
+2
+HS %
+50.0%
+Nov 11
+0
+2w ago
+Ranked Flex
+RP
+Rollback
+RP
+RP
+2,744
++30
+Nov 10
+9
+RPΔ
+-2
+4 W
+5 L
+K/D
+1.37
+K
+48
+D
+35
+HS%
+47.9%
+2w agoBorder
+Ranked
+Score
+0
+:
+4
+Victim
+RP
+RP
+2,714
+-30
+K/D
+0.00
+K/D/A
+0
+4
+0
+HS %
 0.0%
-6d agoOregon
+2w agoClubhouse
+Ranked
+Score
+2
+:
+4
+1v2 Clutch
+RP
+RP
+2,744
+-29
+K/D
+0.20
+K/D/A
+1
+5
+1
+HS %
+100.0%
+2w agoCoastline
+Ranked
+Score
+4
+:
+1
+3K
+x2
+RP
+RP
+2,773
++36
+K/D
+3.00
+K/D/A
+6
+2
+1
+HS %
+66.7%
+2w agoFortress
+Ranked
+Score
+2
+:
+4
+1v2 Lost
+2K
+RP
+RP
+2,737
+-31
+K/D
+1.00
+K/D/A
+4
+4
+1
+HS %
+50.0%
+2w agoClubhouse
+Ranked
+Score
+4
+:
+2
+3K
+RP
+RP
+2,768
++38
+K/D
+1.25
+K/D/A
+5
+4
+1
+HS %
+80.0%
+2w agoOregon
+Ranked
+Score
+0
+:
+4
+1v1 Lost
+Victim
+RP
+RP
+2,730
+-32
+K/D
+0.75
+K/D/A
+3
+4
+2
+HS %
+66.7%
+2w agoOregon
+Ranked
+Score
+4
+:
+2
+3K
+RP
+RP
+2,762
++39
+K/D
+1.67
+K/D/A
+5
+3
+5
+HS %
+60.0%
+2w agoNighthaven Labs
+Ranked
+Score
+4
+:
+5
+4K
+3K
+RP
+RP
+2,723
+-31
+K/D
+2.80
+K/D/A
+14
+5
+3
+HS %
+35.7%
+3w agoBank
+Ranked
+Score
+5
+:
+4
+1v2 Clutch
+4K
+RP
+RP
+2,754
++38
+K/D
+2.50
+K/D/A
+10
+4
+3
+HS %
+20.0%
+Nov 9
+7
+RPΔ
++77
+4 W
+3 L
+K/D
+0.86
+K
+31
+D
+36
+HS%
+51.6%
+3w agoNighthaven Labs
+Ranked
+Score
+2
+:
+4
+3K
+1v2 Lost
+RP
+RP
+2,716
+-31
+K/D
+1.50
+K/D/A
+6
+4
+1
+HS %
+50.0%
+3w agoCoastline
+Ranked
+Score
+4
+:
+2
+2K
+x2
+RP
+RP
+2,747
++38
+K/D
+2.33
+K/D/A
+7
+3
+0
+HS %
+14.3%
+3w agoBank
+Ranked
+Score
+3
+:
+5
+2K
+RP
+RP
+2,709
+-29
+K/D
+0.43
+K/D/A
+3
+7
+2
+HS %
+66.7%
+3w agoKafe Dostoyevsky
+Ranked
+Score
+4
+:
+1
+3K
+RP
+RP
+2,738
++38
+K/D
+1.00
+K/D/A
+4
+4
+0
+HS %
+100.0%
+3w agoChalet
+Ranked
+Score
+3
+:
+5
+1v2 Lost
+2K
+RP
+RP
+2,700
+-7
+K/D
+0.57
+K/D/A
+4
+7
+0
+HS %
+25.0%
+3w agoFortress
+Ranked
+Score
+5
+:
+4
+1v3 Lost
+RP
+RP
+2,707
++35
+K/D
+0.50
+K/D/A
+3
+6
+3
+HS %
+100.0%
+3w agoLair
+Ranked
+Score
+5
+:
+3
+2K
+RP
+RP
+2,672
++33
+K/D
+0.80
+K/D/A
+4
+5
+5
+HS %
+50.0%
+Nov 8
+7
+RPΔ
++84
+4 W
+3 L
+K/D
+1.24
+K
+42
+D
+34
+HS%
+57.1%
+3w agoChalet
+Ranked
+Score
+4
+:
+5
+1v3 Lost
+x2
+RP
+RP
+2,639
+-31
+K/D
+0.86
+K/D/A
+6
+7
+4
+HS %
+66.7%
+3w agoCalypso Casino
+Ranked
+Score
+5
+:
+3
+1v1 Clutch
+3K
+RP
+RP
+2,670
++39
+K/D
+2.00
+K/D/A
+8
+4
+1
+HS %
+75.0%
+3w agoChalet
 Ranked
 Score
 4
@@ -782,27 +1309,2056 @@ Score
 3K
 RP
 RP
-3,130
-+30
+2,631
++37
 K/D
-2.33
+3.50
 K/D/A
 7
+2
+1
+HS %
+57.1%
+3w agoCoastline
+Ranked
+Score
+4
+:
+0
+2K
+RP
+RP
+2,594
++39
+K/D
+3.00
+K/D/A
 3
 0
+3
 HS %
-14.3%
-6d agoKafe Dostoyevsky
+33.3%
+3w ago
+Ranked Flex
+RP
+Rollback
+RP
+RP
+2,555
++55
+3w agoVilla
+Ranked
+Score
+4
+:
+5
+1v2 Lost
+2K
+RP
+RP
+2,500
+-7
+K/D
+1.00
+K/D/A
+7
+7
+1
+HS %
+28.6%
+3w agoKafe Dostoyevsky
+Ranked
+Score
+5
+:
+4
+2K
+x2
+RP
+RP
+2,507
++35
+K/D
+1.33
+K/D/A
+8
+6
+3
+HS %
+87.5%
+3w agoChalet
+Ranked
+Score
+3
+:
+5
+1v2 Lost
+Victim
+RP
+RP
+2,472
+-28
+K/D
+0.38
+K/D/A
+3
+8
+3
+HS %
+0.0%
+Nov 7
+11
+RPΔ
++191
+7 W
+4 L
+K/D
+1.29
+K
+54
+D
+42
+HS%
+42.6%
+3w agoOregon
+Ranked
+Score
+2
+:
+4
+RP
+RP
+2,500
+-12
+K/D
+0.20
+K/D/A
+1
+5
+3
+HS %
+100.0%
+3w agoFortress
 Ranked
 Score
 1
+:
+4
+RP
+RP
+2,512
+-31
+K/D
+0.50
+K/D/A
+2
+4
+1
+HS %
+100.0%
+3w agoBank
+Ranked
+Score
+5
 :
 4
 2K
 1v3 Lost
 RP
 RP
-3,100
+2,543
++41
+K/D
+1.17
+K/D/A
+7
+6
+2
+HS %
+14.3%
+3w agoClubhouse
+Ranked
+Score
+4
+:
+1
+RP
+RP
+2,502
++41
+K/D
+0.50
+K/D/A
+2
+4
+3
+HS %
+50.0%
+3w agoVilla
+Ranked
+Score
+5
+:
+3
+1v2 Clutch
+2K
+x2
+RP
+RP
+2,461
++40
+K/D
+0.71
+K/D/A
+5
+7
+7
+HS %
+0.0%
+3w agoClubhouse
+Ranked
+Score
+2
+:
+4
+1v3 Lost
+RP
+RP
+2,421
+-30
+K/D
+0.60
+K/D/A
+3
+5
+0
+HS %
+66.7%
+3w agoOregon
+Ranked
+Score
+4
+:
+2
+RP
+RP
+2,451
++42
+K/D
+2.50
+K/D/A
+5
+2
+2
+HS %
+60.0%
+3w agoBorder
+Ranked
+Score
+4
+:
+0
+3K
+2K
+x2
+RP
+RP
+2,409
++43
+K/D
+7.00
+K/D/A
+7
+1
+4
+HS %
+57.1%
+3w agoBorder
+Ranked
+Score
+4
+:
+1
+1v2 Lost
+2K
+x2
+RP
+RP
+2,366
++44
+K/D
+2.50
+K/D/A
+5
+2
+0
+HS %
+60.0%
+3w agoChalet
+Ranked
+Score
+2
+:
+4
+3K
+x2
+2K
+x2
+RP
+RP
+2,322
+-29
+K/D
+2.50
+K/D/A
+10
+4
+0
+HS %
+10.0%
+3w agoKanal
+Ranked
+Score
+4
+:
+0
+3K
+2K
+RP
+RP
+2,351
++42
+K/D
+3.50
+K/D/A
+7
+2
+0
+HS %
+71.4%
+Nov 6
+6
+RPΔ
+-103
+1 W
+5 L
+K/D
+0.93
+K
+25
+D
+27
+HS%
+68.0%
+3w agoLair
+Ranked
+Score
+1
+:
+4
+1v2 Lost
+Victim
+RP
+RP
+2,309
+-28
+K/D
+0.20
+K/D/A
+1
+5
+0
+HS %
+100.0%
+3w agoKanal
+Ranked
+Score
+2
+:
+4
+1v2 Lost
+2K
+RP
+RP
+2,337
+-32
+K/D
+0.75
+K/D/A
+3
+4
+1
+HS %
+66.7%
+3w agoNighthaven Labs
+Ranked
+Score
+1
+:
+4
+Victim
+1v3 Lost
+RP
+RP
+2,369
+-31
+K/D
+0.20
+K/D/A
+1
+5
+1
+HS %
+100.0%
+3w agoVilla
+Ranked
+Score
+3
+:
+5
+3K
+RP
+RP
+2,400
+-21
+K/D
+0.83
+K/D/A
+5
+6
+1
+HS %
+60.0%
+3w agoVilla
+Ranked
+Score
+4
+:
+5
+1v2 Clutch
+3K
+x3
+RP
+RP
+2,421
+-33
+K/D
+2.17
+K/D/A
+13
+6
+1
+HS %
+61.5%
+3w agoCoastline
+Ranked
+Score
+4
+:
+0
+1v4 Clutch
+1v3 Clutch
+RP
+RP
+2,454
++42
+K/D
+2.00
+K/D/A
+2
+1
+1
+HS %
+100.0%
+Nov 5
+3
+RPΔ
+-2
+1 W
+2 L
+K/D
+1.15
+K
+15
+D
+13
+HS%
+53.3%
+3w agoCalypso Casino
+Ranked
+Score
+1
+:
+4
+4K
+1v3 Lost
+RP
+RP
+2,412
+-29
+K/D
+1.75
+K/D/A
+7
+4
+2
+HS %
+57.1%
+3w agoBank
+Ranked
+Score
+5
+:
+3
+3K
+RP
+RP
+2,441
++41
+K/D
+1.00
+K/D/A
+5
+5
+2
+HS %
+40.0%
+3w agoFortress
+Ranked
+Score
+2
+:
+4
+1v1 Clutch
+2K
+RP
+RP
+2,400
+-14
+K/D
+0.75
+K/D/A
+3
+4
+0
+HS %
+66.7%
+Nov 2
+2
+RPΔ
+-55
+0 W
+2 L
+K/D
+0.27
+K
+3
+D
+11
+HS%
+100.0%
+4w agoBank
+Ranked
+Score
+2
+:
+4
+Victim
+RP
+RP
+2,414
+-28
+K/D
+0.17
+K/D/A
+1
+6
+0
+HS %
+100.0%
+4w agoConsulate
+Ranked
+Score
+2
+:
+4
+RP
+RP
+2,442
+-27
+K/D
+0.40
+K/D/A
+2
+5
+1
+HS %
+100.0%
+Nov 1
+11
+RPΔ
++33
+5 W
+6 L
+K/D
+0.82
+K
+41
+D
+50
+HS%
+51.2%
+4w agoCalypso Casino
+Ranked
+Score
+4
+:
+5
+3K
+2K
+RP
+RP
+2,469
+-31
+K/D
+1.00
+K/D/A
+7
+7
+3
+HS %
+42.9%
+4w agoFortress
+Ranked
+Score
+0
+:
+4
+Victim
+2K
+RP
+RP
+2,500
+-28
+K/D
+0.50
+K/D/A
+2
+4
+0
+HS %
+100.0%
+4w agoBorder
+Ranked
+Score
+2
+:
+4
+RP
+RP
+2,528
+-27
+K/D
+0.25
+K/D/A
+1
+4
+0
+HS %
+100.0%
+4w agoOregon
+Ranked
+Score
+4
+:
+1
+2K
+RP
+RP
+2,555
++38
+K/D
+1.00
+K/D/A
+4
+4
+4
+HS %
+75.0%
+4w agoKanal
+Ranked
+Score
+4
+:
+5
+2K
+x3
+RP
+RP
+2,517
+-31
+K/D
+1.17
+K/D/A
+7
+6
+1
+HS %
+42.9%
+4w agoKanal
+Ranked
+Score
+2
+:
+4
+2K
+RP
+RP
+2,548
+-30
+K/D
+1.25
+K/D/A
+5
+4
+1
+HS %
+60.0%
+4w agoOregon
+Ranked
+Score
+4
+:
+2
+RP
+RP
+2,578
++39
+K/D
+0.67
+K/D/A
+2
+3
+2
+HS %
+0.0%
+4w agoCoastline
+Ranked
+Score
+5
+:
+4
+2K
+RP
+RP
+2,539
++39
+K/D
+0.67
+K/D/A
+4
+6
+0
+HS %
+50.0%
+4w agoClubhouse
+Ranked
+Score
+2
+:
+4
+2K
+RP
+RP
+2,500
+-11
+K/D
+0.60
+K/D/A
+3
+5
+0
+HS %
+66.7%
+1mo agoLair
+Ranked
+Score
+4
+:
+2
+1v1 Clutch
+1v3 Lost
+RP
+RP
+2,511
++37
+K/D
+0.67
+K/D/A
+2
+3
+3
+HS %
+100.0%
+1mo agoOregon
+Ranked
+Score
+5
+:
+3
+RP
+RP
+2,474
++38
+K/D
+1.00
+K/D/A
+4
+4
+3
+HS %
+0.0%
+Oct 31
+3
+RPΔ
+-81
+0 W
+3 L
+K/D
+0.92
+K
+12
+D
+13
+HS%
+66.7%
+1mo agoLair
+Ranked
+Score
+4
+:
+5
+1v1 Clutch
+2K
+x3
+RP
+RP
+2,436
+-33
+K/D
+1.60
+K/D/A
+8
+5
+0
+HS %
+62.5%
+1mo agoVilla
+Ranked
+Score
+0
+:
+4
+1v2 Lost
+Victim
+RP
+RP
+2,469
+-31
+K/D
+0.50
+K/D/A
+2
+4
+0
+HS %
+100.0%
+1mo agoKanal
+Ranked
+Score
+2
+:
+4
+1v2 Lost
+RP
+RP
+2,500
+-17
+K/D
+0.50
+K/D/A
+2
+4
+3
+HS %
+50.0%
+Oct 30
+6
+RPΔ
+-23
+2 W
+4 L
+K/D
+0.86
+K
+24
+D
+28
+HS%
+37.5%
+1mo agoCoastline
+Ranked
+Score
+1
+:
+4
+3K
+RP
+RP
+2,517
+-32
+K/D
+1.00
+K/D/A
+4
+4
+0
+HS %
+25.0%
+1mo agoKanal
+Ranked
+Score
+4
+:
+2
+3K
+2K
+RP
+RP
+2,549
++40
+K/D
+1.75
+K/D/A
+7
+4
+2
+HS %
+28.6%
+1mo agoOregon
+Ranked
+Score
+0
+:
+4
+Victim
+2K
+RP
+RP
+2,509
+-30
+K/D
+0.75
+K/D/A
+3
+4
+0
+HS %
+33.3%
+1mo agoConsulate
+Ranked
+Score
+4
+:
+0
+1v1 Clutch
+RP
+RP
+2,539
++39
+K/D
+1.00
+K/D/A
+3
+3
+0
+HS %
+33.3%
+1mo agoCoastline
+Ranked
+Score
+4
+:
+5
+3K
+2K
+RP
+RP
+2,500
+-10
+K/D
+0.71
+K/D/A
+5
+7
+2
+HS %
+60.0%
+1mo agoOregon
+Ranked
+Score
+2
+:
+4
+Victim
+RP
+RP
+2,510
+-30
+K/D
+0.33
+K/D/A
+2
+6
+0
+HS %
+50.0%
+Oct 29
+2
+RPΔ
++8
+1 W
+1 L
+K/D
+1.25
+K
+5
+D
+4
+HS%
+60.0%
+1mo agoVilla
+Ranked
+Score
+0
+:
+4
+Victim
+RP
+RP
+2,540
+-32
+K/D
+0.25
+K/D/A
+1
+4
+2
+HS %
+100.0%
+1mo agoKanal
+Ranked
+Score
+4
+:
+0
+2K
+x2
+RP
+RP
+2,572
++40
+K/D
+4.00
+K/D/A
+4
+0
+2
+HS %
+50.0%
+Oct 27
+5
+2
+W
+Streak
+RPΔ
++63
+3 W
+2 L
+K/D
+1.20
+K
+24
+D
+20
+HS%
+41.7%
+1mo agoBorder
+Ranked
+Score
+5
+:
+2
+2K
+x2
+RP
+RP
+2,532
++42
+K/D
+1.50
+K/D/A
+6
+4
+1
+HS %
+66.7%
+1mo agoKafe Dostoyevsky
+Ranked
+Score
+5
+:
+3
+1v2 Lost
+2K
+x2
+RP
+RP
+2,490
++41
+K/D
+2.25
+K/D/A
+9
+4
+3
+HS %
+33.3%
+1mo agoVilla
+Ranked
+Score
+0
+:
+4
+1v2 Lost
+Victim
+RP
+RP
+2,449
+-31
+K/D
+0.50
+K/D/A
+2
+4
+0
+HS %
+50.0%
+1mo agoBorder
+Ranked
+Score
+4
+:
+2
+3K
+RP
+RP
+2,480
++41
+K/D
+2.00
+K/D/A
+4
+2
+0
+HS %
+25.0%
+1mo agoFortress
+Ranked
+Score
+3
+:
+5
+2K
+RP
+RP
+2,439
+-30
+K/D
+0.50
+K/D/A
+3
+6
+0
+HS %
+33.3%
+Oct 24
+3
+RPΔ
+-23
+1 W
+2 L
+K/D
+0.63
+K
+10
+D
+16
+HS%
+30.0%
+1mo agoChalet
+Ranked
+Score
+5
+:
+4
+1v2 Lost
+x2
+2K
+RP
+RP
+2,469
++41
+K/D
+0.71
+K/D/A
+5
+7
+2
+HS %
+20.0%
+1mo agoClubhouse
+Ranked
+Score
+2
+:
+4
+2K
+RP
+RP
+2,428
+-32
+K/D
+1.00
+K/D/A
+4
+4
+0
+HS %
+50.0%
+1mo agoConsulate
+Ranked
+Score
+2
+:
+4
+RP
+RP
+2,460
+-32
+K/D
+0.20
+K/D/A
+1
+5
+0
+HS %
+0.0%
+Oct 23
+2
+RPΔ
++11
+1 W
+1 L
+K/D
+0.09
+K
+1
+D
+11
+HS%
+100.0%
+1mo agoKanal
+Ranked
+Score
+5
+:
+4
+1v3 Lost
+RP
+RP
+2,492
++41
+K/D
+0.14
+K/D/A
+1
+7
+3
+HS %
+100.0%
+1mo agoKafe Dostoyevsky
+Ranked
+Score
+0
+:
+4
+Victim
+RP
+RP
+2,451
+-30
+K/D
+0.00
+K/D/A
+0
+4
+2
+HS %
+0.0%
+Oct 19
+1
+RPΔ
++42
+1 W
+0 L
+K/D
+0.25
+K
+2
+D
+8
+HS%
+100.0%
+1mo agoBorder
+Ranked
+Score
+5
+:
+4
+1v3 Lost
+RP
+RP
+2,481
++42
+K/D
+0.25
+K/D/A
+2
+8
+2
+HS %
+100.0%
+Oct 18
+5
+RPΔ
++124
+4 W
+1 L
+K/D
+0.91
+K
+21
+D
+23
+HS%
+42.9%
+1mo agoOregon
+Ranked
+Score
+5
+:
+4
+1v2 Lost
+RP
+RP
+2,439
++39
+K/D
+1.00
+K/D/A
+6
+6
+2
+HS %
+16.7%
+1mo agoOregon
+Ranked
+Score
+2
+:
+4
+1v2 Lost
+2K
+RP
+RP
+2,400
+-26
+K/D
+0.60
+K/D/A
+3
+5
+0
+HS %
+33.3%
+1mo agoCoastline
+Ranked
+Score
+5
+:
+4
+2K
+x2
+RP
+RP
+2,426
++37
+K/D
+1.14
+K/D/A
+8
+7
+2
+HS %
+62.5%
+1mo agoBorder
+Ranked
+Score
+4
+:
+1
+RP
+RP
+2,389
++37
+K/D
+1.00
+K/D/A
+2
+2
+0
+HS %
+50.0%
+1mo agoKafe Dostoyevsky
+Ranked
+Score
+4
+:
+1
+RP
+RP
+2,352
++37
+K/D
+0.67
+K/D/A
+2
+3
+3
+HS %
+50.0%
+Oct 17
+6
+RPΔ
+-85
+1 W
+5 L
+K/D
+1.07
+K
+29
+D
+27
+HS%
+55.2%
+1mo agoBank
+Ranked
+Score
+2
+:
+4
+2K
+RP
+RP
+2,315
+-28
+K/D
+0.60
+K/D/A
+3
+5
+3
+HS %
+66.7%
+1mo agoOutback
+Ranked
+Score
+4
+:
+1
+4K
+2K
+RP
+RP
+2,343
++43
+K/D
+1.75
+K/D/A
+7
+4
+1
+HS %
+57.1%
+1mo agoBorder
+Ranked
+Score
+1
+:
+4
+1v2 Lost
+2K
+RP
+RP
+2,300
+-17
+K/D
+1.00
+K/D/A
+4
+4
+1
+HS %
+50.0%
+1mo agoVilla
+Ranked
+Score
+3
+:
+5
+1v1 Clutch
+3K
+RP
+RP
+2,317
+-27
+K/D
+2.00
+K/D/A
+10
+5
+1
+HS %
+60.0%
+1mo agoOregon
+Ranked
+Score
+1
+:
+4
+RP
+RP
+2,344
+-28
+K/D
+0.50
+K/D/A
+2
+4
+0
+HS %
+50.0%
+1mo agoChalet
+Ranked
+Score
+2
+:
+4
+2K
+RP
+RP
+2,372
+-28
+K/D
+0.60
+K/D/A
+3
+5
+0
+HS %
+33.3%
+Oct 16
+6
+RPΔ
++110
+4 W
+2 L
+K/D
+1.26
+K
+34
+D
+27
+HS%
+52.9%
+1mo agoVilla
+Ranked
+Score
+3
+:
+5
+1v2 Lost
+2K
+x2
+RP
+RP
+2,400
+-25
+K/D
+1.00
+K/D/A
+6
+6
+1
+HS %
+50.0%
+1mo agoKanal
+Ranked
+Score
+5
+:
+4
+2K
+x4
+RP
+RP
+2,425
++37
+K/D
+1.38
+K/D/A
+11
+8
+4
+HS %
+45.5%
+1mo agoNighthaven Labs
+Ranked
+Score
+5
+:
+3
+1v3 Lost
+RP
+RP
+2,388
++40
+K/D
+0.80
+K/D/A
+4
+5
+4
+HS %
+75.0%
+1mo agoOregon
+Ranked
+Score
+4
+:
+0
+2K
+RP
+RP
+2,348
++45
+K/D
+3.00
+K/D/A
+3
+1
+1
+HS %
+66.7%
+1mo agoChalet
+Ranked
+Score
+4
+:
+1
+3K
+2K
+RP
+RP
+2,303
++43
+K/D
+2.67
+K/D/A
+8
+3
+3
+HS %
+37.5%
+1mo agoKafe Dostoyevsky
+Ranked
+Score
+0
+:
+4
+Victim
+RP
+RP
+2,260
+-30
+K/D
+0.50
+K/D/A
+2
+4
+0
+HS %
+100.0%
+Oct 14
+9
+3
+W
+Streak
+RPΔ
++333
+8 W
+1 L
+K/D
+2.26
+K
+52
+D
+23
+HS%
+38.5%
+1mo agoFortress
+Ranked
+Score
+5
+:
+4
+1v3 Clutch
+4K
+RP
+RP
+2,290
++43
+K/D
+1.83
+K/D/A
+11
+6
+1
+HS %
+18.2%
+1mo agoBank
+Ranked
+Score
+4
+:
+0
+1v1 Clutch
+RP
+RP
+2,247
++45
+K/D
+1.50
+K/D/A
+3
+2
+1
+HS %
+33.3%
+1mo agoBorder
+Ranked
+Score
+4
+:
+1
+RP
+RP
+2,202
++46
+K/D
+0.25
+K/D/A
+1
+4
+1
+HS %
+0.0%
+1mo agoBank
+Ranked
+Score
+2
+:
+4
+3K
+2K
+RP
+RP
+2,156
+-30
+K/D
+1.50
+K/D/A
+6
+4
+1
+HS %
+50.0%
+1mo agoCoastline
+Ranked
+Score
+4
+:
+0
+4K
+TK
+RP
+RP
+2,186
++42
+K/D
+6.00
+K/D/A
+6
+1
+3
+HS %
+33.3%
+1mo agoChalet
+Ranked
+Score
+4
+:
+1
+1v1 Clutch
+2K
+x2
+RP
+RP
+2,144
++47
+K/D
+2.00
+K/D/A
+4
+2
+3
+HS %
+75.0%
+1mo agoClubhouse
+Ranked
+Score
+4
+:
+1
+1v1 Clutch
+3K
+RP
+RP
+2,097
++46
+K/D
+3.50
+K/D/A
+7
+2
+1
+HS %
+28.6%
+1mo agoChalet
+Ranked
+Score
+4
+:
+0
+4K
+2K
+RP
+RP
+2,051
++44
+K/D
+3.00
+K/D/A
+6
+2
+3
+HS %
+66.7%
+1mo agoClubhouse
+Ranked
+Score
+4
+:
+0
+3K
+2K
+x2
+RP
+RP
+2,007
++50
+K/D
+8.00
+K/D/A
+8
+0
+0
+HS %
+37.5%
+Oct 13
+2
+RPΔ
++20
+1 W
+1 L
+K/D
+0.50
+K
+2
+D
+4
+HS%
+0.0%
+1mo agoConsulate
+Ranked
+Score
+0
+:
+4
+Victim
+RP
+RP
+1,957
+-30
+K/D
+0.00
+K/D/A
+0
+4
+0
+HS %
+0.0%
+1mo agoNighthaven Labs
+Ranked
+Score
+4
+:
+0
+RP
+RP
+1,987
++50
+K/D
+2.00
+K/D/A
+2
+0
+2
+HS %
+0.0%
+Oct 11
+1
+RPΔ
+-32
+0 W
+0 L
+K/D
+0.00
+K
+0
+D
+6
+HS%
+0.0%
+1mo agoBank
+Ranked
+Score
+2
+:
+3
+1v2 Lost
+RP
+RP
+1,937
+-32
+K/D
+0.00
+K/D/A
+0
+6
+1
+HS %
+0.0%
+Oct 10
+1
+RPΔ
++48
+1 W
+0 L
+K/D
+2.00
+K
+6
+D
+3
+HS%
+33.3%
+1mo agoKafe Dostoyevsky
+Ranked
+Score
+4
+:
+2
+1v2 Clutch
+2K
+RP
+RP
+1,969
++48
+K/D
+2.00
+K/D/A
+6
+3
+1
+HS %
+33.3%
+Oct 9
+3
+RPΔ
++64
+2 W
+1 L
+K/D
+0.83
+K
+10
+D
+12
+HS%
+50.0%
+1mo agoTheme Park
+Ranked
+Score
+0
+:
+4
+TK
+Victim
+RP
+RP
+1,921
 -32
 K/D
 0.50
@@ -811,46 +3367,342 @@ K/D/A
 4
 0
 HS %
-0.0%
-6d agoChalet
+100.0%
+1mo agoKafe Dostoyevsky
 Ranked
 Score
 4
 :
-2
-1v1 Lost
+1
+2K
 RP
 RP
-3,132
-+29
+1,953
++48
 K/D
 1.00
 K/D/A
 3
 3
-1
+2
 HS %
-0.0%
-6d agoCoastline
+33.3%
+1mo agoSkyscraper
+Ranked
+Score
+4
+:
+2
+2K
+RP
+RP
+1,905
++48
+K/D
+1.00
+K/D/A
+5
+5
+4
+HS %
+40.0%
+Oct 5
+3
+RPΔ
++67
+2 W
+1 L
+K/D
+1.83
+K
+22
+D
+12
+HS%
+45.5%
+1mo agoNighthaven Labs
 Ranked
 Score
 3
 :
 5
+4K
+TK
+RP
+RP
+1,857
+-32
+K/D
+1.17
+K/D/A
+7
+6
+5
+HS %
+28.6%
+1mo agoClubhouse
+Ranked
+Score
+4
+:
+1
+3K
 2K
 RP
 RP
-3,103
--29
+1,889
++50
 K/D
-0.60
+2.33
 K/D/A
+7
 3
-5
+1
+HS %
+42.9%
+1mo agoBank
+Ranked
+Score
+4
+:
+1
+3K
+2K
+x2
+RP
+RP
+1,839
++49
+K/D
+2.67
+K/D/A
+8
+3
 0
 HS %
-100.0%
-6d agoOregon
+62.5%
+Oct 3
+2
+RPΔ
+-14
+0 W
+1 L
+K/D
+0.88
+K
+7
+D
+8
+HS%
+57.1%
+1mo agoCoastline
+Ranked
+Score
+0
+:
+3
+1v2 Lost
+2K
+RP
+RP
+1,790
+K/D
+0.50
+K/D/A
+2
+4
+1
+HS %
+50.0%
+1mo agoCoastline
+Ranked
+Score
+1
+:
+4
+3K
+2K
+RP
+RP
+1,800
+-14
+K/D
+1.25
+K/D/A
+5
+4
+1
+HS %
+60.0%
+Oct 2
+5
+RPΔ
++66
+3 W
+2 L
+K/D
+1.16
+K
+22
+D
+19
+HS%
+36.4%
+1mo agoClubhouse
+Ranked
+Score
+2
+:
+4
+4K
+1v1 Clutch
+RP
+RP
+1,814
+-27
+K/D
+2.00
+K/D/A
+8
+4
+3
+HS %
+25.0%
+1mo agoCoastline
+Ranked
+Score
+5
+:
+3
+TK
+2K
+x2
+RP
+RP
+1,841
++41
+K/D
+1.25
+K/D/A
+5
+4
+3
+HS %
+40.0%
+1mo agoBank
+Ranked
+Score
+2
+:
+4
+1v1 Clutch
+1v2 Lost
+RP
+RP
+1,800
+-24
+K/D
+1.50
+K/D/A
+6
+4
+1
+HS %
+50.0%
+1mo agoFortress
+Ranked
+Score
+4
+:
+2
+RP
+RP
+1,824
++36
+K/D
+0.25
+K/D/A
+1
+4
+1
+HS %
+0.0%
+1mo agoConsulate
+Ranked
+Score
+4
+:
+1
+2K
+RP
+RP
+1,788
++40
+K/D
+0.67
+K/D/A
+2
+3
+2
+HS %
+50.0%
+Sep 30
+5
+5
+W
+Streak
+RPΔ
++248
+5 W
+0 L
+K/D
+2.00
+K
+30
+D
+15
+HS%
+50.0%
+2mo agoConsulate
+Ranked
+Score
+4
+:
+0
+2K
+RP
+RP
+1,748
++48
+K/D
+3.00
+K/D/A
+3
+1
+1
+HS %
+0.0%
+2mo agoNighthaven Labs
+Ranked
+Score
+5
+:
+4
+4K
+1v2 Lost
+RP
+RP
+1,700
++50
+K/D
+1.29
+K/D/A
+9
+7
+1
+HS %
+77.8%
+2mo agoCoastline
 Ranked
 Score
 4
@@ -858,13 +3710,557 @@ Score
 1
 RP
 RP
-3,132
-+32
+1,650
++50
+K/D
+0.67
+K/D/A
+2
+3
+3
+HS %
+100.0%
+2mo agoFortress
+Ranked
+Score
+4
+:
+2
+1v2 Clutch
+x2
+4K
+RP
+RP
+1,600
++50
+K/D
+2.67
+K/D/A
+8
+3
+0
+HS %
+37.5%
+2mo agoBorder
+Ranked
+Score
+4
+:
+1
+1v3 Clutch
+4K
+RP
+RP
+1,550
++50
+K/D
+8.00
+K/D/A
+8
+1
+0
+HS %
+37.5%
+Sep 29
+2
+2
+W
+Streak
+RPΔ
++100
+2 W
+0 L
+K/D
+1.17
+K
+7
+D
+6
+HS%
+57.1%
+2mo agoVilla
+Ranked
+Score
+4
+:
+0
+RP
+RP
+1,500
++50
+K/D
+0.00
+K/D/A
+0
+2
+4
+HS %
+0.0%
+2mo agoVilla
+Ranked
+Score
+4
+:
+2
+3K
+2K
+RP
+RP
+1,450
++50
+K/D
+1.75
+K/D/A
+7
+4
+3
+HS %
+57.1%
+Sep 28
+4
+RPΔ
+-22
+1 W
+3 L
+K/D
+1.58
+K
+30
+D
+19
+HS%
+63.3%
+2mo agoClubhouse
+Ranked
+Score
+2
+:
+4
+2K
+RP
+RP
+1,400
+-20
+K/D
+1.75
+K/D/A
+7
+4
+3
+HS %
+57.1%
+2mo agoBank
+Ranked
+Score
+5
+:
+3
+1v2 Clutch
+3K
+RP
+RP
+1,420
++50
+K/D
+1.80
+K/D/A
+9
+5
+1
+HS %
+77.8%
+2mo agoKafe Dostoyevsky
+Ranked
+Score
+2
+:
+4
+3K
+1v2 Lost
+RP
+RP
+1,370
+-30
+K/D
+1.50
+K/D/A
+6
+4
+4
+HS %
+50.0%
+2mo agoVilla
+Ranked
+Score
+4
+:
+5
+1v2 Clutch
+3K
+x2
+RP
+RP
+1,400
+-22
+K/D
+1.33
+K/D/A
+8
+6
+2
+HS %
+62.5%
+Sep 27
+6
+RPΔ
++222
+5 W
+1 L
+K/D
+1.70
+K
+34
+D
+20
+HS%
+47.1%
+2mo agoCoastline
+Ranked
+Score
+5
+:
+4
+1v1 Clutch
+3K
+RP
+RP
+1,422
++50
+K/D
+1.60
+K/D/A
+8
+5
+1
+HS %
+37.5%
+2mo agoCalypso Casino
+Ranked
+Score
+4
+:
+5
+1v1 Clutch
+3K
+RP
+RP
+1,372
+-28
+K/D
+1.67
+K/D/A
+10
+6
+1
+HS %
+50.0%
+2mo agoConsulate
+Ranked
+Score
+4
+:
+2
+1v2 Lost
+TK
+RP
+RP
+1,400
++50
+K/D
+3.00
+K/D/A
+6
+2
+0
+HS %
+83.3%
+2mo agoVilla
+Ranked
+Score
+4
+:
+2
+3K
+RP
+RP
+1,350
++50
+K/D
+1.00
+K/D/A
+3
+3
+2
+HS %
+66.7%
+2mo agoChalet
+Ranked
+Score
+4
+:
+0
+RP
+RP
+1,300
++50
+K/D
+1.00
+K/D/A
+1
+0
+1
+HS %
+0.0%
+2mo agoVilla
+Ranked
+Score
+4
+:
+2
+2K
+x2
+RP
+RP
+1,250
++50
+K/D
+1.50
+K/D/A
+6
+4
+1
+HS %
+16.7%
+Sep 24
+5
+2
+W
+Streak
+RPΔ
+—
+2 W
+3 L
+K/D
+0.60
+K
+15
+D
+25
+HS%
+60.0%
+2mo agoKafe Dostoyevsky
+Ranked
+Score
+5
+:
+4
+2K
+RP
+RP
+1,200
+K/D
+0.83
+K/D/A
+5
+6
+3
+HS %
+60.0%
+2mo agoKafe Dostoyevsky
+Ranked
+Score
+4
+:
+2
+3K
 K/D
 2.00
 K/D/A
+6
+3
+4
+HS %
+50.0%
+2mo agoVilla
+Ranked
+Score
 2
+:
+4
+K/D
+0.25
+K/D/A
 1
+4
+2
+HS %
+100.0%
+2mo agoSkyscraper
+Ranked
+Score
+1
+:
+4
+1v2 Lost
+x2
+Victim
+K/D
+0.20
+K/D/A
+1
+5
+0
+HS %
+100.0%
+2mo agoConsulate
+Ranked
+Score
+3
+:
+5
+1v2 Lost
+x2
+2K
+K/D
+0.29
+K/D/A
+2
+7
+4
+HS %
+50.0%
+Apr 20, 2025
+1
+RPΔ
+-8
+0 W
+1 L
+K/D
+1.00
+K
+4
+D
+4
+HS%
+50.0%
+1yr agoClubhouse
+Ranked
+Score
+1
+:
+4
+2K
+RP
+RP
+1,192
+-8
+K/D
+1.00
+K/D/A
+4
+4
+3
+HS %
+50.0%
+Apr 19, 2025
+4
+RPΔ
++96
+2 W
+2 L
+K/D
+1.40
+K
+21
+D
+15
+HS%
+47.6%
+1yr agoVilla
+Ranked
+Score
+3
+:
+5
+1v1 Clutch
+3K
+x2
+RP
+RP
+1,200
+-1
+K/D
+1.67
+K/D/A
+10
+6
+0
+HS %
+70.0%
+1yr agoCoastline
+Ranked
+Score
+4
+:
+1
+3K
+2K
+RP
+RP
+1,201
++101
+K/D
+3.00
+K/D/A
+6
+2
+0
+HS %
+16.7%
+1yr agoConsulate
+Ranked
+Score
+2
+:
+4
+TK
+1v3 Lost
+RP
+RP
+1,100
+-4
+K/D
+0.25
+K/D/A
+1
+4
+2
+HS %
+0.0%
+1yr agoEmerald Plains
+Ranked
+Score
+4
+:
+2
+RP
+RP
+1,104
+K/D
+1.33
+K/D/A
+4
+3
 1
 HS %
 50.0%

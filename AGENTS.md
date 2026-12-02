@@ -1,17 +1,19 @@
-# nathan-r6-stats
+# yeah-yeah-r6-stats
 
-Static stats page for BeastGaming2002, built by `build.js` into `dist/` (published by Netlify per `netlify.toml`).
+Static stats page for Yeah Yeah (R6 username Y34h_Y34h), built by `build.js` into `dist/` (published by Netlify per `netlify.toml`).
 
 ## Commands
 
 - `node build.js` — parse `exports/*.txt`, merge into history, run blocking checks, render `dist/index.html`. Exits 1 on any failed check (bad deploy never publishes).
-- `node -e "const W=require('./weekly.js'),fs=require('fs');W.parseWeekly(fs.readFileSync('exports/2026-11-29.txt','utf8'))"` — smoke-test the weekly parser.
+- `node -e "const W=require('./weekly.js'),fs=require('fs');W.parseWeekly(fs.readFileSync('exports/2026-12-01.txt','utf8'))"` — smoke-test the weekly parser.
 - `node -e "const R=require('./roast.js'),M=require('./roast-md.js'),fs=require('fs');const b=M.parseRoastsMd(fs.readFileSync('roasts.md','utf8'));console.log(R.selectRoast(b,R.etDate()).heading)"` — smoke-test roast selection.
 
 ## Data files
 
 - `exports/YYYY-MM-DD.txt` — tracker exports, never overwritten; suffix for a second same-day upload. `baseline.json.startingExport` names the anchor export (all its matches are already counted).
-- `tracker/operators-lifetime.txt` — Operators tab export; parsed at build time into the operators table, footnotes, friendly-fire line, Montagne/Goyo roast stats, and ace total.
+- `legacy/console-history.txt` — **one-time console-era import, never updated** (876 ranked matches, Sep 2023–Nov 2024). Parsed with the same export parser and concatenated after PC history; matches carry no RP so the RP chain only covers the PC era. Feeds totals, clutches, Victim/Ace tokens, and `manual.priorSeason`.
+- `legacy/console-operators.txt` — console operator lifetime table (all modes); merged with `tracker/operators-lifetime.txt` into one lifetime operators table. `legacy/console-maps.txt` is reference-only.
+- `tracker/operators-lifetime.txt` — Operators tab export; parsed at build time into the operators table, footnotes, friendly-fire line, main/zero-operator roast stats, and ace total.
 - `tracker/maps-lifetime.txt` — Maps tab export; provides attack/defense win % per map.
 - `baseline.json` — season window, known modes/maps/tags, starting loss streak.
 - `manual.json` — Tracker/Frozen values the exports can't compute (hours, first deaths, clutch records), each with an as-of date; also fallback when a tracker file is absent.

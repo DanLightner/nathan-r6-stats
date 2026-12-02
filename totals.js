@@ -136,7 +136,7 @@ function compute(matches, baseline) {
     else streak = 0;
   });
   var current = 0;
-  for (var i = seasonMatches.length - 1; i >= 0; i--) {
+  for (var i = 0; i < seasonMatches.length; i++) {
     if (seasonMatches[i].score[0] < seasonMatches[i].score[1]) current += 1; else break;
   }
 
@@ -171,34 +171,58 @@ function render(model, manual) {
   tokens["roast.seasonLosses"] = fmtInt(agg.losses);
   tokens["season.name"] = esc(seasonName);
   tokens["roast.firstDeaths"] = roast.firstDeaths ? fmtInt(roast.firstDeaths.value) : "—";
-  var mont = roast.montagne || {};
-  tokens["roast.montRounds"] = mont.rounds != null ? fmtInt(mont.rounds) : "—";
-  tokens["roast.montKills"] = mont.kills != null ? fmtInt(mont.kills) : "—";
-  tokens["roast.montDeaths"] = mont.deaths != null ? fmtInt(mont.deaths) : "—";
   var clutch = roast.clutches || {};
-  var c13 = clutch["1v3"] || {};
-  var c15 = clutch["1v5"] || {};
-  tokens["roast.clutch13wins"] = c13.won != null ? String(c13.won) : "—";
-  tokens["roast.clutch13losses"] = c13.lost != null ? String(c13.lost) : "—";
-  tokens["roast.clutch15wins"] = c15.won != null ? String(c15.won) : "—";
-  tokens["roast.clutch15losses"] = c15.lost != null ? String(c15.lost) : "—";
+  ["1v1", "1v2", "1v3", "1v4", "1v5"].forEach(function (t) {
+    var c = clutch[t] || {};
+    var key = t.replace("v", "");
+    tokens["roast.clutch" + key + "wins"] = c.won != null ? String(c.won) : "—";
+    tokens["roast.clutch" + key + "losses"] = c.lost != null ? String(c.lost) : "—";
+  });
   tokens["roast.aces"] = roast.aces != null ? String(roast.aces) : "—";
   tokens["roast.tk"] = numberWord(agg.teamKills);
-  var goyo = roast.goyo || {};
-  tokens["roast.goyoKillsPlural"] = goyo.kills === 1 ? "kill" : "kills";
-  tokens["roast.goyoKd"] = goyo.kd != null ? fmtKd(+goyo.kd) : "—";
-  tokens["roast.goyoKills"] = goyo.kills != null ? String(goyo.kills) : "—";
-  tokens["roast.goyoDeaths"] = goyo.deaths != null ? String(goyo.deaths) : "—";
+  var mainOp = roast.mainOp || {};
+  tokens["roast.mainOp"] = mainOp.operator ? esc(mainOp.operator) : "—";
+  tokens["roast.mainOpRounds"] = mainOp.rounds != null ? fmtInt(mainOp.rounds) : "—";
+  tokens["roast.mainOpWinRate"] = mainOp.winRate || "—";
+  tokens["roast.mainOpKd"] = mainOp.kd != null ? fmtKd(+mainOp.kd) : "—";
+  tokens["roast.mainOpKills"] = mainOp.kills != null ? fmtInt(mainOp.kills) : "—";
+  tokens["roast.mainOpDeaths"] = mainOp.deaths != null ? fmtInt(mainOp.deaths) : "—";
+  var zeroOp = roast.zeroOp || {};
+  tokens["roast.zeroOp"] = zeroOp.operator ? esc(zeroOp.operator) : "—";
+  tokens["roast.zeroOpRounds"] = zeroOp.rounds != null ? fmtInt(zeroOp.rounds) : "—";
+  tokens["roast.zeroOpWinRate"] = zeroOp.winRate || "—";
+  tokens["roast.zeroOpKills"] = zeroOp.kills != null ? fmtInt(zeroOp.kills) : "—";
+  tokens["roast.zeroOpDeaths"] = zeroOp.deaths != null ? fmtInt(zeroOp.deaths) : "—";
+  var topMatch = model.matches.filter(function (m) { return m.kills != null; })
+    .sort(function (a, b) { return b.kills - a.kills || (a.deaths || 0) - (b.deaths || 0); })[0];
+  tokens["roast.topKills"] = topMatch ? String(topMatch.kills) : "—";
+  tokens["roast.topKillsMap"] = topMatch ? esc(topMatch.map || "—") : "—";
+  tokens["roast.topKillsDate"] = topMatch
+    ? esc(topMatch.dateLabel || "") + (topMatch.date instanceof Date ? ", " + topMatch.date.getUTCFullYear() : "")
+    : "—";
+  tokens["roast.topKillsScore"] = topMatch && topMatch.score ? topMatch.score[0] + "–" + topMatch.score[1] : "—";
+  var rpAll = model.matches.filter(function (m) { return m.rp != null; });
+  var oldestRp = rpAll.length ? rpAll[rpAll.length - 1].rp : null;
+  tokens["roast.rpStart"] = oldestRp != null ? fmtInt(oldestRp) : "—";
   tokens["roast.asOf"] = manual.asOf ? "Tracker figures as of " + esc(manual.asOf) + "." : "";
 
   /* Wording that must change if the joke stops being true. */
+  var clutchBits = ["1v1", "1v2", "1v3", "1v4", "1v5"].map(function (t) {
+    var c = clutch[t] || {};
+    return "<b>" + t + " " + (c.won != null ? c.won : "—") + "–" + (c.lost != null ? c.lost : "—") + "</b>";
+  }).join(", ");
+  var c14 = clutch["1v4"] || {};
+  var untested = ["1v1", "1v2", "1v3", "1v4", "1v5"].filter(function (t) {
+    var c = clutch[t];
+    return !c || (!c.won && !c.lost);
+  });
   tokens["roast.clutchSentence"] =
-    "<b>" + esc(c13.won != null ? c13.won : "—") + " and " + esc(c13.lost != null ? c13.lost : "—") + "</b>" +
-    (c13.won === 0 && c13.lost === 62
-      ? ". At this point, the three opponents aren't nervous. They're making dinner plans. "
+    clutchBits +
+    (c14.lost === 0 && c14.won > 0
+      ? " — he has never lost a 1v4, which is either his best stat or proof he only queues against rookies. "
       : ". ") +
-    "<b>1v5</b> is <b>" + esc(c15.won != null ? c15.won : "—") + " and " + esc(c15.lost != null ? c15.lost : "—") + "</b>" +
-    (c15.won === 0 && c15.lost === 26 && roast.aces === 0 ? ", and the " + esc(seasonName) + " ranked ace count is a perfect, untouched <b>zero</b>." : ".");
+    (untested.length ? "No " + untested.join("/") + " clutches on record — the situation has never asked. " : "") +
+    (roast.aces === 0 ? "The " + esc(seasonName) + " ranked ace count is a perfect, untouched <b>zero</b>." : "");
   tokens["roast.tkSentence"] =
     "<b>" + numberWord(agg.teamKills) + " team kill" + (agg.teamKills === 1 ? "" : "s") + "</b>" +
     " show that the damage wasn't always limited to morale." +
@@ -230,6 +254,15 @@ function render(model, manual) {
   tokens["roast.bestMapRate"] = bestMap ? fmtPct(bestMap.winRate) : "—";
   tokens["roast.mostPlayedMap"] = mostMap ? esc(mostMap.name) : "—";
   tokens["roast.mostPlayedMapCount"] = mostMap ? fmtInt(mostMap.matches) : "—";
+  /* Per-map tokens so roasts can cite a specific map's rate without
+     overloading bestMap/worstMap (e.g. {{roast.borderRate}}). */
+  model.maps.forEach(function (m) {
+    var slug = m.name.replace(/[^a-zA-Z0-9 ]/g, "").split(/\s+/)
+      .map(function (w, i) { return i ? w[0].toUpperCase() + w.slice(1) : w.toLowerCase(); })
+      .join("");
+    tokens["roast." + slug + "Rate"] = fmtPct(m.winRate);
+    tokens["roast." + slug + "Matches"] = fmtInt(m.matches);
+  });
   var rpMatch = model.matches.filter(function (m) { return m.rp != null; })[0];
   tokens["roast.latestRp"] = rpMatch ? fmtInt(rpMatch.rp) : "—";
   var rpDelta = model.matches.reduce(function (s, m) { return s + (m.rpDelta || 0); }, 0);
@@ -243,7 +276,6 @@ function render(model, manual) {
   tokens["roast.worstOperatorKd"] = worstOp ? fmtKd(worstOp.kd) : "—";
   tokens["roast.bestOperator"] = bestOp ? esc(bestOp.operator) : "—";
   tokens["roast.bestOperatorKd"] = bestOp ? fmtKd(bestOp.kd) : "—";
-  tokens["roast.montKd"] = mont.kills != null && mont.deaths ? fmtKd(mont.kills / mont.deaths) : "—";
   var clTotal = manual.clutches && manual.clutches.totalLost;
   tokens["roast.clutchesLost"] = clTotal != null ? fmtInt(clTotal) : "—";
   var ffBy = manual.friendlyFire && manual.friendlyFire.byOperator;
@@ -264,6 +296,22 @@ function render(model, manual) {
   var priorRow = manual.priorSeason && manual.priorSeason.rows && manual.priorSeason.rows[0];
   tokens["roast.priorKd"] = priorRow ? esc(priorRow.kd) : "—";
   tokens["roast.priorWinRate"] = priorRow ? esc(priorRow.winRate) : "—";
+  var con = roast.console || {};
+  tokens["roast.consoleMatches"] = con.matches != null ? fmtInt(con.matches) : "—";
+  tokens["roast.consoleWinRate"] = con.winRate != null ? con.winRate + "%" : "—";
+  tokens["roast.consoleKd"] = con.kd != null ? fmtKd(con.kd) : "—";
+  tokens["roast.consoleVictims"] = con.victims != null ? fmtInt(con.victims) : "—";
+  tokens["roast.consoleAces"] = con.aces != null ? fmtInt(con.aces) : "—";
+  var victimTotal = 0;
+  model.matches.forEach(function (m) {
+    victimTotal += P.expandTags(m.tags).filter(function (t) { return t === "Victim"; }).length;
+  });
+  tokens["roast.victims"] = victimTotal ? fmtInt(victimTotal) : "—";
+  /* PC-era splits for two-era jokes: lifetime minus console figures. */
+  var conM = con.matches != null ? con.matches : 0;
+  var conV = con.victims != null ? con.victims : 0;
+  tokens["roast.pcMatches"] = agg.matches > conM ? fmtInt(agg.matches - conM) : "—";
+  tokens["roast.pcVictims"] = victimTotal > conV ? fmtInt(victimTotal - conV) : "—";
 
   /* --- eight tiles --- */
   var tp = (manual.tiles && manual.tiles.percentiles) || {};
@@ -372,7 +420,7 @@ function operatorsTable(ops) {
     var rw = num(r.roundWinRate);
     var kd = num(r.kd);
     var deaths = num(r.deaths);
-    return "<tr><td>" + esc(r.operator) + "</td><td>" + fmtInt(r.rounds) + "</td><td" + (rw != null && rw < 50 ? " class=\"bad\">▼ " : ">") + (r.roundWinRate || "—") + "</td><td class=\"bad\">▼ " + esc(fmtKd(kd)) + "</td><td class=\"bad\">▼ " + fmtInt(deaths) + "</td></tr>";
+    return "<tr><td>" + esc(r.operator) + "</td><td>" + fmtInt(r.rounds) + "</td><td" + (rw != null && rw < 50 ? " class=\"bad\">▼ " : rw != null && rw > 50 ? " class=\"good\">▲ " : ">") + (r.roundWinRate || "—") + "</td><td" + (kd != null && kd < 1 ? " class=\"bad\">▼ " : kd != null && kd > 1 ? " class=\"good\">▲ " : ">") + esc(fmtKd(kd)) + "</td><td class=\"bad\">▼ " + fmtInt(deaths) + "</td></tr>";
   }).join("");
   var notes = (ops.footnotes || []).map(function (f) { return esc(f); }).join(" ");
   return "<div class=\"w\"><table><tr><th>Operator</th><th>Rounds</th><th>Round win %</th><th>K/D</th><th>Deaths</th></tr>" + rows + "</table></div>" +
