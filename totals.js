@@ -356,16 +356,11 @@ function render(model, manual) {
   /* --- maps of misery + no map is safe, combined into one table --- */
   var allMaps = model.maps.filter(function (m) { return m.matches > 0; })
     .sort(function (a, b) { return a.winRate - b.winRate || b.losses - a.losses || a.name.localeCompare(b.name); });
-  var belowOne = allMaps.filter(function (m) { return m.kd < 1; }).length;
-  tokens["mapsSafe.sentence"] = belowOne === allMaps.length && allMaps.length
-    ? "K/D is below 1.00 on all " + allMaps.length + " maps."
-    : "K/D is below 1.00 on " + belowOne + " of " + allMaps.length + " maps.";
   var ad = manual.attackDefense || {};
   var adByMap = {};
   (ad.rows || []).forEach(function (r) { adByMap[r.map] = r; });
   html.mapsCombined = allMaps.length
-    ? "<p>No map is safe. " + esc(tokens["mapsSafe.sentence"]) + "</p>" +
-      "<div class=\"w\"><table><tr><th>Map</th><th>Matches</th><th>Losses</th><th>Match win %</th><th>K/D</th><th>Atk win %</th><th>Def win %</th></tr>" + allMaps.map(function (m) {
+    ? "<div class=\"w\"><table><tr><th>Map</th><th>Matches</th><th>Losses</th><th>Match win %</th><th>K/D</th><th>Atk win %</th><th>Def win %</th></tr>" + allMaps.map(function (m) {
         var side = adByMap[m.name] || {};
         var wr = m.winRate;
         var wrCell = wr < 0.5 ? " class=\"bad\">▼ " : wr > 0.5 ? " class=\"good\">▲ " : ">";
@@ -393,7 +388,7 @@ function roughTable(rows) {
   if (!rows || !rows.length) return "";
   return "<div class=\"w\"><table><tr><th>Rough match</th><th>Kills / deaths</th><th>Score</th></tr>" +
     rows.map(function (r) {
-      return "<tr><td>" + esc(r.map) + "</td><td class=\"bad\">▼ " + esc(r.kd) + "</td><td>" + esc(r.score) + "</td></tr>";
+      return "<tr><td>" + esc(r.map || r.date || "—") + "</td><td class=\"bad\">▼ " + esc(r.kd) + "</td><td>" + esc(r.score) + "</td></tr>";
     }).join("") + "</table></div>";
 }
 
@@ -416,7 +411,9 @@ function sideCell(pct) {
 function operatorsTable(ops) {
   if (!ops || !ops.rows) return "";
   var minRounds = ops.minRounds == null ? 5 : ops.minRounds;
-  var rows = ops.rows.filter(function (r) { return num(r.rounds) >= minRounds; }).map(function (r) {
+  var rows = ops.rows.filter(function (r) { return num(r.rounds) >= minRounds; })
+    .sort(function (a, b) { return (num(b.rounds) || 0) - (num(a.rounds) || 0); })
+    .map(function (r) {
     var rw = num(r.roundWinRate);
     var kd = num(r.kd);
     var deaths = num(r.deaths);

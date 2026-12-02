@@ -1236,26 +1236,26 @@ The niche: Yeah Yeah is not a comeback story — he's a warning label. The stats
 - <b>Map select:</b> {{roast.worstMapRate}} on {{roast.worstMap}} — guilty — and he keeps doing it.
 - <b>Final ruling:</b> the crosshair is fine; the queue is the crime scene — and he is the crime.
 
-## 61. The Fruitcake, Still Bad
+## 61. The Operator Graveyard
 
-**Heading:** Regifted and Still a Fruitcake — He Ate the Whole Thing
+**Heading:** One Survivor
 
 **Date:** 12-01
 
 **Paragraphs**
-- December 1st. A year ago Yeah Yeah was still proofing the dough — console retired, PC account barely rising. This year he's the "comeback story" everybody wants a slice of — the story being the only thing that improved, because he didn't.
-- <b>{{roast.seasonRpDelta}} RP</b> climbed since the dark days. The fruitcake has been upgraded to a Yule log, and it actually rises — the rising being the only thing about him that does.
-- His K/D sits at <b>{{roast.kd}}</b> — respectable enough that the fruitcake comparison "no longer holds." The new comparison is "the one operator he actually plays" — "actually" being the word that condemns {{roast.zeroOpRounds}} rounds of everything else.
-- <b>{{roast.mainOpRounds}} rounds on {{roast.mainOp}}</b>. The holiday miracle isn't the RP climb; it's that he found one operator and stuck with it — and even that "miracle" comes with {{roast.mainOpDeaths}} deaths on the operator he supposedly mastered.
-- The remaining {{roast.operatorsPlayed}} operators are still in the box, including {{roast.zeroOpRounds}} rounds of {{roast.zeroOp}} regret — the regret being the contents, and he keeps reaching in for more.
-- This December he tried a new strategy: play Border, play {{roast.mainOp}}, and let the 1v4s do the talking. It's "working" — {{roast.borderRate}} on Border, {{roast.bestMapRate}} on {{roast.bestMap}} — which means he wins on the one map he refuses to leave and loses everywhere he actually goes.
+- December 1st. The operator tab lists <b>{{roast.operatorsPlayed}} operators</b> Yeah Yeah has personally tested, and the tally reads like a casualty report: one survivor, {{roast.operatorsPlayed}}-1 graves.
+- The survivor is <b>{{roast.mainOp}}</b>: <b>{{roast.mainOpRounds}} rounds, {{roast.mainOpWinRate}} win rate, {{roast.mainOpKd}} K/D, {{roast.mainOpDeaths}} deaths</b>. Read that again — his best operator dies {{roast.mainOpDeaths}} times. Even the highlight reel is a death count.
+- The worst of the dead is <b>{{roast.worstOperator}}</b> at <b>{{roast.worstOperatorKd}} K/D</b> — enough rounds to be a pattern, not a phase. He didn't try it once; he committed.
+- The best of the dead is <b>{{roast.bestOperator}}</b> at <b>{{roast.bestOperatorKd}} K/D</b> — proof a better operator existed the entire time and he still went back to {{roast.mainOp}} {{roast.mainOpRounds}} times.
+- And then there's <b>{{roast.zeroOp}}</b>: {{roast.zeroOpRounds}} rounds, {{roast.zeroOpWinRate}} win rate, {{roast.zeroOpDeaths}} deaths. Not a grave — a headstone. He visited it anyway.
+- The math is the joke: he owns <b>{{roast.mainOpKd}} K/D</b> on one operator and sub-1.00 K/D on most of the rest. The roster isn't a roster. It's a controlled experiment where the control group kept dying.
 
-**List title:** Holiday return policy
-- <b>Regifted:</b> {{roast.seasonLosses}} losses, no refunds — the losses being the gift that keeps giving, and he keeps unwrapping them.
-- <b>Ingredients:</b> {{roast.kills}} kills, {{roast.deaths}} deaths, one Border addiction — the deaths outpacing the kills like they always do.
-- <b>Shelf life:</b> extended by {{roast.seasonRpDelta}} RP — the extension being the only improvement, and it expires when he picks {{roast.zeroOp}} again.
-- <b>Warning label:</b> may still pick {{roast.zeroOp}} if unattended — and he is unattended {{roast.matches}} matches running.
-- <b>Return window:</b> {{roast.victims}} "I had him" incidents on file — most already returned as losses, and the rest are in transit.
+**List title:** Casualty report
+- <b>Survivors:</b> {{roast.mainOp}} — {{roast.mainOpRounds}} rounds, the only one still standing.
+- <b>KIA:</b> {{roast.zeroOp}} — {{roast.zeroOpRounds}} rounds, zero wins, zero mercy.
+- <b>Worst K/D:</b> {{roast.worstOperator}} — {{roast.worstOperatorKd}}, a full career spent losing.
+- <b>Best K/D:</b> {{roast.bestOperator}} — {{roast.bestOperatorKd}}, ignored anyway.
+- <b>Total operators tried:</b> {{roast.operatorsPlayed}} — one worked, and he still manages to lose {{roast.seasonLosses}} games with it.
 
 ## 62. Two Fronts, One Winner — He's Not
 

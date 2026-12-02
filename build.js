@@ -417,9 +417,7 @@ manual.clutches = {
   totalLost: clutchTotalLost,
   note: "Computed from 1vX Clutch/Lost tags on counted matches.",
   rows: clutchTypes.slice().sort(function (a, b) {
-    var ca = clutchAgg[a], cb = clutchAgg[b];
-    var ra = ca.lost / Math.max(ca.won + ca.lost, 1), rb = cb.lost / Math.max(cb.won + cb.lost, 1);
-    return rb - ra || a.localeCompare(b);
+    return ["1v1", "1v2", "1v3", "1v4", "1v5"].indexOf(a) - ["1v1", "1v2", "1v3", "1v4", "1v5"].indexOf(b);
   }).map(function (t) {
     var c = clutchAgg[t];
     var total = c.won + c.lost;
@@ -436,7 +434,7 @@ var scored = model.matches.filter(function (m) { return m.score && (m.deaths || 
 var enDash = function (a, b) { return a + "–" + b; };
 manual.matchHistory = {
   roughMatches: scored.slice(0, 4).map(function (m) {
-    return { map: m.map, kd: (m.kills || 0) + " / " + (m.deaths || 0), score: enDash(m.score[0], m.score[1]) };
+    return { map: m.map || null, date: m.dateLabel, kd: (m.kills || 0) + " / " + (m.deaths || 0), score: enDash(m.score[0], m.score[1]) };
   }),
   highlights: (function () {
     var days = {};
