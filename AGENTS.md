@@ -6,7 +6,7 @@ Static stats page for Yeah Yeah (R6 username Y34h_Y34h), built by `build.js` int
 
 - `node build.js` — parse `exports/*.txt`, merge into history, run blocking checks, render `dist/index.html`. Exits 1 on any failed check (bad deploy never publishes).
 - `node -e "const W=require('./weekly.js'),fs=require('fs');W.parseWeekly(fs.readFileSync('exports/2026-12-01.txt','utf8'))"` — smoke-test the weekly parser.
-- `node -e "const R=require('./roast.js'),M=require('./roast-md.js'),fs=require('fs');const b=M.parseRoastsMd(fs.readFileSync('roasts.md','utf8'));console.log(R.selectRoast(b,R.etDate()).heading)"` — smoke-test roast selection.
+- `node -e "const R=require('./roast.js'),M=require('./roast-md.js'),fs=require('fs');const b=M.parseRoastsMd(['rotation.md','niche.md','december.md','pins.md'].map(f=>fs.readFileSync('roasts/'+f,'utf8')).join('\n'));console.log(R.selectRoast(b,R.etDate()).heading)"` — smoke-test roast selection.
 
 ## Data files
 
@@ -19,7 +19,7 @@ Static stats page for Yeah Yeah (R6 username Y34h_Y34h), built by `build.js` int
 - `manual.json` — Tracker/Frozen values the exports can't compute (hours, first deaths, clutch records), each with an as-of date; also fallback when a tracker file is absent.
 - `overrides.json` — reviewed decisions for flagged entries (rp-break, approve-unknown, day-mismatch).
 - `dist/weekly.txt` — generated copy of the newest `exports/` file; powers the browser-rendered weekly section.
-- `roasts.md` — **the roast bank source of truth** (edit this, not JSON). `## N. Title` entries with `**Heading:**`, `**Paragraphs**` + `- ` bullets, optional `**List title:**` + `- ` bullets, and optional `**Date:**`/`**Day:**`/`**Weekday:**` pin lines. Tier-2 style compact pins (`- **12-25, Title:** "line"` + indented `**List title:**`/`- ` items) also work. `roast-md.js` parses it at build time; `roasts.json` is a legacy fallback only.
+- `roasts/` — **the roast bank source of truth** (one .md per section: rotation.md, niche.md, december.md, pins.md; concatenated in that order, rotation order = file order) (edit this, not JSON). `## N. Title` entries with `**Heading:**`, `**Paragraphs**` + `- ` bullets, optional `**List title:**` + `- ` bullets, and optional `**Date:**`/`**Day:**`/`**Weekday:**` pin lines. Tier-2 style compact pins (`- **12-25, Title:** "line"` + indented `**List title:**`/`- ` items) also work. `roast-md.js` parses it at build time; `roasts.json` is a legacy fallback only.
 - `roast-md.js` — markdown → roast entries parser used by `build.js`.
 - `roast.js` — browser script: fills `{{roast.*}}`/`{{season.name}}` tokens from `ROAST_DATA`, renders into `#roast-heading`/`#roast-body`/`#roast-list`, reloads the page when the America/New_York date changes. The static content in `index.html` is the no-JS/failure fallback.
 
@@ -29,4 +29,4 @@ Static stats page for Yeah Yeah (R6 username Y34h_Y34h), built by `build.js` int
 - Only `Ranked` matches are counted (`COUNTED_MODES` in build.js, `countedModes` in parser.js/weekly.js); other modes remain in `blocks` for day-header checks but never enter history.
 - Identical consecutive rollback entries are one RP drop listed twice — collapsed and warned.
 - RP chain rule: for consecutive ranked matches (newest→oldest), `newer.rp - newer.rpDelta === older.rp`.
-- Roast selection (America/New_York): `date` pin > `day` pin > `weekday` pin > rotation. Rotation = `daysSinceEpoch % unpinnedCount`, epoch 2026-12-01 ET, so pinned roasts never show off-schedule and the pool cycles daily. `roast.clutchSentence`/`roast.tkSentence` are HTML tokens; all others are plain text. To add roasts: edit `roasts.md` and rebuild — no JSON editing needed.
+- Roast selection (America/New_York): `date` pin > `day` pin > `weekday` pin > rotation. Rotation = `daysSinceEpoch % unpinnedCount`, epoch 2026-12-01 ET, so pinned roasts never show off-schedule and the pool cycles daily. `roast.clutchSentence`/`roast.tkSentence` are HTML tokens; all others are plain text. To add roasts: edit files in `roasts/` and rebuild — no JSON editing needed.

@@ -1,4 +1,4 @@
-/* roast-md.js — parses roasts.md into roast entry objects for build.js.
+/* roast-md.js — parses roast markdown (roasts/*.md) into roast entry objects for build.js.
 
    Two formats are recognized:
 

@@ -6,7 +6,7 @@ A static stats page for Yeah Yeah's (R6 username Y34h_Y34h) Rainbow Six Siege tr
 
 - `node build.js` — parse `exports/*.txt`, merge into history, run blocking checks, render `dist/index.html`. Exits 1 on any failed check, so a bad build never publishes.
 - `node -e "const W=require('./weekly.js'),fs=require('fs');W.parseWeekly(fs.readFileSync('exports/2026-12-01.txt','utf8'))"` — smoke-test the weekly parser (substitute any export filename).
-- `node -e "const R=require('./roast.js'),M=require('./roast-md.js'),fs=require('fs');const b=M.parseRoastsMd(fs.readFileSync('roasts.md','utf8'));console.log(R.selectRoast(b,R.etDate()).heading)"` — smoke-test which roast shows today.
+- `node -e "const R=require('./roast.js'),M=require('./roast-md.js'),fs=require('fs');const b=M.parseRoastsMd(['rotation.md','niche.md','december.md','pins.md'].map(f=>fs.readFileSync('roasts/'+f,'utf8')).join('\n'));console.log(R.selectRoast(b,R.etDate()).heading)"` — smoke-test which roast shows today.
 
 ## How the pipeline works
 
@@ -29,7 +29,7 @@ On push, Netlify clones the repo, runs the build, and — only if it exits 0 —
 5. **Blocking checks** — see below.
 6. **Tracker tabs** — `tracker/operators-lifetime.txt` and `tracker/maps-lifetime.txt` refresh the operators table, friendly-fire line, roast stats, ace total, and attack/defense win rates. Missing files fall back to `manual.json`; files that parse to zero rows fail.
 7. **Render** — `totals.js` computes aggregates and produces HTML fragments/tokens; `index.html` is a `{{token}}` template. Unfilled tokens fail the build.
-8. **Daily roasts** — `roast-md.js` parses `roasts.md` into roast entries; `build.js` validates them and emits `dist/roast-data.js` containing the pre-baked token map (all non-`html.*` tokens) plus the roast bank. See "Daily roasts" below.
+8. **Daily roasts** — `roast-md.js` parses `roasts/*.md` into roast entries; `build.js` validates them and emits `dist/roast-data.js` containing the pre-baked token map (all non-`html.*` tokens) plus the roast bank. See "Daily roasts" below.
 9. **Write `dist/`** — wiped and rewritten with `index.html`, `parser.js`, `weekly.js`, `roast.js`, the media files (`yeahyeah clutch-00.00.52.302-00.01.11.499.mp4`, `yeah_yeah_scuffed_ins.jpg`), `weekly.txt` (a copy of the newest export, powering the browser-rendered weekly section), and `roast-data.js`.
 
 ## Blocking checks
@@ -44,7 +44,7 @@ Each of these calls `fail()` → `process.exit(1)`:
 - **Season bounds** — every counted match must have a date so season filtering is verifiable.
 - **Template check** — no `{{token}}` placeholders may remain unfilled after rendering.
 - **Tracker files** — present-but-unparseable `operators-lifetime.txt`/`maps-lifetime.txt` fail; absent files fall back to `manual.json`.
-- **Roast bank** — `roasts.md` entries must have a heading and non-empty paragraphs; items require a list title; `date` pins must be valid unique MM-DD, `day` pins unique integers 1–31, `weekday` pins unique ET weekday names. Duplicate or malformed pins fail the build (a bad roast never publishes).
+- **Roast bank** — `roasts/*.md` entries must have a heading and non-empty paragraphs; items require a list title; `date` pins must be valid unique MM-DD, `day` pins unique integers 1–31, `weekday` pins unique ET weekday names. Duplicate or malformed pins fail the build (a bad roast never publishes).
 
 Tag changes on already-counted matches are always warned, never silently merged or recounted.
 
@@ -58,8 +58,8 @@ Tag changes on already-counted matches are always warned, never silently merged 
 - `overrides.json` — reviewed decisions for flagged entries: `rp-break`, `approve-unknown`, `day-mismatch`.
 - `dist/weekly.txt` — generated copy of the newest `exports/` file; powers the browser-rendered weekly section.
 - `dist/roast-data.js` — generated bundle of the token map + parsed roast bank; loaded by `roast.js` in the browser.
-- `roasts.md` — **the roast bank source of truth** for the two top page sections. Edit this file to add/change roasts; `roast-md.js` converts it at build time.
-- `roasts.json` — legacy fallback format, used only if `roasts.md` is absent.
+- `roasts/*.md` — **the roast bank source of truth** for the two top page sections. Edit this file to add/change roasts; `roast-md.js` converts it at build time.
+- `roasts.json` — legacy fallback format, used only if `roasts/*.md` is absent.
 - `dist/` — build output; regenerated on every build, not source.
 
 ## Source files
@@ -69,7 +69,7 @@ Tag changes on already-counted matches are always warned, never silently merged 
 - `totals.js` — computes season aggregates and renders HTML fragments/tokens from history + manual data.
 - `weekly.js` — parses the newest export for the browser-rendered weekly section.
 - `tracker-tabs.js` — parses the Operators and Maps tracker tab exports.
-- `roast-md.js` — parses `roasts.md` into roast entry objects (`parseRoastsMd`).
+- `roast-md.js` — parses `roasts/*.md` into roast entry objects (`parseRoastsMd`).
 - `roast.js` — browser script for the daily roast: picks today's entry, fills `{{tokens}}`, renders the two roast sections, reloads at midnight ET.
 - `index.html` — page template with `{{token}}` placeholders filled by the build; the static roast sections are the no-JS/failure fallback.
 - `netlify.toml` — Netlify build/publish config.
@@ -78,7 +78,7 @@ Tag changes on already-counted matches are always warned, never silently merged 
 
 The two top sections ("A Global Concern" narrative + "What it's like" list) rotate daily, driven entirely client-side:
 
-- **`roasts.md` format** — full entries start with `## N. Title` (numbered; order = rotation order) followed by `**Heading:**`, `**Paragraphs**` + `- ` bullets, and optional `**List title:**` + `- ` bullets. Compact pins work too: `- **12-25, Title:** "line"` with optional indented `**List title:**`/`- ` items. Entries can carry `**Date:** MM-DD`, `**Day:** N`, or `**Weekday:** Name` pin lines.
+- **`roasts/*.md` format** — full entries start with `## N. Title` (numbered; order = rotation order) followed by `**Heading:**`, `**Paragraphs**` + `- ` bullets, and optional `**List title:**` + `- ` bullets. Compact pins work too: `- **12-25, Title:** "line"` with optional indented `**List title:**`/`- ` items. Entries can carry `**Date:** MM-DD`, `**Day:** N`, or `**Weekday:** Name` pin lines.
 - **Selection** (all dates in `America/New_York`, EST/EDT handled by `Intl`): `date` pin > `day` pin > `weekday` pin > rotation. Rotation = days since 2026-12-01 ET modulo the unpinned entries, so pinned roasts never show off-schedule and the pool cycles daily.
 - **Tokens** — roasts embed stats via `{{roast.*}}` and `{{season.name}}`, resolved from `dist/roast-data.js` (the same values the build bakes into `index.html`). Unknown tokens are left visible so content bugs are obvious.
 - **Midnight refresh** — `roast.js` checks the ET date every 60s and reloads the page when it changes, so a tab left open overnight shows the new roast.

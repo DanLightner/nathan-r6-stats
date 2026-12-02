@@ -531,16 +531,39 @@ var newest = exportsParsed[exportsParsed.length - 1];
 fs.writeFileSync(path.join(DIST_DIR, "weekly.txt"), newest ? newest.text : "");
 
 /* ---------- daily roast bank ----------
-   roasts.json feeds dist/roast-data.js: the token map (same values build.js
+   roasts/*.md feeds dist/roast-data.js: the token map (same values build.js
    substitutes into index.html, minus html.* fragments) plus the roast entries.
-   roast.js picks today's entry client-side in America/New_York. */
-var roastsMdFile = path.join(ROOT, "roasts.md");
+   roast.js picks today's entry client-side in America/New_York.
+   The bank is split into files under roasts/; concatenation order below is
+   load-bearing because rotation order = file order. Pinned entries (date,
+   day, weekday) never enter the rotation, so seasonal files can go anywhere. */
+var ROASTS_DIR = path.join(ROOT, "roasts");
+var ROASTS_FILE_ORDER = ["rotation.md", "niche.md", "december.md", "pins.md"];
 var roastsJsonFile = path.join(ROOT, "roasts.json");
 var roasts = null;
 var roastsSource = null;
-if (fs.existsSync(roastsMdFile)) {
+if (fs.existsSync(ROASTS_DIR)) {
+  var roastFiles = fs.readdirSync(ROASTS_DIR).filter(function (f) { return /\.md$/i.test(f); });
+  roastFiles.sort(function (a, b) {
+    var ia = ROASTS_FILE_ORDER.indexOf(a), ib = ROASTS_FILE_ORDER.indexOf(b);
+    if (ia === -1) ia = ROASTS_FILE_ORDER.length;
+    if (ib === -1) ib = ROASTS_FILE_ORDER.length;
+    return ia - ib || (a < b ? -1 : a > b ? 1 : 0);
+  });
+  if (!roastFiles.length) fail("roasts/ exists but contains no .md files");
+  var roastText = roastFiles.map(function (f) {
+    note("roasts/" + f);
+    return fs.readFileSync(path.join(ROASTS_DIR, f), "utf8");
+  }).join("\n");
   try {
-    roasts = RMD.parseRoastsMd(fs.readFileSync(roastsMdFile, "utf8"));
+    roasts = RMD.parseRoastsMd(roastText);
+  } catch (e) {
+    fail("roasts/: parse error — " + e.message);
+  }
+  roastsSource = "roasts/";
+} else if (fs.existsSync(path.join(ROOT, "roasts.md"))) {
+  try {
+    roasts = RMD.parseRoastsMd(fs.readFileSync(path.join(ROOT, "roasts.md"), "utf8"));
   } catch (e) {
     fail("roasts.md: parse error — " + e.message);
   }
